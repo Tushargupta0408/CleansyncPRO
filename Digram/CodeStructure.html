@@ -1,0 +1,3312 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>CleanSync Pro - Complete Implementation Guide</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.3~/Dashboard/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            margin-top: 10px;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .navigation {
+            background: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .nav-button {
+            padding: 12px 24px;
+            margin: 5px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+            .nav-button:hover {
+                background: #5a62d5;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(102,126,234,0.4);
+            }
+
+            .nav-button.active {
+                background: #764ba2;
+            }
+
+        .section {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+            .section.active {
+                display: block;
+            }
+
+        h2 {
+            color: #333;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            color: #555;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196f3;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+
+        .success-box {
+            background: #d4edda;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+            margin: 20px 0;
+        }
+
+        .error-box {
+            background: #f8d7da;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+            margin: 20px 0;
+        }
+
+        pre {
+            background: #f4f4f4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 14px;
+            line-height: 1.6;
+            border: 1px solid #ddd;
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+        }
+
+        .mermaid-container {
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .grid-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            color: white;
+            text-align: center;
+            line-height: 30px;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        ul {
+            line-height: 1.8;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin: 30px 0;
+        }
+
+            .timeline::before {
+                content: '';
+                position: absolute;
+                left: 15px;
+                top: 0;
+                bottom: 0;
+                width: 2px;
+                background: #667eea;
+            }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+            .timeline-item::before {
+                content: '';
+                position: absolute;
+                left: -31px;
+                top: 5px;
+                width: 12px;
+                height: 12px;
+                background: #667eea;
+                border-radius: 50%;
+                border: 3px solid white;
+                box-shadow: 0 0 0 2px #667eea;
+            }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        /* New styles for interactive diagrams */
+        .diagram-controls {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .diagram-button {
+            padding: 10px 20px;
+            margin: 5px;
+            background: #764ba2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+            .diagram-button:hover {
+                background: #5a4b82;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(118, 75, 162, 0.4);
+            }
+
+        .export-button {
+            background: #28a745;
+        }
+
+            .export-button:hover {
+                background: #218838;
+            }
+
+        #mermaid-diagram {
+            width: 100%;
+            overflow-x: auto;
+            min-height: 400px;
+        }
+
+        .error-message {
+            color: #dc3545;
+            padding: 15px;
+            background-color: #ffebee;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+            border-left: 4px solid #dc3545;
+        }
+
+        .table-reference {
+            margin-top: 30px;
+        }
+
+            .table-reference summary {
+                cursor: pointer;
+                padding: 15px;
+                background-color: #667eea;
+                color: white;
+                border-radius: 6px;
+                font-weight: 500;
+                user-select: none;
+            }
+
+                .table-reference summary:hover {
+                    background-color: #5a62d5;
+                }
+        .nav-button.active {
+            background-color: #1976D2;
+            font-weight: bold;
+        }
+
+        .section {
+            display: none;
+        }
+
+            .section:first-child {
+                display: block;
+            }
+
+        .mermaid-container {
+            position: relative;
+            overflow: auto;
+            max-height: 80vh;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        #uml-diagram {
+            min-height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .error-message {
+            color: #d32f2f;
+            background-color: #ffebee;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            display: none;
+        }
+
+        .diagram-controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .diagram-button {
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+            .diagram-button:hover {
+                background-color: #1976D2;
+            }
+
+        .export-button {
+            background-color: #4CAF50;
+        }
+
+            .export-button:hover {
+                background-color: #45a049;
+            }
+
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>CleanSync Pro Implementation Guide</h1>
+        <p class="subtitle">Complete System Architecture, Database Design & Integration Strategy</p>
+    </div>
+
+    <div class="container">
+        <div class="navigation">
+            <button class="nav-button active" onclick="showSection('overview')">System Overview</button>
+            <button class="nav-button" onclick="showSection('structure')">Code Structure</button>
+            <button class="nav-button" onclick="showSection('database')">Database Design</button>
+            <button class="nav-button" onclick="showSection('integration')">System Integration</button>
+            <button class="nav-button" onclick="showSection('implementation')">Implementation Steps</button>
+            <button class="nav-button" onclick="showSection('standards')">Quality Standards</button>
+            <button class="nav-button" onclick="showSection('UML')">UML Class Diagram</button>
+        </div>
+
+        <!-- System Overview Section -->
+        <div id="overview" class="section active">
+            <h2>System Overview</h2>
+
+            <div class="info-box">
+                <h3>🏗️ Architecture Overview</h3>
+                <p>CleanSync Pro follows a microservices architecture pattern with the following key components:</p>
+                <ul>
+                    <li><strong>API Gateway:</strong> Single entry point for all client requests</li>
+                    <li><strong>Service Modules:</strong> Identity, Worker, Booking, Payment, Analytics</li>
+                    <li><strong>Data Layer:</strong> MS SQL Server with separate databases per module</li>
+                    <li><strong>Message Bus:</strong> For inter-service communication</li>
+                    <li><strong>Caching Layer:</strong> Redis for performance optimization</li>
+                </ul>
+            </div>
+
+            <h3>High-Level Architecture Diagram</h3>
+            <div class="mermaid-container">
+                <div class="mermaid">
+                    graph TB
+                    subgraph "Client Layer"
+                    WEB[Web Application]
+                    MOB[Mobile App]
+                    API[External APIs]
+                    end
+
+                    subgraph "Gateway Layer"
+                    GW[API Gateway<br />- Authentication<br />- Rate Limiting<br />- Load Balancing]
+                    end
+
+                    subgraph "Service Layer"
+                    AUTH[Identity Service]
+                    WORK[Worker Service]
+                    BOOK[Booking Service]
+                    PAY[Payment Service]
+                    ANAL[Analytics Service]
+                    end
+
+                    subgraph "Data Layer"
+                    DB1[(Identity DB)]
+                    DB2[(Worker DB)]
+                    DB3[(Booking DB)]
+                    DB4[(Payment DB)]
+                    DB5[(Analytics DB)]
+                    end
+
+                    subgraph "Infrastructure"
+                    REDIS[Redis Cache]
+                    MQ[Message Queue]
+                    BLOB[Blob Storage]
+                    end
+
+                    WEB --> GW
+                    MOB --> GW
+                    API --> GW
+
+                    GW --> AUTH
+                    GW --> WORK
+                    GW --> BOOK
+                    GW --> PAY
+                    GW --> ANAL
+
+                    AUTH --> DB1
+                    WORK --> DB2
+                    BOOK --> DB3
+                    PAY --> DB4
+                    ANAL --> DB5
+
+                    AUTH --> REDIS
+                    WORK --> REDIS
+                    BOOK --> REDIS
+
+                    AUTH --> MQ
+                    WORK --> MQ
+                    BOOK --> MQ
+                    PAY --> MQ
+                    ANAL --> MQ
+
+                    WORK --> BLOB
+                    PAY --> BLOB
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="grid-item">
+                    <h4>📋 Project Timeline</h4>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <strong>Week 1-2:</strong> Setup & Identity Module
+                        </div>
+                        <div class="timeline-item">
+                            <strong>Week 2-3:</strong> Worker Management Module
+                        </div>
+                        <div class="timeline-item">
+                            <strong>Week 3-4:</strong> Booking Engine Module
+                        </div>
+                        <div class="timeline-item">
+                            <strong>Week 4-5:</strong> Payment Module
+                        </div>
+                        <div class="timeline-item">
+                            <strong>Week 5-6:</strong> Analytics & Integration
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-item">
+                    <h4>🛠️ Technology Stack</h4>
+                    <ul>
+                        <li><strong>Backend:</strong> ASP.NET Core 6.0</li>
+                        <li><strong>Database:</strong> MS SQL Server 2019</li>
+                        <li><strong>Caching:</strong> Redis</li>
+                        <li><strong>Message Queue:</strong> RabbitMQ</li>
+                        <li><strong>API Gateway:</strong> Ocelot</li>
+                        <li><strong>Monitoring:</strong> Application Insights</li>
+                        <li><strong>CI/CD:</strong> Azure DevOps</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Code Structure Section -->
+        <div id="structure" class="section">
+            <h2>Detailed Code Structure</h2>
+
+            <div class="info-box">
+                <h3>📁 Solution Structure</h3>
+                <p>Following Clean Architecture principles with clear separation of concerns:</p>
+            </div>
+
+            <pre><code>CleanSyncPro/
+├── src/
+│   ├── ApiGateway/
+│   │   ├── CleanSync.Gateway/
+│   │   │   ├── Program.cs
+│   │   │   ├── ocelot.json
+│   │   │   └── Middleware/
+│   │       
+│   ├── Services/
+│   │   ├── Identity/
+│   │   │   ├── CleanSync.Identity.API/
+│   │   │   │   ├── Controllers/
+│   │   │   │   ├── Program.cs
+│   │   │   │   └── Startup.cs
+│   │   │   ├── CleanSync.Identity.Application/
+│   │   │   │   ├── Commands/
+│   │   │   │   ├── Queries/
+│   │   │   │   ├── Services/
+│   │   │   │   └── DTOs/
+│   │   │   ├── CleanSync.Identity.Domain/
+│   │   │   │   ├── Entities/
+│   │   │   │   ├── ValueObjects/
+│   │   │   │   └── Interfaces/
+│   │   │   └── CleanSync.Identity.Infrastructure/
+│   │   │       ├── Data/
+│   │   │       ├── Repositories/
+│   │   │       └── External/
+│   │   │
+│   │   ├── Worker/
+│   │   │   └── [Similar structure as Identity]
+│   │   │
+│   │   ├── Booking/
+│   │   │   └── [Similar structure as Identity]
+│   │   │
+│   │   ├── Payment/
+│   │   │   └── [Similar structure as Identity]
+│   │   │
+│   │   └── Analytics/
+│   │       └── [Similar structure as Identity]
+│   │
+│   ├── BuildingBlocks/
+│   │   ├── CleanSync.Common/
+│   │   │   ├── Exceptions/
+│   │   │   ├── Extensions/
+│   │   │   └── Helpers/
+│   │   ├── CleanSync.EventBus/
+│   │   │   ├── Abstractions/
+│   │   │
+└── RabbitMQ/
+│   │   └── CleanSync.Logging/
+│   │
+│   └── Web/
+│       └── CleanSync.WebApp/
+│
+├── tests/
+│   ├── UnitTests/
+│   ├── IntegrationTests/
+│   └── FunctionalTests/
+│
+├── docker-compose.yml
+├── CleanSyncPro.sln
+└── README.md</code></pre>
+
+            <h3>Core Project Templates</h3>
+
+            <div class="grid">
+                <div class="grid-item">
+                    <h4>API Project Structure</h4>
+                    <pre><code>CleanSync.{Module}.API/
+├── Controllers/
+│   ├── BaseController.cs
+│   └── {Feature}Controller.cs
+├── Filters/
+│   ├── ValidateModelAttribute.cs
+│   └── GlobalExceptionFilter.cs
+├── Middleware/
+│   ├── RequestLoggingMiddleware.cs
+│   └── ErrorHandlingMiddleware.cs
+├── Program.cs
+├── Startup.cs
+└── appsettings.json</code></pre>
+                </div>
+
+                <div class="grid-item">
+                    <h4>Application Layer Structure</h4>
+                    <pre><code>CleanSync.{Module}.Application/
+├── Commands/
+│   ├── Create{Entity}/
+│   │   ├── Create{Entity}Command.cs
+│   │   ├── Create{Entity}Handler.cs
+│   │   └── Create{Entity}Validator.cs
+├── Queries/
+│   ├── Get{Entity}/
+│   │   ├── Get{Entity}Query.cs
+│   │   └── Get{Entity}Handler.cs
+├── Services/
+│   ├── I{Service}.cs
+│   └── {Service}.cs
+├── DTOs/
+│   ├── {Entity}Dto.cs
+│   └── Mappings/
+└── Behaviors/
+    ├── ValidationBehavior.cs
+    └── LoggingBehavior.cs</code></pre>
+                </div>
+            </div>
+
+            <h3>Sample Code Implementation</h3>
+
+            <div class="warning-box">
+                <strong>⚠️ Important:</strong> Start with one module at a time. Complete Identity module first as other modules depend on it.
+            </div>
+
+            <h4>Base Controller Example</h4>
+            <pre><code>// BaseController.cs
+using Microsoft.AspNetCore.Mvc;
+using MediatR;
+
+namespace CleanSync.Common.API
+{
+    [ApiController]
+    [Route("api/v1/[controller]")]
+    public abstract class BaseController : ControllerBase
+    {
+        private IMediator _mediator;
+        protected IMediator Mediator => _mediator ??= HttpContext.RequestServices.GetService<IMediator>();
+        
+        protected ActionResult HandleResult<T>(Result<T> result)
+        {
+            if (result == null)
+                return NotFound();
+                
+            if (result.IsSuccess && result.Value != null)
+                return Ok(result.Value);
+                
+            if (result.IsSuccess && result.Value == null)
+                return NotFound();
+                
+            return BadRequest(result.Error);
+        }
+    }
+}</code></pre>
+
+            <h4>CQRS Pattern Example</h4>
+            <pre><code>// Commands/CreateBooking/CreateBookingCommand.cs
+using MediatR;
+
+namespace CleanSync.Booking.Application.Commands
+{
+    public class CreateBookingCommand : IRequest<Result<BookingDto>>
+    {
+        public string CustomerId { get; set; }
+        public string ServiceId { get; set; }
+        public DateTime BookingDate { get; set; }
+        public string Location { get; set; }
+    }
+
+    // CreateBookingHandler.cs
+    public class CreateBookingHandler : IRequestHandler<CreateBookingCommand, Result<BookingDto>>
+    {
+        private readonly IBookingRepository _repository;
+        private readonly IMapper _mapper;
+        private readonly IEventBus _eventBus;
+
+        public CreateBookingHandler(IBookingRepository repository, IMapper mapper, IEventBus eventBus)
+        {
+            _repository = repository;
+            _mapper = mapper;
+            _eventBus = eventBus;
+        }
+
+        public async Task<Result<BookingDto>> Handle(CreateBookingCommand request, CancellationToken cancellationToken)
+        {
+            // Business logic
+            var booking = new Booking
+            {
+                Id = Guid.NewGuid(),
+                CustomerId = request.CustomerId,
+                ServiceId = request.ServiceId,
+                BookingDate = request.BookingDate,
+                Location = request.Location,
+                Status = BookingStatus.Pending,
+                CreatedAt = DateTime.UtcNow
+            };
+
+            await _repository.AddAsync(booking);
+            await _repository.SaveChangesAsync();
+
+            // Publish event
+            await _eventBus.PublishAsync(new BookingCreatedEvent
+            {
+                BookingId = booking.Id,
+                CustomerId = booking.CustomerId
+            });
+
+            return Result<BookingDto>.Success(_mapper.Map<BookingDto>(booking));
+        }
+    }
+}</code></pre>
+
+            <h4>Repository Pattern Example</h4>
+            <pre><code>// Domain/Interfaces/IRepository.cs
+public interface IRepository<T> where T : class
+{
+    Task<T> GetByIdAsync(Guid id);
+    Task<IEnumerable<T>> GetAllAsync();
+    Task<IEnumerable<T>> FindAsync(Expression<Func<T, bool>> predicate);
+    Task AddAsync(T entity);
+    void Update(T entity);
+    void Remove(T entity);
+    Task<int> SaveChangesAsync();
+}
+
+// Infrastructure/Repositories/Repository.cs
+public class Repository<T> : IRepository<T> where T : class
+{
+    protected readonly DbContext _context;
+    protected readonly DbSet<T> _dbSet;
+
+    public Repository(DbContext context)
+    {
+        _context = context;
+        _dbSet = context.Set<T>();
+    }
+
+    public async Task<T> GetByIdAsync(Guid id)
+    {
+        return await _dbSet.FindAsync(id);
+    }
+
+    public async Task<IEnumerable<T>> GetAllAsync()
+    {
+        return await _dbSet.ToListAsync();
+    }
+
+    public async Task<IEnumerable<T>> FindAsync(Expression<Func<T, bool>> predicate)
+    {
+        return await _dbSet.Where(predicate).ToListAsync();
+    }
+
+    public async Task AddAsync(T entity)
+    {
+        await _dbSet.AddAsync(entity);
+    }
+
+    public void Update(T entity)
+    {
+        _dbSet.Update(entity);
+    }
+
+    public void Remove(T entity)
+    {
+        _dbSet.Remove(entity);
+    }
+
+    public async Task<int> SaveChangesAsync()
+    {
+        return await _context.SaveChangesAsync();
+    }
+}</code></pre>
+        </div>
+
+        <!-- Database Design Section -->
+        <div id="database" class="section">
+            <h2>Database Design & ER Diagrams</h2>
+
+            <div class="info-box">
+                <h3>🗄️ Database Strategy</h3>
+                <p>Each microservice has its own database following the Database-per-Service pattern. This ensures:</p>
+                <ul>
+                    <li>Service independence and autonomy</li>
+                    <li>Technology flexibility per service</li>
+                    <li>Isolated schema evolution</li>
+                    <li>Independent scaling</li>
+                </ul>
+            </div>
+
+            <h3 id="diagram-title">Complete ER Diagram</h3>
+
+            <div class="diagram-controls">
+                <button class="diagram-button" onclick="renderFullDiagram()">Full System</button>
+                <button class="diagram-button" onclick="renderIdentityModule()">Identity Module</button>
+                <button class="diagram-button" onclick="renderWorkerModule()">Worker Module</button>
+                <button class="diagram-button" onclick="renderBookingModule()">Booking Module</button>
+                <button class="diagram-button" onclick="renderPaymentModule()">Payment Module</button>
+                <button class="diagram-button" onclick="renderAnalyticsModule()">Analytics Module</button>
+                <button class="diagram-button export-button" onclick="downloadSVG()">Export SVG</button>
+            </div>
+
+            <div class="mermaid-container">
+                <div id="mermaid-diagram">
+                    <!-- Diagram will be rendered here -->
+                </div>
+                <div class="error-message"></div>
+            </div>
+
+            <div class="table-reference">
+                <details>
+                    <summary>View Complete Table Reference</summary>
+                    <div style="margin-top: 20px;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Module</th>
+                                    <th>Table Name</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td rowspan="7">Identity & Access</td>
+                                    <td>Users</td>
+                                    <td>Core user accounts</td>
+                                </tr>
+                                <tr>
+                                    <td>Roles</td>
+                                    <td>System roles</td>
+                                </tr>
+                                <tr>
+                                    <td>UserRoles</td>
+                                    <td>User-role mappings</td>
+                                </tr>
+                                <tr>
+                                    <td>UserClaims</td>
+                                    <td>User permissions</td>
+                                </tr>
+                                <tr>
+                                    <td>RoleClaims</td>
+                                    <td>Role permissions</td>
+                                </tr>
+                                <tr>
+                                    <td>RefreshTokens</td>
+                                    <td>JWT refresh tokens</td>
+                                </tr>
+                                <tr>
+                                    <td>LoginAttempts</td>
+                                    <td>Security tracking</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="9">Worker Management</td>
+                                    <td>Workers</td>
+                                    <td>Worker profiles</td>
+                                </tr>
+                                <tr>
+                                    <td>WorkerDocuments</td>
+                                    <td>Verification documents</td>
+                                </tr>
+                                <tr>
+                                    <td>DocumentTypes</td>
+                                    <td>Document categories</td>
+                                </tr>
+                                <tr>
+                                    <td>Skills</td>
+                                    <td>Skill definitions</td>
+                                </tr>
+                                <tr>
+                                    <td>WorkerSkills</td>
+                                    <td>Worker skill mappings</td>
+                                </tr>
+                                <tr>
+                                    <td>WorkerAvailability</td>
+                                    <td>Schedule availability</td>
+                                </tr>
+                                <tr>
+                                    <td>ServiceAreas</td>
+                                    <td>Service locations</td>
+                                </tr>
+                                <tr>
+                                    <td>WorkerServiceAreas</td>
+                                    <td>Worker coverage areas</td>
+                                </tr>
+                                <tr>
+                                    <td>WorkerRatings</td>
+                                    <td>Performance ratings</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="7">Booking Engine</td>
+                                    <td>Bookings</td>
+                                    <td>Service bookings</td>
+                                </tr>
+                                <tr>
+                                    <td>Services</td>
+                                    <td>Service catalog</td>
+                                </tr>
+                                <tr>
+                                    <td>BookingServices</td>
+                                    <td>Booked services</td>
+                                </tr>
+                                <tr>
+                                    <td>ServicePricing</td>
+                                    <td>Dynamic pricing</td>
+                                </tr>
+                                <tr>
+                                    <td>TimeSlots</td>
+                                    <td>Available slots</td>
+                                </tr>
+                                <tr>
+                                    <td>BookingStatusHistory</td>
+                                    <td>Status tracking</td>
+                                </tr>
+                                <tr>
+                                    <td>BookingNotes</td>
+                                    <td>Booking comments</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="6">Payment & Subscription</td>
+                                    <td>Payments</td>
+                                    <td>Payment transactions</td>
+                                </tr>
+                                <tr>
+                                    <td>PaymentMethods</td>
+                                    <td>Saved payment methods</td>
+                                </tr>
+                                <tr>
+                                    <td>Plans</td>
+                                    <td>Subscription plans</td>
+                                </tr>
+                                <tr>
+                                    <td>Subscriptions</td>
+                                    <td>Active subscriptions</td>
+                                </tr>
+                                <tr>
+                                    <td>SubscriptionInvoices</td>
+                                    <td>Billing invoices</td>
+                                </tr>
+                                <tr>
+                                    <td>Refunds</td>
+                                    <td>Payment refunds</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="7">Analytics & Reporting</td>
+                                    <td>Events</td>
+                                    <td>User events</td>
+                                </tr>
+                                <tr>
+                                    <td>EventProperties</td>
+                                    <td>Event metadata</td>
+                                </tr>
+                                <tr>
+                                    <td>Metrics</td>
+                                    <td>System metrics</td>
+                                </tr>
+                                <tr>
+                                    <td>MetricTags</td>
+                                    <td>Metric categorization</td>
+                                </tr>
+                                <tr>
+                                    <td>Reports</td>
+                                    <td>Generated reports</td>
+                                </tr>
+                                <tr>
+                                    <td>Dashboards</td>
+                                    <td>Custom dashboards</td>
+                                </tr>
+                                <tr>
+                                    <td>DashboardWidgets</td>
+                                    <td>Dashboard components</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+            </div>
+
+            <h3>Database Connection Strategy</h3>
+            <pre><code>// appsettings.json
+{
+  "ConnectionStrings": {
+    "IdentityConnection": "Server=.;Database=CleanSync_Identity;Trusted_Connection=true;",
+    "WorkerConnection": "Server=.;Database=CleanSync_Worker;Trusted_Connection=true;",
+    "BookingConnection": "Server=.;Database=CleanSync_Booking;Trusted_Connection=true;",
+    "PaymentConnection": "Server=.;Database=CleanSync_Payment;Trusted_Connection=true;",
+    "AnalyticsConnection": "Server=.;Database=CleanSync_Analytics;Trusted_Connection=true;"
+  }
+}
+
+// DbContext Configuration
+public class IdentityDbContext : IdentityDbContext<ApplicationUser>
+{
+    public IdentityDbContext(DbContextOptions<IdentityDbContext> options)
+        : base(options)
+    {
+    }
+    
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+        
+        // Apply configurations
+        builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+        
+        // Seed data
+        builder.Entity<Role>().HasData(
+            new Role { Id = Guid.NewGuid(), Name = "Admin", NormalizedName = "ADMIN" },
+            new Role { Id = Guid.NewGuid(), Name = "Worker", NormalizedName = "WORKER" },
+            new Role { Id = Guid.NewGuid(), Name = "Customer", NormalizedName = "CUSTOMER" }
+        );
+    }
+}</code></pre>
+
+            <h3>Migration Strategy</h3>
+            <div class="grid">
+                <div class="grid-item">
+                    <h4>Initial Migration Commands</h4>
+                    <pre><code># Identity Service
+cd src/Services/Identity/CleanSync.Identity.Infrastructure
+dotnet ef database update -s ../CleanSync.Identity.API
+
+# Worker Service
+cd src/Services/Worker/CleanSync.Worker.Infrastructure
+dotnet ef migrations add InitialCreate -s ../CleanSync.Worker.API
+dotnet ef database update -s ../CleanSync.Worker.API
+
+# Repeat for other services...</code></pre>
+                </div>
+
+                <div class="grid-item">
+                    <h4>Database Indexes</h4>
+                    <pre><code>// Important indexes for performance
+protected override void OnModelCreating(ModelBuilder builder)
+{
+    // User email index
+    builder.Entity<User>()
+        .HasIndex(u => u.Email)
+        .IsUnique();
+    
+    // Booking date index
+    builder.Entity<Booking>()
+        .HasIndex(b => b.BookingDate);
+    
+    // Payment status index
+    builder.Entity<Payment>()
+        .HasIndex(p => p.Status);
+    
+    // Composite indexes
+    builder.Entity<WorkerAvailability>()
+        .HasIndex(wa => new { wa.WorkerId, wa.Date });
+}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Integration Section -->
+        <div id="integration" class="section">
+            <h2>System Integration Architecture</h2>
+
+            <div class="info-box">
+                <h3>🔗 Integration Strategy</h3>
+                <p>Implementing a robust integration layer with API Gateway, Service Discovery, and Distributed Tracing</p>
+            </div>
+
+            <h3>API Gateway Configuration</h3>
+            <pre><code>// ocelot.json
+{
+  "Routes": [
+    {
+      "DownstreamPathTemplate": "/api/v1/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "identity-service",
+          "Port": 5001
+        }
+      ],
+      "UpstreamPathTemplate": "/api/v1/identity/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "RateLimitOptions": {
+        "ClientWhitelist": [],
+        "EnableRateLimiting": true,
+        "Period": "1m",
+        "PeriodTimespan": 60,
+        "Limit": 100
+      }
+    }
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:5000",
+    "ServiceDiscoveryProvider": {
+      "Host": "consul",
+      "Port": 8500,
+      "Type": "Consul"
+    }
+  }
+}</code></pre>
+
+            <h3>Service Discovery Implementation</h3>
+            <div class="grid">
+                <div class="grid-item">
+                    <h4>Consul Registration</h4>
+                    <pre><code>// ServiceDiscoveryHostedService.cs
+public class ServiceDiscoveryHostedService : IHostedService
+{
+    private readonly IConsulClient _client;
+    private readonly IConfiguration _configuration;
+    private string _registrationId;
+    
+    public async Task StartAsync(CancellationToken cancellationToken)
+    {
+        var serviceId = $"{_configuration["Service:Name"]}-{Guid.NewGuid()}";
+        var registration = new AgentServiceRegistration
+        {
+            ID = serviceId,
+            Name = _configuration["Service:Name"],
+            Address = _configuration["Service:Host"],
+            Port = int.Parse(_configuration["Service:Port"]),
+            Check = new AgentServiceCheck
+            {
+                HTTP = $"http://{_configuration["Service:Host"]}:{_configuration["Service:Port"]}/health",
+                Interval = TimeSpan.FromSeconds(10),
+                Timeout = TimeSpan.FromSeconds(5)
+            }
+        };
+        
+        await _client.Agent.ServiceRegister(registration, cancellationToken);
+        _registrationId = serviceId;
+    }
+    
+    public async Task StopAsync(CancellationToken cancellationToken)
+    {
+        await _client.Agent.ServiceDeregister(_registrationId, cancellationToken);
+    }
+}</code></pre>
+                </div>
+
+                <div class="grid-item">
+                    <h4>Circuit Breaker Pattern</h4>
+                    <pre><code>// Using Polly for resilience
+services.AddHttpClient<IBookingService, BookingService>()
+    .AddPolicyHandler(GetRetryPolicy())
+    .AddPolicyHandler(GetCircuitBreakerPolicy());
+
+static IAsyncPolicy<HttpResponseMessage> GetRetryPolicy()
+{
+    return HttpPolicyExtensions
+        .HandleTransientHttpError()
+        .WaitAndRetryAsync(
+            3,
+            retryAttempt => TimeSpan.FromSeconds(Math.Pow(2, retryAttempt)),
+            onRetry: (outcome, timespan, retryCount, context) =>
+            {
+                Log.Warning($"Retry {retryCount} after {timespan}s");
+            });
+}
+
+static IAsyncPolicy<HttpResponseMessage> GetCircuitBreakerPolicy()
+{
+    return HttpPolicyExtensions
+        .HandleTransientHttpError()
+        .CircuitBreakerAsync(
+            5,
+            TimeSpan.FromSeconds(30),
+            onBreak: (result, timespan) =>
+            {
+                Log.Error($"Circuit breaker opened for {timespan}s");
+            },
+            onReset: () =>
+            {
+                Log.Information("Circuit breaker reset");
+            });
+}</code></pre>
+                </div>
+            </div>
+
+            <h3>Distributed Tracing</h3>
+            <pre><code>// Correlation ID Middleware
+public class CorrelationIdMiddleware
+{
+    private readonly RequestDelegate _next;
+    private readonly ILogger<CorrelationIdMiddleware> _logger;
+    
+    public CorrelationIdMiddleware(RequestDelegate next, ILogger<CorrelationIdMiddleware> logger)
+    {
+        _next = next;
+        _logger = logger;
+    }
+    
+    public async Task InvokeAsync(HttpContext context)
+    {
+        var correlationId = GetOrCreateCorrelationId(context);
+        
+        using (_logger.BeginScope(new Dictionary<string, object>
+        {
+            ["CorrelationId"] = correlationId
+        }))
+        {
+            context.Response.Headers.Add("X-Correlation-Id", correlationId);
+            await _next(context);
+        }
+    }
+    
+    private string GetOrCreateCorrelationId(HttpContext context)
+    {
+        if (context.Request.Headers.TryGetValue("X-Correlation-Id", out var correlationId))
+        {
+            return correlationId;
+        }
+        
+        return Guid.NewGuid().ToString();
+    }
+}
+
+// Startup configuration
+public void Configure(IApplicationBuilder app)
+{
+    app.UseMiddleware<CorrelationIdMiddleware>();
+    app.UseSerilogRequestLogging(options =>
+    {
+        options.EnrichDiagnosticContext = (diagnosticContext, httpContext) =>
+        {
+            diagnosticContext.Set("CorrelationId", httpContext.Items["CorrelationId"]);
+            diagnosticContext.Set("ClientIP", httpContext.Connection.RemoteIpAddress);
+        };
+    });
+}</code></pre>
+
+            <h3>Message Bus Integration</h3>
+            <div class="mermaid-container">
+                <div class="mermaid">
+                    graph LR
+                    subgraph "Event Publishers"
+                    B[Booking Service]
+                    P[Payment Service]
+                    W[Worker Service]
+                    end
+
+                    subgraph "Message Bus"
+                    RMQ[RabbitMQ<br />Exchange]
+                    Q1[booking.created]
+                    Q2[payment.completed]
+                    Q3[worker.assigned]
+                    end
+
+                    subgraph "Event Consumers"
+                    A[Analytics Service]
+                    N[Notification Service]
+                    E[Email Service]
+                    end
+
+                    B --> RMQ
+                    P --> RMQ
+                    W --> RMQ
+
+                    RMQ --> Q1
+                    RMQ --> Q2
+                    RMQ --> Q3
+
+                    Q1 --> A
+                    Q1 --> N
+                    Q2 --> E
+                    Q2 --> A
+                    Q3 --> N
+                </div>
+            </div>
+
+            <pre><code>// EventBus Implementation
+public interface IEventBus
+{
+    Task PublishAsync<TEvent>(TEvent @event) where TEvent : IntegrationEvent;
+    void Subscribe<TEvent, THandler>() 
+        where TEvent : IntegrationEvent
+        where THandler : IIntegrationEventHandler<TEvent>;
+}
+
+// RabbitMQ Implementation
+public class RabbitMQEventBus : IEventBus
+{
+    private readonly IConnection _connection;
+    private readonly IModel _channel;
+    
+    public async Task PublishAsync<TEvent>(TEvent @event) where TEvent : IntegrationEvent
+    {
+        var eventName = @event.GetType().Name;
+        var body = JsonSerializer.SerializeToUtf8Bytes(@event);
+        
+        var properties = _channel.CreateBasicProperties();
+        properties.DeliveryMode = 2; // Persistent
+        properties.Headers = new Dictionary<string, object>
+        {
+            ["correlation-id"] = @event.CorrelationId
+        };
+        
+        _channel.BasicPublish(
+            exchange: "cleansync",
+            routingKey: eventName,
+            mandatory: true,
+            basicProperties: properties,
+            body: body
+        );
+        
+        await Task.CompletedTask;
+    }
+}
+
+// Integration Event Example
+public class BookingCreatedEvent : IntegrationEvent
+{
+    public Guid BookingId { get; set; }
+    public Guid CustomerId { get; set; }
+    public Guid WorkerId { get; set; }
+    public DateTime BookingDate { get; set; }
+    public decimal Amount { get; set; }
+}</code></pre>
+        </div>
+
+        <!-- Implementation Steps Section -->
+        <div id="implementation" class="section">
+            <h2>Step-by-Step Implementation Guide</h2>
+
+            <div class="success-box">
+                <h3>✅ Recommended Implementation Order</h3>
+                <p>Follow this sequence to build the system incrementally with minimal dependencies:</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4><span class="step-number">1</span> Environment Setup (Day 1-2)</h4>
+                    <ul>
+                        <li>Install Visual Studio 2022 / VS Code</li>
+                        <li>Install SQL Server 2019 Developer Edition</li>
+                        <li>Install Docker Desktop</li>
+                        <li>Set up Git repository</li>
+                        <li>Create solution structure</li>
+                    </ul>
+                    <pre><code># Create solution
+dotnet new sln -n CleanSyncPro
+dotnet new webapi -n CleanSync.Gateway -o src/ApiGateway/CleanSync.Gateway
+dotnet sln add src/ApiGateway/CleanSync.Gateway/CleanSync.Gateway.csproj
+
+# Add required packages
+dotnet add package Ocelot
+dotnet add package Serilog.AspNetCore
+dotnet add package Swashbuckle.AspNetCore</code></pre>
+                </div>
+
+                <div class="timeline-item">
+                    <h4><span class="step-number">2</span> Identity Module (Week 1)</h4>
+                    <ul>
+                        <li>Create Identity service projects</li>
+                        <li>Implement user registration/login</li>
+                        <li>Add JWT authentication</li>
+                        <li>Implement role management</li>
+                        <li>Add MFA support</li>
+                    </ul>
+                    <pre><code># Key packages for Identity
+dotnet add package Microsoft.AspNetCore.Identity.EntityFrameworkCore
+dotnet add package Microsoft.AspNetCore.Authentication.JwtBearer
+dotnet add package System.IdentityModel.Tokens.Jwt</code></pre>
+                </div>
+
+                <div class="timeline-item">
+                    <h4><span class="step-number">3</span> Worker Module (Week 2)</h4>
+                    <ul>
+                        <li>Create Worker service structure</li>
+                        <li>Implement document upload</li>
+                        <li>Add approval workflow</li>
+                        <li>Build availability calendar</li>
+                        <li>Integrate with Identity service</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h4><span class="step-number">4</span> Booking Module (Week 3)</h4>
+                    <ul>
+                        <li>Implement booking CRUD</li>
+                        <li>Add dynamic pricing logic</li>
+                        <li>Build scheduling engine</li>
+                        <li>Integrate real-time updates</li>
+                        <li>Connect with Worker service</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h4><span class="step-number">5</span> Payment Module (Week 4)</h4>
+                    <ul>
+                        <li>Integrate Stripe SDK</li>
+                        <li>Implement payment processing</li>
+                        <li>Add subscription management</li>
+                        <li>Build refund system</li>
+                        <li>Create financial reports</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h4><span class="step-number">6</span> Analytics & Integration (Week 5-6)</h4>
+                    <ul>
+                        <li>Set up data collection</li>
+                        <li>Build dashboards</li>
+                        <li>Integrate all services</li>
+                        <li>Implement monitoring</li>
+                        <li>Performance optimization</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Docker Compose Setup</h3>
+            <pre><code>version: '3.8'
+
+services:
+  # Infrastructure
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    environment:
+      - SA_PASSWORD=Your_password123
+      - ACCEPT_EULA=Y
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=admin
+      - RABBITMQ_DEFAULT_PASS=admin
+    
+  consul:
+    image: consul:latest
+    ports:
+      - "8500:8500"
+    command: agent -dev -ui -client=0.0.0.0
+    
+  # Services
+  gateway:
+    build: ./src/ApiGateway/CleanSync.Gateway
+    ports:
+      - "5000:80"
+    depends_on:
+      - consul
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    
+service:
+    build: ./src/Services/Identity/CleanSync.Identity.API
+    ports:
+      - "5001:80"
+    depends_on:
+      - sqlserver
+      - redis
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=CleanSync_Identity;User=sa;Password=Your_password123;
+      - ASPNETCORE_ENVIRONMENT=Development
+
+volumes:
+  sqlserver_data:</code></pre>
+        </div>
+
+        <!-- Quality Standards Section -->
+        <div id="standards" class="section">
+            <h2>Code Quality Standards & Best Practices</h2>
+
+            <div class="info-box">
+                <h3>🎯 SOLID Principles Implementation</h3>
+                <p>Ensure your code follows these principles for maintainability and scalability:</p>
+            </div>
+
+            <div class="grid">
+                <div class="grid-item">
+                    <h4>Single Responsibility Principle</h4>
+                    <pre><code>// ❌ Bad: Multiple responsibilities
+public class UserService
+{
+    public void RegisterUser(User user)
+    {
+        // Validation logic
+        // Save to database
+        // Send email
+        // Log activity
+    }
+}
+
+// ✅ Good: Single responsibility
+public class UserService
+{
+    private readonly IUserRepository _repository;
+    private readonly IEmailService _emailService;
+    private readonly ILogger _logger;
+    
+    public async Task RegisterUserAsync(User user)
+    {
+        await _repository.AddAsync(user);
+        await _emailService.SendWelcomeEmailAsync(user);
+        _logger.LogInformation($"User {user.Email} registered");
+    }
+}</code></pre>
+                </div>
+
+                <div class="grid-item">
+                    <h4>Dependency Inversion Principle</h4>
+                    <pre><code>// ❌ Bad: Direct dependency
+public class PaymentService
+{
+    private readonly StripePaymentGateway _gateway = new();
+    
+    public void ProcessPayment(decimal amount)
+    {
+        _gateway.Charge(amount);
+    }
+}
+
+// ✅ Good: Depend on abstractions
+public interface IPaymentGateway
+{
+    Task<PaymentResult> ChargeAsync(decimal amount);
+}
+
+public class PaymentService
+{
+    private readonly IPaymentGateway _gateway;
+    
+    public PaymentService(IPaymentGateway gateway)
+    {
+        _gateway = gateway;
+    }
+}</code></pre>
+                </div>
+            </div>
+
+            <h3>Performance Optimization</h3>
+            <table>
+                <tr>
+                    <th>Area</th>
+                    <th>Optimization Technique</th>
+                    <th>Implementation</th>
+                </tr>
+                <tr>
+                    <td>Database Queries</td>
+                    <td>Use indexes, avoid N+1 queries</td>
+                    <td><code>context.Bookings.Include(b => b.Worker).AsNoTracking()</code></td>
+                </tr>
+                <tr>
+                    <td>Caching</td>
+                    <td>Redis distributed cache</td>
+                    <td><code>services.AddStackExchangeRedisCache(options => {...})</code></td>
+                </tr>
+                <tr>
+                    <td>API Responses</td>
+                    <td>Response compression</td>
+                    <td><code>services.AddResponseCompression()</code></td>
+                </tr>
+                <tr>
+                    <td>Async Operations</td>
+                    <td>Use async/await properly</td>
+                    <td><code>await Task.WhenAll(tasks)</code></td>
+                </tr>
+            </table>
+
+            <h3>Security Implementation</h3>
+            <div class="error-box">
+                <h4>🔒 Security Checklist</h4>
+                <ul>
+                    <li>✓ Input validation on all endpoints</li>
+                    <li>✓ SQL injection prevention with parameterized queries</li>
+                    <li>✓ XSS prevention with output encoding</li>
+                    <li>✓ CSRF tokens for state-changing operations</li>
+                    <li>✓ Secure password hashing (BCrypt/Argon2)</li>
+                    <li>✓ API rate limiting</li>
+                    <li>✓ HTTPS enforcement</li>
+                    <li>✓ Security headers (HSTS, CSP, etc.)</li>
+                </ul>
+            </div>
+
+            <pre><code>// Security Configuration
+public void ConfigureServices(IServiceCollection services)
+{
+    // CORS Policy
+    services.AddCors(options =>
+    {
+        options.AddPolicy("AllowSpecificOrigins",
+            builder =>
+            {
+                builder.WithOrigins("https://cleansyncpro.com")
+                       .AllowAnyMethod()
+                       .AllowAnyHeader()
+                       .AllowCredentials();
+            });
+    });
+    
+    // Security Headers
+    services.AddAntiforgery(options =>
+    {
+        options.HeaderName = "X-CSRF-TOKEN";
+        options.SuppressXFrameOptionsHeader = false;
+    });
+    
+    // API Versioning
+    services.AddApiVersioning(options =>
+    {
+        options.DefaultApiVersion = new ApiVersion(1, 0);
+        options.AssumeDefaultVersionWhenUnspecified = true;
+        options.ReportApiVersions = true;
+    });
+    
+    // Data Protection
+    services.AddDataProtection()
+        .PersistKeysToDbContext<ApplicationDbContext>()
+        .SetApplicationName("CleanSyncPro")
+        .ProtectKeysWithCertificate(certificate);
+}
+
+// Security Middleware
+public void Configure(IApplicationBuilder app)
+{
+    app.UseSecurityHeaders(policies =>
+        policies
+            .AddFrameOptionsDeny()
+            .AddXssProtectionBlock()
+            .AddContentTypeOptionsNoSniff()
+            .AddStrictTransportSecurityMaxAge(maxAge: 31536000, includeSubdomains: true)
+            .AddContentSecurityPolicy(builder =>
+            {
+                builder.AddDefaultSrc().Self();
+                builder.AddScriptSrc().Self().UnsafeInline();
+                builder.AddStyleSrc().Self().UnsafeInline();
+            })
+    );
+    
+    app.UseRateLimiter();
+    app.UseAuthentication();
+    app.UseAuthorization();
+}</code></pre>
+
+            <h3>Testing Strategy</h3>
+            <div class="grid">
+                <div class="grid-item">
+                    <h4>Unit Testing Example</h4>
+                    <pre><code>// BookingServiceTests.cs
+[TestClass]
+public class BookingServiceTests
+{
+    private Mock<IBookingRepository> _mockRepository;
+    private Mock<IEventBus> _mockEventBus;
+    private BookingService _service;
+    
+    [TestInitialize]
+    public void Setup()
+    {
+        _mockRepository = new Mock<IBookingRepository>();
+        _mockEventBus = new Mock<IEventBus>();
+        _service = new BookingService(_mockRepository.Object, _mockEventBus.Object);
+    }
+    
+    [TestMethod]
+    public async Task CreateBooking_ValidData_ReturnsSuccess()
+    {
+        // Arrange
+        var command = new CreateBookingCommand
+        {
+            CustomerId = Guid.NewGuid().ToString(),
+            ServiceId = "cleaning-basic",
+            BookingDate = DateTime.Now.AddDays(1)
+        };
+        
+        _mockRepository.Setup(x => x.AddAsync(It.IsAny<Booking>()))
+            .Returns(Task.CompletedTask);
+        
+        // Act
+        var result = await _service.CreateBookingAsync(command);
+        
+        // Assert
+        Assert.IsTrue(result.IsSuccess);
+        _mockEventBus.Verify(x => x.PublishAsync(It.IsAny<BookingCreatedEvent>()), Times.Once);
+    }
+}</code></pre>
+                </div>
+
+                <div class="grid-item">
+                    <h4>Integration Testing</h4>
+                    <pre><code>// BookingApiIntegrationTests.cs
+[TestClass]
+public class BookingApiIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
+{
+    private readonly HttpClient _client;
+
+    public BookingApiIntegrationTests(WebApplicationFactory<Program> factory)
+    {
+        _client = factory.WithWebHostBuilder(builder =>
+        {
+            builder.ConfigureServices(services =>
+            {
+                // Use in-memory database for testing
+                services.RemoveDbContext<BookingDbContext>();
+                services.AddDbContext<BookingDbContext>(options =>
+                {
+                    options.UseInMemoryDatabase("TestDb");
+                });
+            });
+        }).CreateClient();
+    }
+
+    [Fact]
+    public async Task GetBookings_ReturnsSuccessStatusCode()
+    {
+        // Arrange
+        _client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", GetTestToken());
+
+        // Act
+        var response = await _client.GetAsync("/api/v1/bookings");
+
+        // Assert
+        response.EnsureSuccessStatusCode();
+        var content = await response.Content.ReadAsStringAsync();
+        Assert.Contains("bookings", content);
+    }
+}</code></pre>
+                </div>
+            </div>
+
+            <h3>Monitoring & Logging</h3>
+            <pre><code>// Serilog Configuration
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Override("Microsoft", LogEventLevel.Information)
+    .Enrich.FromLogContext()
+    .Enrich.WithCorrelationId()
+    .Enrich.WithMachineName()
+    .Enrich.WithProperty("Service", "BookingService")
+    .WriteTo.Console(new RenderedCompactJsonFormatter())
+    .WriteTo.ApplicationInsights(TelemetryConfiguration.Active, TelemetryConverter.Traces)
+    .WriteTo.File(
+        new CompactJsonFormatter(),
+        "logs/cleansync-.json",
+        rollingInterval: RollingInterval.Day,
+        retainedFileCountLimit: 30
+    )
+    .CreateLogger();
+
+// Structured Logging Example
+public async Task<IActionResult> CreateBooking([FromBody] CreateBookingCommand command)
+{
+    using var activity = Activity.StartActivity("CreateBooking");
+    
+    try
+    {
+        _logger.LogInformation("Creating booking {@Command}", command);
+        
+        var result = await _mediator.Send(command);
+        
+        _logger.LogInformation("Booking created successfully {BookingId}", result.Value.Id);
+        
+        return Ok(result.Value);
+    }
+    catch (Exception ex)
+    {
+        _logger.LogError(ex, "Error creating booking for customer {CustomerId}", command.CustomerId);
+        throw;
+    }
+}</code></pre>
+
+            <h3>Performance Metrics</h3>
+            <div class="warning-box">
+                <h4>⚡ Performance Targets</h4>
+                <table>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Target</th>
+                        <th>Implementation</th>
+                    </tr>
+                    <tr>
+                        <td>API Response Time (P95)</td>
+                        <td>&lt; 200ms</td>
+                        <td>Use caching, optimize queries</td>
+                    </tr>
+                    <tr>
+                        <td>Database Query Time</td>
+                        <td>&lt; 50ms</td>
+                        <td>Proper indexing, query optimization</td>
+                    </tr>
+                    <tr>
+                        <td>Concurrent Users</td>
+                        <td>1000+</td>
+                        <td>Load balancing, horizontal scaling</td>
+                    </tr>
+                    <tr>
+                        <td>System Uptime</td>
+                        <td>99.9%</td>
+                        <td>Health checks, auto-recovery</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>Deployment Pipeline</h3>
+            <pre><code># azure-pipelines.yml
+trigger:
+  branches:
+    include:
+    - main
+    - develop
+
+variables:
+  buildConfiguration: 'Release'
+  dockerRegistryServiceConnection: 'cleansync-acr'
+  containerRegistry: 'cleansyncacr.azurecr.io'
+
+stages:
+- stage: Build
+  jobs:
+  - job: BuildAndTest
+    pool:
+      vmImage: 'ubuntu-latest'
+    steps:
+    - task: DotNetCoreCLI@2
+      displayName: 'Restore packages'
+      inputs:
+        command: 'restore'
+        projects: '**/*.csproj'
+    
+    - task: DotNetCoreCLI@2
+      displayName: 'Build solution'
+      inputs:
+        command: 'build'
+        projects: '**/*.csproj'
+        arguments: '--configuration $(buildConfiguration)'
+    
+    - task: DotNetCoreCLI@2
+      displayName: 'Run tests'
+      inputs:
+        command: 'test'
+        projects: '**/*Tests.csproj'
+        arguments: '--configuration $(buildConfiguration) --collect:"XPlat Code Coverage"'
+    
+    - task: Docker@2
+      displayName: 'Build and push Docker image'
+      inputs:
+        command: 'buildAndPush'
+        repository: '$(containerRegistry)/identity-service'
+        dockerfile: '**/Dockerfile'
+        containerRegistry: '$(dockerRegistryServiceConnection)'
+        tags: |
+          $(Build.BuildId)
+          latest
+
+- stage: Deploy
+  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+  jobs:
+  - deployment: DeployToProduction
+    environment: 'production'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - task: AzureWebAppContainer@1
+            inputs:
+              azureSubscription: 'cleansync-azure'
+              appName: 'cleansync-identity'
+              containers: '$(containerRegistry)/identity-service:$(Build.BuildId)'</code></pre>
+
+            <div class="success-box">
+                <h3>🎉 Final Checklist</h3>
+                <ul>
+                    <li>✓ All modules implemented and tested</li>
+                    <li>✓ API documentation with Swagger</li>
+                    <li>✓ Security measures implemented</li>
+                    <li>✓ Performance targets met</li>
+                    <li>✓ Monitoring and logging in place</li>
+                    <li>✓ CI/CD pipeline configured</li>
+                    <li>✓ Disaster recovery plan documented</li>
+                    <li>✓ User documentation completed</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- UML Class Diagram Section -->
+        <div id="UML" class="section">
+            <h2>CleanSync Pro - UML Class Diagram</h2>
+            <div class="info-box">
+                <h3>🎨 System Architecture Class Diagram</h3>
+                <p>Complete class structure showing relationships between system components and modules</p>
+            </div>
+
+            <div class="diagram-controls">
+                <button class="diagram-button" onclick="renderUMLDiagram()">Render UML Diagram</button>
+                <button class="diagram-button export-button" onclick="downloadSVG()">Export SVG</button>
+            </div>
+
+            <div class="mermaid-container">
+                <div id="uml-diagram">
+                    <!-- UML diagram will be rendered here -->
+                </div>
+                <div id="uml-error" class="error-message"></div>
+            </div>
+
+            <div class="info-box">
+                <h3>📝 Diagram Usage</h3>
+                <ul>
+                    <li>Use Ctrl + Mouse Wheel to zoom in/out</li>
+                    <li>Click Export SVG to download the diagram</li>
+                    <li>Hover over elements to see relationships</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        // Store the UML diagram definition
+        const diagrams = {
+            uml: `classDiagram
+    %% Core User Types
+    class User {
+        <<Abstract>>
+        +Guid UserId
+        +string Email
+        +string PhoneNumber
+        +UserType Type
+        +Login()
+        +Logout()
+    }
+
+    class Customer {
+        <<Actor>>
+        +string Name
+        +string Address
+        +BookService()
+        +MakePayment()
+        +ViewHistory()
+        +RateService()
+    }
+
+    class Worker {
+        <<Actor>>
+        +string Name
+        +SkillTier Tier
+        +bool IsVerified
+        +SetAvailability()
+        +AcceptJob()
+        +UpdateLocation()
+        +CompleteJob()
+    }
+
+    class Admin {
+        <<Actor>>
+        +string Department
+        +VerifyWorker()
+        +ViewReports()
+        +ManageSystem()
+        +HandleDisputes()
+    }
+
+    %% Module 1: Identity & Access Management
+    class IdentityModule {
+        <<Module 1>>
+        +AuthenticationService
+        +MFAProvider
+        +SessionManager
+        +SecurityService
+        +RegisterUser()
+        +AuthenticateUser()
+        +ManageRoles()
+        +EnforceSecurity()
+    }
+
+    class AuthenticationService {
+        <<Service>>
+        +GenerateJWT()
+        +ValidateToken()
+        +RefreshToken()
+        +HandleMFA()
+    }
+
+    %% Module 2: Worker Management
+    class WorkerModule {
+        <<Module 2>>
+        +DocumentVerificationService
+        +ScheduleManager
+        +PerformanceTracker
+        +RealTimeTracker
+        +VerifyDocuments()
+        +ManageAvailability()
+        +TrackPerformance()
+        +MonitorLocation()
+    }
+
+    class WorkerProfile {
+        <<Entity>>
+        +Guid WorkerId
+        +List~Document~ Documents
+        +List~Skill~ Skills
+        +WorkerStatus Status
+        +SubmitDocuments()
+        +UpdateSkills()
+    }
+
+    %% Module 3: Booking Engine
+    class BookingModule {
+        <<Module 3>>
+        +DynamicPricingEngine
+        +ResourceScheduler
+        +BookingManager
+        +BusinessRulesEngine
+        +CreateBooking()
+        +CalculatePrice()
+        +ScheduleService()
+        +ManageRules()
+    }
+
+    class Booking {
+        <<Entity>>
+        +Guid BookingId
+        +Customer Customer
+        +Worker AssignedWorker
+        +Service Service
+        +decimal Price
+        +DateTime ScheduledTime
+        +BookingStatus Status
+    }
+
+    %% Module 4: Payment & Subscription
+    class PaymentModule {
+        <<Module 4>>
+        +PaymentProcessor
+        +SubscriptionManager
+        +InvoiceGenerator
+        +RiskManagement
+        +ProcessPayment()
+        +ManageSubscriptions()
+        +HandleDisputes()
+        +GenerateInvoices()
+    }
+
+    class Payment {
+        <<Entity>>
+        +Guid PaymentId
+        +Booking Booking
+        +decimal Amount
+        +PaymentStatus Status
+        +PaymentMethod Method
+        +ProcessTransaction()
+    }
+
+    %% Module 5: Analytics & Reporting
+    class AnalyticsModule {
+        <<Module 5>>
+        +DataPipeline
+        +ReportGenerator
+        +DashboardService
+        +MLAnalytics
+        +CollectData()
+        +GenerateReports()
+        +PredictTrends()
+        +MonitorKPIs()
+    }
+
+    class Report {
+        <<Entity>>
+        +Guid ReportId
+        +ReportType Type
+        +Json Data
+        +DateTime GeneratedAt
+        +Generate()
+        +Export()
+    }
+
+    %% System Infrastructure
+    class APIGateway {
+        <<Infrastructure>>
+        +RouteRequest()
+        +Authenticate()
+        +RateLimiting()
+        +LoadBalance()
+    }
+
+    class NotificationService {
+        <<Shared Service>>
+        +SendEmail()
+        +SendSMS()
+        +SendPushNotification()
+        +QueueMessage()
+    }
+
+    class Database {
+        <<Data Store>>
+        +Users Table
+        +Bookings Table
+        +Payments Table
+        +Workers Table
+        +Analytics Table
+    }
+
+    %% Relationships between actors and modules
+    User <|-- Customer : inherits
+    User <|-- Worker : inherits
+    User <|-- Admin : inherits
+
+    Customer --> APIGateway : uses
+    Worker --> APIGateway : uses
+    Admin --> APIGateway : uses
+
+    APIGateway --> IdentityModule : authenticates all requests
+    
+    %% Module interactions
+    IdentityModule --> Database : stores user data
+    IdentityModule --> NotificationService : sends auth notifications
+    
+    Customer --> BookingModule : creates bookings
+    BookingModule --> WorkerModule : checks availability
+    BookingModule --> PaymentModule : initiates payment
+    BookingModule --> IdentityModule : verifies user
+    
+    Worker --> WorkerModule : manages profile
+    WorkerModule --> IdentityModule : authenticates worker
+    WorkerModule --> NotificationService : job notifications
+    WorkerModule --> Database : stores worker data
+    
+    BookingModule --> Database : stores bookings
+    BookingModule --> NotificationService : booking confirmations
+    
+    PaymentModule --> BookingModule : confirms booking
+    PaymentModule --> WorkerModule : releases payment
+    PaymentModule --> Database : stores transactions
+    PaymentModule --> NotificationService : payment receipts
+    
+    AnalyticsModule --> Database : reads all data
+    AnalyticsModule --> BookingModule : tracks bookings
+    AnalyticsModule --> PaymentModule : analyzes revenue
+    AnalyticsModule --> WorkerModule : monitors performance
+    
+    Admin --> AnalyticsModule : views reports
+    Admin --> WorkerModule : verifies workers
+    Admin --> PaymentModule : handles disputes
+
+    %% Data flow annotations
+    BookingModule ..> WorkerProfile : queries
+    PaymentModule ..> Booking : processes
+    AnalyticsModule ..> Payment : analyzes
+    AnalyticsModule ..> Report : generates
+    
+    %% Module compositions
+    IdentityModule *-- AuthenticationService : contains
+    WorkerModule *-- WorkerProfile : manages
+    BookingModule *-- Booking : creates
+    PaymentModule *-- Payment : processes
+    AnalyticsModule *-- Report : generates
+
+    %% Styling
+    style User fill:#f5f5f5,stroke:#424242,stroke-width:2px
+    style Customer fill:#e1f5fe,stroke:#01579b,stroke-width:3px
+    style Worker fill:#e8f5e9,stroke:#1b5e20,stroke-width:3px
+    style Admin fill:#fce4ec,stroke:#880e4f,stroke-width:3px
+    
+    style IdentityModule fill:#fff3e0,stroke:#e65100,stroke-width:4px
+    style WorkerModule fill:#f3e5f5,stroke:#4a148c,stroke-width:4px
+    style BookingModule fill:#e3f2fd,stroke:#1565c0,stroke-width:4px
+    style PaymentModule fill:#fff8e1,stroke:#f57c00,stroke-width:4px
+    style AnalyticsModule fill:#e0f2f1,stroke:#00695c,stroke-width:4px
+    
+    style APIGateway fill:#ffebee,stroke:#c62828,stroke-width:3px
+    style NotificationService fill:#ede7f6,stroke:#4527a0,stroke-width:3px
+    style Database fill:#efebe9,stroke:#4e342e,stroke-width:3px`
+        };
+
+        // Function to show/hide sections
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Remove active class from all nav buttons
+            document.querySelectorAll('.nav-button').forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show the selected section
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.style.display = 'block';
+            }
+
+            // Add active class to the clicked button
+            event.target.classList.add('active');
+
+            // If UML section is shown, automatically render the diagram
+            if (sectionId === 'UML') {
+                renderUMLDiagram();
+            }
+        }
+
+        // Function to render the UML diagram
+        async function renderUMLDiagram() {
+            const container = document.getElementById('uml-diagram');
+            const errorContainer = document.getElementById('uml-error');
+
+            // Clear previous content and errors
+            container.innerHTML = '';
+            errorContainer.innerHTML = '';
+            errorContainer.style.display = 'none';
+
+            try {
+                // Show loading message
+                container.innerHTML = '<p style="text-align: center; color: #666;">Rendering diagram...</p>';
+
+                // Generate unique ID for this render
+                const graphId = `mermaid-uml-${Date.now()}`;
+
+                // Render the diagram
+                const { svg } = await mermaid.render(graphId, diagrams.uml);
+                container.innerHTML = svg;
+
+                // Add zoom functionality
+                addZoomCapability(container);
+
+                // Store the SVG for export
+                window.currentUMLSVG = svg;
+
+            } catch (error) {
+                console.error('Error rendering UML diagram:', error);
+                errorContainer.style.display = 'block';
+                errorContainer.innerHTML = `Error rendering diagram: ${error.message}`;
+                container.innerHTML = '';
+            }
+        }
+
+        // Function to add zoom capability
+        function addZoomCapability(container) {
+            let scale = 1;
+            const svg = container.querySelector('svg');
+
+            if (!svg) return;
+
+            // Remove any existing wheel listeners
+            const newContainer = container.cloneNode(true);
+            container.parentNode.replaceChild(newContainer, container);
+
+            newContainer.addEventListener('wheel', (e) => {
+                if (e.ctrlKey) {
+                    e.preventDefault();
+                    scale += e.deltaY > 0 ? -0.1 : 0.1;
+                    scale = Math.min(Math.max(0.5, scale), 3);
+                    const svg = newContainer.querySelector('svg');
+                    if (svg) {
+                        svg.style.transform = `scale(${scale})`;
+                        svg.style.transformOrigin = 'center';
+                        svg.style.transition = 'transform 0.2s ease';
+                    }
+                }
+            });
+        }
+
+        // Function to download SVG
+        function downloadSVG() {
+            const svg = document.querySelector('#uml-diagram svg');
+            if (!svg) {
+                alert('Please render the diagram first!');
+                return;
+            }
+
+            // Get the SVG data
+            const svgData = new XMLSerializer().serializeToString(svg);
+
+            // Create a Blob with the SVG data
+            const blob = new Blob([svgData], { type: 'image/svg+xml' });
+
+            // Create download link
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'CleanSyncPro-SystemArchitecture.svg';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Initialize mermaid when the page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            mermaid.initialize({
+                startOnLoad: false,
+                theme: 'default',
+                flowchart: {
+                    htmlLabels: true,
+                    curve: 'linear'
+                }
+            });
+        });
+
+        // Enhanced Mermaid initialization
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'default',
+            er: {
+                diagramPadding: 20,
+                layoutDirection: 'TB',
+                minEntityWidth: 100,
+                minEntityHeight: 75,
+                entityPadding: 15,
+                stroke: '#333',
+                fill: '#f9f9f9'
+            }, flowchart: {
+                htmlLabels: true,
+                curve: 'linear'
+            }
+        });
+
+        // Manually render existing diagrams after initialization
+        document.addEventListener('DOMContentLoaded', function () {
+            mermaid.run();
+        });
+
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.nav-button').forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+
+            // If showing database section and no diagram is loaded, load the full diagram
+            if (sectionId === 'database') {
+                const diagramElement = document.querySelector('#mermaid-diagram');
+                if (!diagramElement || !diagramElement.innerHTML.trim()) {
+                    renderFullDiagram();
+                }
+            }
+        }
+
+        // Function to clear and render diagram
+        async function renderDiagram(diagramCode, title) {
+            const container = document.getElementById('database').querySelector('.mermaid-container');
+            if (!container) return;
+
+            // Find or create the diagram element
+            let diagramElement = container.querySelector('#mermaid-diagram');
+            if (!diagramElement) {
+                diagramElement = document.createElement('div');
+                diagramElement.id = 'mermaid-diagram';
+                container.appendChild(diagramElement);
+            }
+
+            // Find or create error element
+            let errorElement = container.querySelector('.error-message');
+            if (!errorElement) {
+                errorElement = document.createElement('div');
+                errorElement.className = 'error-message';
+                container.appendChild(errorElement);
+            }
+
+            // Clear previous content
+            diagramElement.innerHTML = '';
+            errorElement.style.display = 'none';
+
+            try {
+                // Create a unique ID for the diagram
+                const id = 'mermaid-' + Date.now();
+
+                // Render the diagram
+                const { svg } = await mermaid.render(id, diagramCode);
+                diagramElement.innerHTML = svg;
+
+                // Update the title if provided
+                if (title) {
+                    const h3 = document.getElementById('diagram-title');
+                    if (h3) h3.textContent = title;
+                }
+            } catch (error) {
+                console.error('Mermaid rendering error:', error);
+                errorElement.textContent = 'Error rendering diagram: ' + error.message;
+                errorElement.style.display = 'block';
+            }
+        }
+
+        // Diagram rendering functions for each module
+        function renderFullDiagram() {
+            const diagram = `erDiagram
+        Users ||--o{ UserRoles : has
+        Users ||--o{ RefreshTokens : has
+        Roles ||--o{ UserRoles : contains
+        Workers ||--|| Users : extends
+        Workers ||--o{ WorkerDocuments : has
+        Workers ||--o{ WorkerSkills : has
+        Customers ||--|| Users : extends
+        Bookings ||--|| Customers : created_by
+        Bookings ||--|| Workers : assigned_to
+        Bookings ||--o{ BookingServices : contains
+        Bookings ||--o{ Payments : has
+        Services ||--o{ BookingServices : included_in
+        Subscriptions ||--|| Customers : owned_by
+        Events ||--|| Users : triggered_by
+
+        Users {
+            string id PK
+            string email
+            string password_hash
+            string phone_number
+            boolean email_confirmed
+            datetime created_at
+        }
+
+        Roles {
+            string id PK
+            string name
+            string description
+        }
+
+        Workers {
+            string id PK
+            string user_id FK
+            string first_name
+            string last_name
+            decimal rating
+            string tier
+            boolean is_active
+        }
+
+        Customers {
+            string id PK
+            string user_id FK
+            string customer_type
+            string company_name
+        }
+
+        Bookings {
+            string id PK
+            string customer_id FK
+            string worker_id FK
+            datetime booking_date
+            string status
+            decimal total_amount
+        }
+
+        Services {
+            string id PK
+            string name
+            string category
+            decimal base_price
+            integer duration_minutes
+        }
+
+        Payments {
+            string id PK
+            string booking_id FK
+            decimal amount
+            string status
+            datetime processed_at
+        }
+
+        Subscriptions {
+            string id PK
+            string customer_id FK
+            string plan_name
+            string status
+            datetime start_date
+        }
+
+        Events {
+            string id PK
+            string user_id FK
+            string event_type
+            datetime timestamp
+        }`;
+
+            renderDiagram(diagram, 'Full System ER Diagram');
+        }
+
+        function renderIdentityModule() {
+            const diagram = `erDiagram
+        Users ||--o{ UserRoles : has
+        Users ||--o{ UserClaims : has
+        Users ||--o{ RefreshTokens : has
+        Users ||--o{ LoginAttempts : tracks
+        Roles ||--o{ UserRoles : contains
+        Roles ||--o{ RoleClaims : has
+
+        Users {
+            string id PK
+            string email UK
+            string normalized_email UK
+            string password_hash
+            string phone_number
+            boolean email_confirmed
+            boolean phone_confirmed
+            boolean two_factor_enabled
+            string security_stamp
+            datetime lockout_end
+            integer failed_login_attempts
+            datetime created_at
+            datetime updated_at
+        }
+
+        Roles {
+            string id PK
+            string name UK
+            string normalized_name UK
+            string description
+            boolean is_system_role
+            datetime created_at
+        }
+
+        UserRoles {
+            string user_id PK_FK
+            string role_id PK_FK
+            datetime assigned_at
+            string assigned_by
+        }
+
+        UserClaims {
+            string id PK
+            string user_id FK
+            string claim_type
+            string claim_value
+            datetime created_at
+        }
+
+        RoleClaims {
+            string id PK
+            string role_id FK
+            string claim_type
+            string claim_value
+        }
+
+        RefreshTokens {
+            string id PK
+            string user_id FK
+            string token_hash
+            datetime expires_at
+            boolean is_revoked
+            string created_by_ip
+            datetime created_at
+        }
+
+        LoginAttempts {
+            string id PK
+            string user_id FK
+            string ip_address
+            boolean success
+            string failure_reason
+            datetime attempted_at
+        }`;
+
+            renderDiagram(diagram, 'Identity & Access Management Module');
+        }
+
+        function renderWorkerModule() {
+            const diagram = `erDiagram
+        Workers ||--o{ WorkerDocuments : has
+        Workers ||--o{ WorkerSkills : has
+        Workers ||--o{ WorkerAvailability : has
+        Workers ||--o{ WorkerServiceAreas : covers
+        Workers ||--o{ WorkerRatings : receives
+        Skills ||--o{ WorkerSkills : acquired_by
+        ServiceAreas ||--o{ WorkerServiceAreas : served_by
+        DocumentTypes ||--o{ WorkerDocuments : categorizes
+
+        Workers {
+            string id PK
+            string user_id FK
+            string first_name
+            string last_name
+            date date_of_birth
+            string national_id
+            string address
+            string city
+            string state
+            string zip_code
+            string tier
+            decimal average_rating
+            integer total_jobs
+            boolean is_active
+            boolean is_verified
+            datetime approved_at
+            string approved_by
+        }
+
+        WorkerDocuments {
+            string id PK
+            string worker_id FK
+            string document_type_id FK
+            string document_url
+            string status
+            datetime uploaded_at
+            datetime verified_at
+            string verified_by
+            datetime expires_at
+        }
+
+        DocumentTypes {
+            string id PK
+            string name
+            string description
+            boolean is_required
+            integer validity_days
+        }
+
+        Skills {
+            string id PK
+            string name
+            string category
+            string description
+            boolean requires_certification
+        }
+
+        WorkerSkills {
+            string worker_id PK_FK
+            string skill_id PK_FK
+            integer proficiency_level
+            boolean is_certified
+            datetime acquired_at
+            datetime certified_at
+        }
+
+        WorkerAvailability {
+            string id PK
+            string worker_id FK
+            integer day_of_week
+            time start_time
+            time end_time
+            boolean is_available
+        }
+
+        ServiceAreas {
+            string id PK
+            string name
+            string zip_code
+            string city
+            string state
+        }
+
+        WorkerServiceAreas {
+            string worker_id PK_FK
+            string service_area_id PK_FK
+            boolean is_primary
+            decimal additional_charge
+        }
+
+        WorkerRatings {
+            string id PK
+            string worker_id FK
+            string booking_id FK
+            integer rating
+            string comment
+            datetime created_at
+        }`;
+
+            renderDiagram(diagram, 'Worker Management Module');
+        }
+
+        function renderBookingModule() {
+            const diagram = `erDiagram
+        Bookings ||--o{ BookingServices : contains
+        Bookings ||--|| Customers : placed_by
+        Bookings ||--|| Workers : assigned_to
+        Bookings ||--o{ BookingStatusHistory : tracks
+        Bookings ||--o{ BookingNotes : has
+        Services ||--o{ BookingServices : included_in
+        Services ||--o{ ServicePricing : has
+        TimeSlots ||--o{ Bookings : scheduled_in
+
+        Bookings {
+            string id PK
+            string customer_id FK
+            string worker_id FK
+            string time_slot_id FK
+            datetime booking_date
+            string status
+            string address
+            string city
+            string state
+            string zip_code
+            decimal total_amount
+            decimal discount_amount
+            string cancellation_reason
+            datetime created_at
+            datetime updated_at
+        }
+
+        Services {
+            string id PK
+            string name
+            string category
+            string description
+            decimal base_price
+            integer duration_minutes
+            boolean requires_equipment
+            boolean is_active
+        }
+
+        BookingServices {
+            string booking_id PK_FK
+            string service_id PK_FK
+            integer quantity
+            decimal unit_price
+            decimal total_price
+            string special_instructions
+        }
+
+        ServicePricing {
+            string id PK
+            string service_id FK
+            string customer_type
+            string tier
+            decimal price
+            datetime effective_from
+            datetime effective_to
+        }
+
+        TimeSlots {
+            string id PK
+            datetime start_time
+            datetime end_time
+            integer capacity
+            integer booked_count
+            boolean is_available
+        }
+
+        BookingStatusHistory {
+            string id PK
+            string booking_id FK
+            string old_status
+            string new_status
+            string changed_by
+            string reason
+            datetime changed_at
+        }
+
+        BookingNotes {
+            string id PK
+            string booking_id FK
+            string note_type
+            string content
+            string created_by
+            datetime created_at
+        }`;
+
+            renderDiagram(diagram, 'Booking Engine Module');
+        }
+
+        function renderPaymentModule() {
+            const diagram = `erDiagram
+        Payments ||--|| Bookings : for
+        Payments ||--|| PaymentMethods : using
+        PaymentMethods ||--|| Customers : owned_by
+        Subscriptions ||--|| Customers : belongs_to
+        Subscriptions ||--|| Plans : subscribes_to
+        Subscriptions ||--o{ SubscriptionInvoices : generates
+        Refunds ||--|| Payments : reverses
+
+        Payments {
+            string id PK
+            string booking_id FK
+            string payment_method_id FK
+            decimal amount
+            string currency
+            string status
+            string transaction_id
+            string processor
+            datetime processed_at
+            string failure_reason
+        }
+
+        PaymentMethods {
+            string id PK
+            string customer_id FK
+            string type
+            string last_four
+            string brand
+            string exp_month
+            string exp_year
+            boolean is_default
+            string stripe_id
+            datetime created_at
+        }
+
+        Plans {
+            string id PK
+            string name
+            string type
+            decimal price
+            string billing_cycle
+            integer booking_credits
+            decimal discount_percentage
+            boolean is_active
+        }
+
+        Subscriptions {
+            string id PK
+            string customer_id FK
+            string plan_id FK
+            string status
+            datetime start_date
+            datetime end_date
+            datetime next_billing_date
+            integer credits_remaining
+            string stripe_subscription_id
+        }
+
+        SubscriptionInvoices {
+            string id PK
+            string subscription_id FK
+            decimal amount
+            string status
+            datetime due_date
+            datetime paid_at
+            string invoice_url
+        }
+
+        Refunds {
+            string id PK
+            string payment_id FK
+            decimal amount
+            string reason
+            string status
+            datetime requested_at
+            datetime processed_at
+            string processed_by
+        }`;
+
+            renderDiagram(diagram, 'Payment & Subscription Module');
+        }
+
+        function renderAnalyticsModule() {
+            const diagram = `erDiagram
+        Events ||--|| Users : triggered_by
+        Events ||--o{ EventProperties : has
+        Metrics ||--o{ MetricTags : tagged_with
+        Reports ||--|| Users : generated_by
+        Dashboards ||--o{ DashboardWidgets : contains
+
+        Events {
+            string id PK
+            string user_id FK
+            string event_type
+            string event_category
+            string session_id
+            string ip_address
+            string user_agent
+            datetime timestamp
+        }
+
+        EventProperties {
+            string id PK
+            string event_id FK
+            string property_key
+            string property_value
+            string data_type
+        }
+
+        Metrics {
+            string id PK
+            string metric_name
+            decimal value
+            string unit
+            string aggregation_type
+            datetime timestamp
+                    string source
+        }
+
+        MetricTags {
+            string id PK
+            string metric_id FK
+            string tag_key
+            string tag_value
+        }
+
+        Reports {
+            string id PK
+            string name
+            string type
+            string generated_by FK
+            string parameters
+            string file_url
+            datetime generated_at
+            datetime expires_at
+        }
+
+        Dashboards {
+            string id PK
+            string name
+            string owner_id FK
+            boolean is_public
+            string layout_config
+            datetime created_at
+            datetime updated_at
+        }
+
+        DashboardWidgets {
+            string id PK
+            string dashboard_id FK
+            string widget_type
+            string title
+            string config
+            integer position_x
+            integer position_y
+            integer width
+            integer height
+        }`;
+
+            renderDiagram(diagram, 'Analytics & Reporting Module');
+        }
+
+        // Export SVG function
+        function downloadSVG() {
+            const svg = document.querySelector('#mermaid-diagram svg');
+            if (!svg) {
+                alert('No diagram to download');
+                return;
+            }
+
+            const svgData = new XMLSerializer().serializeToString(svg);
+            const blob = new Blob([svgData], { type: 'image/svg+xml' });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'cleansync-pro-er-diagram.svg';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Add copy functionality to code blocks
+        document.addEventListener('DOMContentLoaded', function () {
+            const codeBlocks = document.querySelectorAll('pre code');
+
+            codeBlocks.forEach(block => {
+                const button = document.createElement('button');
+                button.innerText = 'Copy';
+                button.style.position = 'absolute';
+                button.style.right = '10px';
+                button.style.top = '10px';
+                button.style.padding = '5px 10px';
+                button.style.background = '#667eea';
+                button.style.color = 'white';
+                button.style.border = 'none';
+                button.style.borderRadius = '4px';
+                button.style.cursor = 'pointer';
+                button.style.fontSize = '12px';
+
+                button.onclick = function () {
+                    navigator.clipboard.writeText(block.innerText);
+                    button.innerText = 'Copied!';
+                    setTimeout(() => {
+                        button.innerText = 'Copy';
+                    }, 2000);
+                };
+
+                const pre = block.parentElement;
+                pre.style.position = 'relative';
+                pre.appendChild(button);
+            });
+
+            // Load the full diagram when database section is first shown
+            if (document.getElementById('database').classList.contains('active')) {
+                renderFullDiagram();
+            }
+        });
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function (e) {
+            if (e.ctrlKey || e.metaKey) {
+                switch (e.key) {
+                    case '1':
+                        showSection('overview');
+                        break;
+                    case '2':
+                        showSection('structure');
+                        break;
+                    case '3':
+                        showSection('database');
+                        break;
+                    case '4':
+                        showSection('integration');
+                        break;
+                    case '5':
+                        showSection('implementation');
+                        break;
+                    case '6':
+                        showSection('standards');
+                        break;
+                }
+            }
+        });
+
+        // Add search functionality
+        function addSearchFunctionality() {
+            const searchBox = document.createElement('input');
+            searchBox.type = 'text';
+            searchBox.placeholder = 'Search documentation...';
+            searchBox.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    padding: 10px 20px;
+                    border: 2px solid #667eea;
+                    border-radius: 25px;
+                    width: 300px;
+                    font-size: 14px;
+                    outline: none;
+                    background: white;
+                    z-index: 1000;
+                `;
+
+            searchBox.addEventListener('input', function (e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const sections = document.querySelectorAll('.section');
+
+                sections.forEach(section => {
+                    const text = section.textContent.toLowerCase();
+                    const isMatch = text.includes(searchTerm);
+
+                    if (searchTerm === '') {
+                        // Reset all highlights
+                        section.innerHTML = section.innerHTML.replace(/<mark[^>]*>(.*?)<\/mark>/gi, '$1');
+                    } else if (isMatch) {
+                        // Highlight matching text
+                        highlightText(section, searchTerm);
+                    }
+                });
+            });
+
+            document.body.appendChild(searchBox);
+        }
+
+        function highlightText(element, searchTerm) {
+            const walker = document.createTreeWalker(
+                element,
+                NodeFilter.SHOW_TEXT,
+                null,
+                false
+            );
+
+            const textNodes = [];
+            while (walker.nextNode()) {
+                textNodes.push(walker.currentNode);
+            }
+
+            textNodes.forEach(node => {
+                const text = node.textContent;
+                const regex = new RegExp(`(${searchTerm})`, 'gi');
+                if (regex.test(text)) {
+                    const span = document.createElement('span');
+                    span.innerHTML = text.replace(regex, '<mark style="background-color: yellow;">$1</mark>');
+                    node.parentNode.replaceChild(span, node);
+                }
+            });
+        }
+
+        // Initialize search on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            addSearchFunctionality();
+        });
+
+        // Progress tracker
+        function initializeProgressTracker() {
+            const progressBar = document.createElement('div');
+            progressBar.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    height: 4px;
+                    background-color: #667eea;
+                    width: 0%;
+                    transition: width 0.3s ease;
+                    z-index: 1001;
+                `;
+            document.body.appendChild(progressBar);
+
+            window.addEventListener('scroll', () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                progressBar.style.width = scrolled + '%';
+            });
+        }
+
+        // Initialize progress tracker
+        document.addEventListener('DOMContentLoaded', initializeProgressTracker);
+
+        // Print friendly version
+        function printFriendly() {
+            const printWindow = window.open('', '_blank');
+            const content = document.querySelector('.container').innerHTML;
+
+            printWindow.document.write(`
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <title>CleanSync Pro - Documentation</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; line-height: 1.6; }
+                            pre { background: #f4f4f4; padding: 10px; overflow-x: auto; }
+                            h1, h2, h3 { color: #333; }
+                            .nav-button, .diagram-button, button { display: none !important; }
+                            .section { display: block !important; page-break-after: always; }
+                            @media print {
+                                .no-print { display: none !important; }
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <h1>CleanSync Pro - Complete Implementation Guide</h1>
+                        ${content}
+                    </body>
+                    </html>
+                `);
+
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // Add print button
+        document.addEventListener('DOMContentLoaded', function () {
+            const printBtn = document.createElement('button');
+            printBtn.textContent = '🖨️ Print';
+            printBtn.style.cssText = `
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    padding: 10px 20px;
+                    background: #6c757d;
+                    color: white;
+                    border: none;
+                    border-radius: 25px;
+                    cursor: pointer;
+                    font-size: 14px;
+                    z-index: 1000;
+                `;
+            printBtn.onclick = printFriendly;
+            document.body.appendChild(printBtn);
+        });
+
+        // Theme toggle
+        function initializeThemeToggle() {
+            const isDarkMode = localStorage.getItem('darkMode') === 'true';
+            if (isDarkMode) {
+                document.body.classList.add('dark-mode');
+            }
+
+            const themeToggle = document.createElement('button');
+            themeToggle.innerHTML = isDarkMode ? '☀️' : '🌙';
+            themeToggle.style.cssText = `
+                    position: fixed;
+                    bottom: 80px;
+                    right: 20px;
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 50%;
+                    background: #667eea;
+                    color: white;
+                    border: none;
+                    cursor: pointer;
+                    font-size: 20px;
+                    z-index: 1000;
+                `;
+
+            themeToggle.onclick = function () {
+                document.body.classList.toggle('dark-mode');
+                const isDark = document.body.classList.contains('dark-mode');
+                localStorage.setItem('darkMode', isDark);
+                themeToggle.innerHTML = isDark ? '☀️' : '🌙';
+            };
+
+            document.body.appendChild(themeToggle);
+        }
+
+        // Dark mode styles
+        const darkModeStyles = document.createElement('style');
+        darkModeStyles.textContent = `
+                .dark-mode {
+                    background-color: #1a1a1a;
+                    color: #e0e0e0;
+                }
+                .dark-mode .section,
+                .dark-mode .navigation {
+                    background-color: #2a2a2a;
+                    color: #e0e0e0;
+                }
+                .dark-mode pre {
+                    background-color: #1e1e1e;
+                    border-color: #444;
+                }
+                .dark-mode .info-box {
+                    background-color: #1e3a5a;
+                    border-color: #2196f3;
+                }
+                .dark-mode .warning-box {
+                    background-color: #5a4a1e;
+                    border-color: #ffc107;
+                }
+                .dark-mode .success-box {
+                    background-color: #1e5a2a;
+                    border-color: #28a745;
+                }
+                .dark-mode .error-box {
+                    background-color: #5a1e1e;
+                    border-color: #dc3545;
+                }
+                .dark-mode h2, .dark-mode h3 {
+                    color: #e0e0e0;
+                }
+                .dark-mode table {
+                    background-color: #2a2a2a;
+                }
+                .dark-mode th {
+                    background-color: #667eea;
+                }
+                .dark-mode td {
+                    border-color: #444;
+                }
+                .dark-mode tr:hover {
+                    background-color: #3a3a3a;
+                }
+            `;
+        document.head.appendChild(darkModeStyles);
+
+        // Initialize theme toggle
+        document.addEventListener('DOMContentLoaded', initializeThemeToggle);
+
+        // Analytics tracking (optional)
+        function trackEvent(category, action, label) {
+            if (typeof gtag !== 'undefined') {
+                gtag('event', action, {
+                    'event_category': category,
+                    'event_label': label
+                });
+            }
+        }
+
+        // Track section views
+        const originalShowSection = showSection;
+        showSection = function (sectionId) {
+            originalShowSection(sectionId);
+            trackEvent('Navigation', 'section_view', sectionId);
+        };
+
+        // Initialize everything when DOM is ready
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('CleanSync Pro Documentation loaded successfully!');
+
+            // Show welcome message
+            const welcomeMsg = document.createElement('div');
+            welcomeMsg.style.cssText = `
+                    position: fixed;
+                    bottom: 20px;
+                    left: 20px;
+                    padding: 15px 25px;
+                    background: #667eea;
+                    color: white;
+                    border-radius: 8px;
+                    font-size: 14px;
+                    z-index: 1000;
+                    animation: slideIn 0.5s ease-out;
+                `;
+            welcomeMsg.textContent = 'Welcome to CleanSync Pro Documentation! Use Ctrl+1-6 for quick navigation.';
+            document.body.appendChild(welcomeMsg);
+
+            setTimeout(() => {
+                welcomeMsg.style.animation = 'slideOut 0.5s ease-out';
+                setTimeout(() => welcomeMsg.remove(), 500);
+            }, 5000);
+        });
+
+        // Add animations
+        const animations = document.createElement('style');
+        animations.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(-100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(-100%); opacity: 0; }
+                }
+            `;
+        document.head.appendChild(animations);
+    </script>
+</body>
+</html>

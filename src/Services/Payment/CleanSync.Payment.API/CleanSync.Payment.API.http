@@ -1,0 +1,6 @@
+@CleanSync.Payment.API_HostAddress = http://localhost:5089
+
+GET {{CleanSync.Payment.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

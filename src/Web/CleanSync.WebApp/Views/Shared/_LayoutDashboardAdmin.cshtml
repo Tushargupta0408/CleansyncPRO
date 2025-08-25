@@ -1,0 +1,28 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    @await Html.PartialAsync("_HeadDashboard")
+</head>
+<body class=" layout-fluid">
+
+    @* ---------------- Header ---------------- *@
+    @await Html.PartialAsync("_HeaderDashboardAdmin")
+
+    @* ---------------- Main Content ---------------- *@
+    <main role="main" class="custom-cursor">
+
+
+        @RenderBody()
+        @await Html.PartialAsync("_FooterDashboard")
+    </main>
+
+    @* ---------------- Scripts ---------------- *@
+    @await Html.PartialAsync("_ScriptsDashboardAdmin")
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

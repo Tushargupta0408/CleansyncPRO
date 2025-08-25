@@ -1,0 +1,1701 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Intelligent Booking Engine - Complete Flow</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10~/Dashboard/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        h2 {
+            color: #555;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+
+        .navigation {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .nav-button {
+            padding: 10px 20px;
+            margin: 5px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+            .nav-button:hover {
+                background: #45a049;
+            }
+
+            .nav-button.active-button {
+                background: #2e7d32;
+            }
+
+        .diagram-container {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            min-height: 400px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .connection-legend {
+            background: #fffde7;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid #f9a825;
+        }
+
+        .connection-info {
+            background: #e3f2fd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #2196F3;
+        }
+
+        .implementation-notes {
+            background: #e8f5e9;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #4caf50;
+        }
+
+        .library-section {
+            background: #f3e5f5;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #ab47bc;
+        }
+
+        .mermaid-container {
+            text-align: center;
+            overflow-x: auto;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .error-message {
+            color: red;
+            display: none;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin: 5px 0;
+        }
+
+        .warning-note {
+            background: #ffebee;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #ef5350;
+            color: #c62828;
+        }
+
+        pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Intelligent Booking Engine System</h1>
+    <p class="subtitle">Advanced Scheduling & Dynamic Pricing for CleanSync Pro</p>
+
+    <div class="navigation">
+        <button class="nav-button active-button" onclick="showDiagram('overview')">System Overview</button>
+        <button class="nav-button" onclick="showDiagram('pricing')">Dynamic Pricing</button>
+        <button class="nav-button" onclick="showDiagram('scheduling')">Resource Scheduling</button>
+        <button class="nav-button" onclick="showDiagram('realtime')">Real-Time Booking</button>
+        <button class="nav-button" onclick="showDiagram('rules')">Business Rules</button>
+        <button class="nav-button" onclick="showDiagram('uml')">UML Class Diagram</button>
+    </div>
+
+    <div class="connection-legend">
+        <h3>🔗 Module Integration Points:</h3>
+        <p><strong>🟢 Booking Flow</strong> | <strong>💰 Pricing Logic</strong> | <strong>📅 Scheduling</strong> | <strong>⚡ Real-Time Updates</strong> | <strong>🔵 Authentication Flow</strong> | <strong>🟢 Success Path</strong> | <strong>🔴 Security Alert</strong> | <strong>🟣 API Integration</strong></p>
+        <p>This module integrates with: Identity Management, Worker Management, Payment System, and Analytics</p>
+    </div>
+
+    <!-- Overview Diagram -->
+    <div id="overview" class="diagram-container active">
+        <h2>Intelligent Booking Engine Overview</h2>
+        <div class="connection-info">
+            <strong>Core Components:</strong> Dynamic Pricing, Resource Scheduling, Real-Time Management, Business Rules
+        </div>
+        <div class="implementation-notes">
+            <strong>Implementation Order for Beginners:</strong>
+            <ol>
+                <li>Basic booking CRUD operations with Entity Framework</li>
+                <li>Simple availability checking logic</li>
+                <li>Basic pricing calculation (fixed prices)</li>
+                <li>Add dynamic pricing factors</li>
+                <li>Implement real-time updates with SignalR</li>
+                <li>Add advanced scheduling features</li>
+            </ol>
+        </div>
+        <div class="library-section">
+            <strong>🛠️ Recommended Libraries:</strong>
+            <ul>
+                <li><strong>SignalR</strong> - Real-time booking updates</li>
+                <li><strong>Hangfire</strong> - Background job scheduling</li>
+                <li><strong>ML.NET</strong> - Demand forecasting</li>
+                <li><strong>Polly</strong> - Resilience and transient fault handling</li>
+                <li><strong>MediatR</strong> - CQRS pattern implementation</li>
+            </ul>
+        </div>
+        <div class="error-message" id="overview-error"></div>
+        <div id="overview-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- Dynamic Pricing Diagram -->
+    <div id="pricing" class="diagram-container">
+        <h2>Dynamic Pricing System</h2>
+        <div class="connection-info">
+            <strong>Pricing Factors:</strong> Base Price, Demand Multiplier, Time of Day, Worker Rating, Service Type
+        </div>
+        <div class="implementation-notes">
+            <strong>Beginner Implementation Steps:</strong>
+            <ul>
+                <li>Start with a simple base price lookup table</li>
+                <li>Add time-based multipliers (weekday/weekend)</li>
+                <li>Implement demand-based pricing with basic rules</li>
+                <li>Use ML.NET for demand prediction (advanced)</li>
+            </ul>
+        </div>
+        <div class="library-section">
+            <strong>🛠️ Libraries for Pricing:</strong>
+            <ul>
+                <li><strong>NRules</strong> - Business rules engine for pricing logic</li>
+                <li><strong>ML.NET</strong> - Machine learning for demand forecasting</li>
+                <li><strong>AutoMapper</strong> - Map pricing DTOs</li>
+                <li><strong>FluentValidation</strong> - Validate pricing parameters</li>
+            </ul>
+        </div>
+        <div class="warning-note">
+            <strong>⚠️ Important:</strong> Always log pricing calculations for audit purposes and customer transparency.
+        </div>
+        <div class="error-message" id="pricing-error"></div>
+        <div id="pricing-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- Resource Scheduling Diagram -->
+    <div id="scheduling" class="diagram-container">
+        <h2>Advanced Resource Scheduling</h2>
+        <div class="connection-info">
+            <strong>Scheduling Features:</strong> Worker Availability, Travel Time, Skill Matching, Buffer Management
+        </div>
+        <div class="implementation-notes">
+            <strong>Database Tables Needed:</strong>
+            <ul>
+                <li>Bookings (Id, CustomerId, WorkerId, ServiceId, StartTime, EndTime, Status)</li>
+                <li>WorkerAvailability (Id, WorkerId, DayOfWeek, StartTime, EndTime)</li>
+                <li>ServiceDurations (Id, ServiceId, BaseDuration, BufferTime)</li>
+                <li>WorkerSkills (Id, WorkerId, SkillId, Level)</li>
+            </ul>
+        </div>
+        <div class="library-section">
+            <strong>🛠️ Scheduling Libraries:</strong>
+            <ul>
+                <li><strong>NCrontab</strong> - Recurring schedule parsing</li>
+                <li><strong>GeoCoordinate.NetCore</strong> - Distance calculations</li>
+                <li><strong>Google OR-Tools</strong> - Route optimization (advanced)</li>
+                <li><strong>Ical.Net</strong> - Calendar format support</li>
+            </ul>
+        </div>
+        <div class="error-message" id="scheduling-error"></div>
+        <div id="scheduling-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- Real-Time Booking Diagram -->
+    <div id="realtime" class="diagram-container">
+        <h2>Real-Time Booking Management</h2>
+        <div class="connection-info">
+            <strong>Real-Time Features:</strong> Live Updates, Concurrent Booking Handling, WebSocket Communication
+        </div>
+        <div class="implementation-notes">
+            <strong>SignalR Implementation:</strong>
+            <ul>
+                <li>Create BookingHub for real-time communication</li>
+                <li>Use Groups for worker-specific updates</li>
+                <li>Implement connection management</li>
+                <li>Handle reconnection scenarios</li>
+            </ul>
+        </div>
+        <div class="library-section">
+            <strong>🛠️ Real-Time Libraries:</strong>
+            <ul>
+                <li><strong>SignalR Core</strong> - WebSocket communication</li>
+                <li><strong>StackExchange.Redis</strong> - Distributed cache for state</li>
+                <li><strong>MassTransit</strong> - Message bus for events</li>
+                <li><strong>Serilog</strong> - Structured logging</li>
+            </ul>
+        </div>
+        <div class="error-message" id="realtime-error"></div>
+        <div id="realtime-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- Business Rules Diagram -->
+    <div id="rules" class="diagram-container">
+        <h2>Business Rules Engine</h2>
+        <div class="connection-info">
+            <strong>Rule Categories:</strong> Cancellation Policies, SLA Management, Special Events, Accessibility
+        </div>
+        <div class="implementation-notes">
+            <strong>Rule Implementation Pattern:</strong>
+            <ul>
+                <li>Use Strategy pattern for different rule types</li>
+                <li>Store rules in database for runtime configuration</li>
+                <li>Implement rule versioning for changes</li>
+                <li>Create audit trail for rule execution</li>
+            </ul>
+        </div>
+        <div class="library-section">
+            <strong>🛠️ Business Rules Libraries:</strong>
+            <ul>
+                <li><strong>NRules</strong> - Rule engine framework</li>
+                <li><strong>FluentValidation</strong> - Input validation rules</li>
+                <li><strong>Quartz.NET</strong> - Scheduled rule execution</li>
+                <li><strong>DynamicExpresso</strong> - Dynamic rule expressions</li>
+            </ul>
+        </div>
+        <div class="error-message" id="rules-error"></div>
+        <div id="rules-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- UML Class Diagram -->
+
+    <div id="uml" class="diagram-container">
+        <h2>Intelligent Booking Engine System - UML Class Diagram</h2>
+        <div class="connection-info">
+            <strong>Rule Categories:</strong> Cancellation Policies, SLA Management, Special Events, Accessibility
+        </div>
+        <div class="implementation-notes">
+            <strong>Rule Implementation Pattern:</strong>
+            <ul>
+                <li>Use Strategy pattern for different rule types</li>
+                <li>Store rules in database for runtime configuration</li>
+                <li>Implement rule versioning for changes</li>
+                <li>Create audit trail for rule execution</li>
+            </ul>
+        </div>
+        <div class="library-section">
+            <strong>🛠️ Business Rules Libraries:</strong>
+            <ul>
+                <li><strong>NRules</strong> - Rule engine framework</li>
+                <li><strong>FluentValidation</strong> - Input validation rules</li>
+                <li><strong>Quartz.NET</strong> - Scheduled rule execution</li>
+                <li><strong>DynamicExpresso</strong> - Dynamic rule expressions</li>
+            </ul>
+        </div>
+        <div class="error-message" id="uml-error"></div>
+        <div id="uml-diagram" class="mermaid-container"></div>
+    </div>
+    <script>
+        // Initialize mermaid
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'default',
+            flowchart: {
+                htmlLabels: true,
+                curve: 'linear',
+                rankSpacing: 70,
+                nodeSpacing: 50,
+                padding: 20
+            }
+        });
+
+        // Store diagram definitions
+        const diagrams = {
+            overview: `flowchart TB
+            Start([Intelligent Booking Engine]):::startEnd
+
+            %% Main Components
+            Start --> BookingRequest[Booking Request]:::process
+            BookingRequest --> CheckAuth{Authenticated?}:::decision
+            CheckAuth -->|No| AuthError[Authentication Required]:::error
+            CheckAuth -->|Yes| LoadService[Load Service Details]:::process
+
+            %% Service Selection
+            LoadService --> ServiceSelect[Select Service<br/>- Standard Clean<br/>- Deep Clean<br/>- Move-in/out<br/>- Commercial]:::interface
+                ServiceSelect --> CheckAvailability[Check Worker Availability]:::process
+
+            %% Availability Check
+            CheckAvailability --> AvailabilityEngine{Availability Engine}:::decision
+            AvailabilityEngine -->|No Workers| NoAvailability[No Workers Available<br/>Suggest Alternative Times]:::error
+            AvailabilityEngine -->|Workers Found| CalculatePrice[Calculate Dynamic Price]:::process
+
+            %% Pricing Engine
+            CalculatePrice --> PricingFactors[Apply Pricing Factors<br/>- Base Price<br/>- Demand Multiplier<br/>- Time Factor<br/>- Distance Fee]:::process
+            PricingFactors --> ApplyDiscounts[Apply Discounts<br/>- Loyalty Program<br/>- Promo Codes<br/>- Enterprise Contracts]:::process
+            ApplyDiscounts --> ShowPrice[Display Final Price]:::interface
+
+            %% Booking Confirmation
+            ShowPrice --> ConfirmBooking{Confirm Booking?}:::decision
+            ConfirmBooking -->|No| CancelFlow[Cancel Booking Flow]:::error
+            ConfirmBooking -->|Yes| CreateBooking[Create Booking Record]:::database
+
+            %% Worker Assignment
+            CreateBooking --> AssignWorker[Assign Best Worker<br/>- Skill Match<br/>- Rating Score<br/>- Distance<br/>- Availability]:::process
+            AssignWorker --> OptimizeRoute[Optimize Worker Route]:::process
+
+            %% Real-Time Updates
+            OptimizeRoute --> NotifyWorker[Notify Worker<br/>Real-time Update]:::notification
+            NotifyWorker --> NotifyCustomer[Notify Customer<br/>Booking Confirmation]:::notification
+
+            %% Integration Points
+            NotifyCustomer --> PaymentModule[Initialize Payment<br/>→ Payment Module]:::integration
+            PaymentModule --> UpdateAnalytics[Update Analytics<br/>→ Analytics Module]:::integration
+
+            %% End States
+            UpdateAnalytics --> End([Booking Complete]):::startEnd
+            AuthError --> End
+            NoAvailability --> End
+            CancelFlow --> End
+
+            %% Styling
+            classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+            classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+            classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+            classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+            classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+            classDef database fill:#777,stroke:#555,color:#fff
+            classDef integration fill:#9467bd,stroke:#7b4ea8,color:#fff
+            classDef notification fill:#17a2b8,stroke:#138496,color:#fff
+            classDef interface fill:#6c757d,stroke:#545b62,color:#fff`,
+
+            pricing: `flowchart TB
+            Start([Dynamic Pricing Engine]):::startEnd
+
+            %% Pricing Request
+            Start --> PriceRequest[Price Calculation Request<br/>- Service Type<br/>- Date/Time<br/>- Location<br/>- Duration]:::process
+
+            %% Base Price Lookup
+            PriceRequest --> GetBasePrice[Get Base Price<br/>FROM ServicePrices Table]:::database
+            GetBasePrice --> CheckDateTime{Check Date/Time}:::decision
+
+            %% Time-based Pricing
+            CheckDateTime -->|Weekend| WeekendMultiplier[Apply Weekend Rate<br/>x1.3 multiplier]:::process
+            CheckDateTime -->|Weekday Peak| PeakMultiplier[Apply Peak Hours<br/>x1.2 multiplier<br/>7-9AM, 5-7PM]:::process
+            CheckDateTime -->|Weekday Normal| NormalRate[Standard Rate<br/>x1.0 multiplier]:::process
+
+            %% Demand Analysis
+            WeekendMultiplier --> DemandCheck[Check Current Demand]:::process
+            PeakMultiplier --> DemandCheck
+            NormalRate --> DemandCheck
+
+            DemandCheck --> LoadDemandData[Load Demand Data<br/>- Current Bookings<br/>- Available Workers<br/>- Historical Data]:::database
+
+            %% ML Prediction
+            LoadDemandData --> MLPredict{Use ML Prediction?}:::decision
+            MLPredict -->|Yes| RunMLModel[Run ML.NET Model<br/>- Load trained model<br/>- Input features<br/>- Get prediction]:::process
+            MLPredict -->|No| SimpleDemand[Simple Demand Calc<br/>Bookings/Workers Ratio]:::process
+
+            %% Surge Pricing
+            RunMLModel --> SurgeCalc[Calculate Surge Factor]:::process
+            SimpleDemand --> SurgeCalc
+
+            SurgeCalc --> SurgeLevel{Surge Level}:::decision
+            SurgeLevel -->|High >80%| HighSurge[Apply High Surge<br/>x1.5 multiplier]:::process
+            SurgeLevel -->|Medium 60-80%| MediumSurge[Apply Medium Surge<br/>x1.25 multiplier]:::process
+            SurgeLevel -->|Low <60%| NoSurge[No Surge Applied]:::process
+
+            %% Worker Rating Factor
+            HighSurge --> WorkerFactor[Worker Rating Factor]:::process
+            MediumSurge --> WorkerFactor
+            NoSurge --> WorkerFactor
+
+            WorkerFactor --> RatingCheck{Worker Rating}:::decision
+            RatingCheck -->|5 Stars| PremiumRate[Premium Worker<br/>+15% price]:::process
+            RatingCheck -->|4+ Stars| StandardWorkerRate[Standard Rate]:::process
+            RatingCheck -->|<4 Stars| DiscountRate[Discounted Rate<br/>-10% price]:::process
+
+            %% Distance Calculation
+            PremiumRate --> DistanceCalc[Calculate Distance Fee]:::process
+            StandardWorkerRate --> DistanceCalc
+            DiscountRate --> DistanceCalc
+
+            DistanceCalc --> GetCoordinates[Get Coordinates<br/>- Customer Location<br/>- Worker Location]:::database
+            GetCoordinates --> CalcDistance[Calculate Distance<br/>Using Haversine Formula]:::process
+
+            CalcDistance --> DistanceFee{Distance > 10km?}:::decision
+            DistanceFee -->|Yes| AddDistanceFee[Add Distance Fee<br/>$2 per additional km]:::process
+            DistanceFee -->|No| NoDistanceFee[No Distance Fee]:::process
+
+            %% Loyalty & Discounts
+            AddDistanceFee --> CheckLoyalty[Check Loyalty Status]:::process
+            NoDistanceFee --> CheckLoyalty
+
+            CheckLoyalty --> LoyaltyLevel{Loyalty Level}:::decision
+            LoyaltyLevel -->|Gold| GoldDiscount[Gold Member<br/>-20% discount]:::success
+            LoyaltyLevel -->|Silver| SilverDiscount[Silver Member<br/>-10% discount]:::success
+            LoyaltyLevel -->|None| NoLoyaltyDiscount[No Loyalty Discount]:::process
+
+            %% Enterprise Contracts
+            GoldDiscount --> CheckEnterprise[Check Enterprise Contract]:::process
+            SilverDiscount --> CheckEnterprise
+            NoLoyaltyDiscount --> CheckEnterprise
+
+            CheckEnterprise --> EnterpriseContract{Has Contract?}:::decision
+            EnterpriseContract -->|Yes| ApplyContractRate[Apply Contract Rate<br/>Override Standard Pricing]:::process
+            EnterpriseContract -->|No| StandardPricing[Use Calculated Price]:::process
+
+            %% Final Price
+            ApplyContractRate --> ValidatePrice[Validate Final Price<br/>- Min/Max limits<br/>- Sanity checks]:::process
+            StandardPricing --> ValidatePrice
+
+            ValidatePrice --> StorePriceLog[Store Price Calculation<br/>- All factors<br/>- Final price<br/>- Timestamp]:::database
+
+            StorePriceLog --> ReturnPrice[Return Final Price<br/>With Breakdown]:::success
+
+            ReturnPrice --> End([Price Calculated]):::startEnd
+
+            %% Styling
+            classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+            classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+            classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+            classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+            classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+            classDef database fill:#777,stroke:#555,color:#fff`,
+
+            scheduling: `flowchart TB
+            Start([Resource Scheduling Engine]):::startEnd
+
+            %% Scheduling Request
+            Start --> ScheduleRequest[Schedule Request<br/>- Service Type<br/>- Preferred Time<br/>- Duration<br/>- Location]:::process
+
+            %% Load Resources
+            ScheduleRequest --> LoadWorkers[Load Available Workers<br/>- Active Status<br/>- Within Service Area<br/>- Has Required Skills]:::database
+
+            LoadWorkers --> FilterSkills{Filter by Skills}:::decision
+            FilterSkills -->|Service Match| SkillMatched[Workers with<br/>Required Skills]:::success
+            FilterSkills -->|No Match| NoSkillMatch[No Qualified Workers]:::error
+
+            %% Availability Check
+            SkillMatched --> CheckCalendar[Check Worker Calendars]:::process
+            CheckCalendar --> LoadAvailability[Load Availability Data<br/>- Regular Schedule<br/>- Time Off<br/>- Existing Bookings]:::database
+
+            LoadAvailability --> TimeSlotCheck{Time Slot Available?}:::decision
+            TimeSlotCheck -->|Not Available| CheckNextWorker[Check Next Worker]:::process
+            TimeSlotCheck -->|Available| CalculateTravel[Calculate Travel Time]:::process
+
+            CheckNextWorker --> MoreWorkers{More Workers?}:::decision
+            MoreWorkers -->|Yes| CheckCalendar
+            MoreWorkers -->|No| SuggestAlternative[Suggest Alternative Times]:::process
+
+            %% Travel Time Optimization
+            CalculateTravel --> GetPreviousJob[Get Previous Job Location<br/>If exists]:::database
+            GetPreviousJob --> EstimateTravel[Estimate Travel Time<br/>- Distance API<br/>- Traffic Data<br/>- Buffer Time]:::process
+
+            EstimateTravel --> TravelFeasible{Travel Feasible?}:::decision
+            TravelFeasible -->|Too Far| MarkUnavailable[Mark Slot Unavailable]:::error
+            TravelFeasible -->|OK| AddToAvailable[Add to Available List]:::success
+
+            MarkUnavailable --> CheckNextWorker
+            AddToAvailable --> ScoreWorker[Score Worker<br/>- Distance: 40%<br/>- Rating: 30%<br/>- Experience: 20%<br/>- Cost: 10%]:::process
+
+            %% Multi-dimensional Optimization
+            ScoreWorker --> AllWorkersChecked{All Workers Checked?}:::decision
+            AllWorkersChecked -->|No| CheckNextWorker
+            AllWorkersChecked -->|Yes| RankWorkers[Rank Workers by Score]:::process
+
+            %% Buffer Management
+            RankWorkers --> ApplyBuffers[Apply Buffer Times<br/>- Service Buffer: 15min<br/>- Travel Buffer: +20%<br/>- Break Times]:::process
+
+            ApplyBuffers --> CheckCapacity{Check Daily Capacity}:::decision
+            CheckCapacity -->|Over Capacity| CapacityManagement[Capacity Overflow<br/>- Offer Overtime<br/>- Redistribute Jobs<br/>- Waitlist Option]:::process
+            CheckCapacity -->|Within Capacity| ConfirmSlot[Confirm Time Slot]:::success
+
+            %% Job Chaining
+            ConfirmSlot --> CheckJobChain{Enable Job Chaining?}:::decision
+            CheckJobChain -->|Yes| OptimizeRoute[Optimize Daily Route<br/>- Minimize travel<br/>- Group by area<br/>- Consider traffic]:::process
+                CheckJobChain -->|No| SingleBooking[Single Booking Slot]:::process
+
+            %% Route Optimization
+            OptimizeRoute --> RunOptimization[Run Route Algorithm<br/>- TSP Solver<br/>- Time Windows<br/>- Priority Jobs]:::process
+            RunOptimization --> ValidateRoute{Route Valid?}:::decision
+            ValidateRoute -->|Invalid| ReoptimizeRoute[Re-optimize with<br/>Relaxed Constraints]:::process
+            ValidateRoute -->|Valid| SaveSchedule[Save Schedule]:::database
+
+            SingleBooking --> SaveSchedule
+            ReoptimizeRoute --> SaveSchedule
+            CapacityManagement --> SaveSchedule
+
+            %% Conflict Resolution
+            SaveSchedule --> ConflictCheck{Check Conflicts}:::decision
+            ConflictCheck -->|Conflict Found| ResolveConflict[Resolve Conflict<br/>- Priority Rules<br/>- Customer Rank<br/>- First Come First Serve]:::process
+            ConflictCheck -->|No Conflict| CommitSchedule[Commit Schedule<br/>- Lock Time Slot<br/>- Update Calendar]:::success
+
+            ResolveConflict --> NotifyAffected[Notify Affected Parties]:::notification
+            NotifyAffected --> CommitSchedule
+
+            %% Alternative Suggestions
+            SuggestAlternative --> FindAlternatives[Find Alternative Slots<br/>- Next 7 days<br/>- Similar times<br/>- Different workers]:::process
+            FindAlternatives --> RankAlternatives[Rank Alternatives<br/>- Customer preference<br/>- Worker match<br/>- Price impact]:::process
+            RankAlternatives --> PresentOptions[Present Options<br/>to Customer]:::interface
+
+            %% End States
+            CommitSchedule --> End([Schedule Confirmed]):::startEnd
+            PresentOptions --> End
+            NoSkillMatch --> End
+
+            %% Styling
+            classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+            classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+            classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+            classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+            classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+            classDef database fill:#777,stroke:#555,color:#fff
+            classDef notification fill:#17a2b8,stroke:#138496,color:#fff
+            classDef interface fill:#6c757d,stroke:#545b62,color:#fff`,
+
+            realtime: `flowchart TB
+            Start([Real-Time Booking Management]):::startEnd
+
+            %% WebSocket Connection
+            Start --> ClientConnect[Client Connects<br/>WebSocket/SignalR]:::process
+            ClientConnect --> Authenticate{Authenticate User}:::decision
+            Authenticate -->|Failed| ConnectionDenied[Connection Denied]:::error
+            Authenticate -->|Success| EstablishConnection[Establish Connection<br/>- Generate ConnectionId<br/>- Join User Group]:::success
+
+            %% Connection Management
+            EstablishConnection --> ConnectionPool[Add to Connection Pool<br/>- Track Active Users<br/>- Monitor Health]:::database
+            ConnectionPool --> SubscribeEvents[Subscribe to Events<br/>- Booking Updates<br/>- Worker Status<br/>- Price Changes]:::process
+
+            %% Booking Creation
+            SubscribeEvents --> BookingAction{User Action}:::decision
+            BookingAction -->|Create Booking| InitiateBooking[Initiate Booking<br/>- Generate BookingId<br/>- Lock Resources]:::process
+
+            %% Optimistic Locking
+            InitiateBooking --> AcquireLock[Acquire Distributed Lock<br/>- Redis Lock<br/>- 30s timeout<br/>- Booking key]:::security
+            AcquireLock --> LockResult{Lock Acquired?}:::decision
+            LockResult -->|Failed| ConcurrentConflict[Concurrent Booking<br/>Conflict Detected]:::error
+            LockResult -->|Success| ProcessBooking[Process Booking<br/>- Validate Data<br/>- Check Availability]:::process
+
+            %% Real-time Validation
+            ProcessBooking --> RealtimeCheck[Real-time Validation<br/>- Worker Still Available<br/>- Price Still Valid<br/>- No Conflicts]:::process
+            RealtimeCheck --> ValidationResult{Valid?}:::decision
+            ValidationResult -->|Invalid| BookingFailed[Booking Failed<br/>- Release Lock<br/>- Notify User]:::error
+            ValidationResult -->|Valid| ConfirmBooking[Confirm Booking<br/>- Update Database<br/>- Reserve Slot]:::database
+
+            %% Broadcast Updates
+            ConfirmBooking --> BroadcastUpdate[Broadcast Update]:::notification
+            BroadcastUpdate --> NotifyGroups{Notify Groups}:::decision
+
+            NotifyGroups -->|Customer| NotifyCustomer[Notify Customer<br/>- Booking Confirmed<br/>- Details Update]:::notification
+            NotifyGroups -->|Worker| NotifyWorker[Notify Worker<br/>- New Assignment<br/>- Calendar Update]:::notification
+            NotifyGroups -->|Admin| NotifyAdmin[Update Dashboard<br/>- Live Statistics<br/>- System Status]:::notification
+
+            %% Worker Status Updates
+            BookingAction -->|Worker Update| WorkerStatusUpdate[Worker Status Change<br/>- Online/Offline<br/>- Location Update<br/>- Job Complete]:::process
+            WorkerStatusUpdate --> ValidateWorkerUpdate{Validate Update}:::decision
+            ValidateWorkerUpdate -->|Valid| UpdateWorkerState[Update Worker State<br/>- Database<br/>- Cache<br/>- Memory]:::database
+            ValidateWorkerUpdate -->|Invalid| RejectUpdate[Reject Update]:::error
+
+            UpdateWorkerState --> BroadcastWorkerUpdate[Broadcast Worker Update<br/>To Relevant Clients]:::notification
+
+            %% Waitlist Management
+            ConcurrentConflict --> CheckWaitlist{Add to Waitlist?}:::decision
+            CheckWaitlist -->|Yes| AddToWaitlist[Add to Waitlist<br/>- Priority Queue<br/>- Notification Preference]:::database
+            CheckWaitlist -->|No| NotifyUnavailable[Notify Unavailable]:::notification
+
+            AddToWaitlist --> MonitorCancellations[Monitor Cancellations<br/>Real-time Trigger]:::process
+            MonitorCancellations --> CancellationDetected{Cancellation?}:::decision
+            CancellationDetected -->|Yes| ProcessWaitlist[Process Waitlist<br/>- Check Priority<br/>- Notify Next<br/>- Auto-book Option]:::process
+            CancellationDetected -->|No| ContinueMonitoring[Continue Monitoring]:::process
+
+            %% Connection Resilience
+            EstablishConnection --> MonitorConnection[Monitor Connection<br/>- Heartbeat<br/>- Latency Check<br/>- Error Detection]:::process
+            MonitorConnection --> ConnectionIssue{Connection Issue?}:::decision
+            ConnectionIssue -->|Disconnected| HandleDisconnect[Handle Disconnect<br/>- Save State<br/>- Queue Messages<br/>- Cleanup]:::process
+            ConnectionIssue -->|Healthy| ContinueMonitoring2[Continue Monitoring]:::process
+
+            HandleDisconnect --> ReconnectAttempt{Reconnect?}:::decision
+            ReconnectAttempt -->|Yes| RestoreState[Restore State<br/>- Replay Messages<br/>- Sync Data]:::process
+            ReconnectAttempt -->|No| CleanupConnection[Cleanup Connection<br/>- Remove from Pool<br/>- Release Resources]:::process
+
+            %% Load Management
+            BroadcastUpdate --> CheckLoad{System Load}:::decision
+            CheckLoad -->|High Load| ApplyBackpressure[Apply Backpressure<br/>- Queue Messages<br/>- Throttle Updates<br/>- Degrade Gracefully]:::process
+            CheckLoad -->|Normal| DirectBroadcast[Direct Broadcast]:::success
+
+            %% End States
+            NotifyCustomer --> End([Update Complete]):::startEnd
+            NotifyWorker --> End
+            NotifyAdmin --> End
+            NotifyUnavailable --> End
+            ConnectionDenied --> End
+            CleanupConnection --> End
+            BookingFailed --> ReleaseLock[Release Lock]:::process
+            ReleaseLock --> End
+            DirectBroadcast --> End
+            ApplyBackpressure --> End
+
+            %% Styling
+            classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+            classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+            classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+            classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+            classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+            classDef database fill:#777,stroke:#555,color:#fff
+            classDef notification fill:#17a2b8,stroke:#138496,color:#fff
+            classDef security fill:#e91e63,stroke:#c2185b,color:#fff`,
+
+            rules: `flowchart TB
+            Start([Business Rules Engine]):::startEnd
+
+            %% Rule Initialization
+            Start --> LoadRules[Load Business Rules<br/>- From Database<br/>- From Config<br/>- Cache Rules]:::database
+            LoadRules --> ParseRules[Parse Rule Definitions<br/>- Rule Conditions<br/>- Actions<br/>- Priority]:::process
+
+            %% Rule Categories
+            ParseRules --> RuleCategory{Rule Category}:::decision
+
+            %% Cancellation Rules
+            RuleCategory -->|Cancellation| CancellationRules[Cancellation Policy<br/>- Time-based fees<br/>- Customer tier<br/>- Reason codes]:::process
+            CancellationRules --> CancelRequest[Cancellation Request]:::interface
+            CancelRequest --> CheckCancelTime{Check Cancel Time}:::decision
+
+            CheckCancelTime -->|>24hrs| FreeCancellation[Free Cancellation<br/>No Penalty]:::success
+            CheckCancelTime -->|12-24hrs| PartialRefund[50% Refund<br/>Log Reason]:::process
+            CheckCancelTime -->|<12hrs| NoRefund[No Refund<br/>Emergency Exception Check]:::error
+
+            NoRefund --> EmergencyCheck{Emergency?}:::decision
+            EmergencyCheck -->|Yes| ManagerOverride[Manager Override<br/>Required]:::process
+            EmergencyCheck -->|No| EnforcePenalty[Enforce Penalty]:::error
+
+            %% SLA Rules
+            RuleCategory -->|SLA| SLARules[SLA Framework<br/>- Response times<br/>- Quality standards<br/>- Completion times]:::process
+            SLARules --> MonitorSLA[Monitor SLA Metrics]:::process
+            MonitorSLA --> SLACheck{SLA Violated?}:::decision
+
+            SLACheck -->|Yes| SLAViolation[SLA Violation<br/>- Auto compensation<br/>- Alert management<br/>- Customer notification]:::error
+            SLACheck -->|No| SLAMet[SLA Requirements Met]:::success
+
+            SLAViolation --> CompensationCalc[Calculate Compensation<br/>- Service credit<br/>- Discount<br/>- Free service]:::process
+            CompensationCalc --> ApplyCompensation[Apply Compensation<br/>Update Customer Account]:::database
+
+            %% Special Event Rules
+            RuleCategory -->|Special Events| EventRules[Special Event Rules<br/>- Holidays<br/>- Peak seasons<br/>- Local events]:::process
+            EventRules --> CheckEventCalendar[Check Event Calendar]:::database
+            CheckEventCalendar --> EventActive{Special Event Active?}:::decision
+
+            EventActive -->|Yes| ApplyEventRules[Apply Event Rules<br/>- Surge pricing<br/>- Extended hours<br/>- Special requirements]:::process
+            EventActive -->|No| StandardRules[Apply Standard Rules]:::process
+
+            %% Accessibility Rules
+            RuleCategory -->|Accessibility| AccessibilityRules[Accessibility Requirements<br/>- Special equipment<br/>- Trained workers<br/>- Extra time]:::process
+            AccessibilityRules --> CheckRequirements[Check Customer Requirements]:::database
+            CheckRequirements --> HasSpecialNeeds{Special Needs?}:::decision
+
+            HasSpecialNeeds -->|Yes| AssignSpecialist[Assign Specialist Worker<br/>- Certified training<br/>- Equipment check<br/>- Time adjustment]:::process
+            HasSpecialNeeds -->|No| StandardAssignment[Standard Assignment]:::process
+
+            AssignSpecialist --> ValidateAssignment{Specialist Available?}:::decision
+                ValidateAssignment{Specialist Available?}:::decision
+            ValidateAssignment -->|Yes| ConfirmSpecialist[Confirm Specialist<br/>Update Booking]:::success
+            ValidateAssignment -->|No| NotifyUnavailable[Notify Unavailable<br/>Suggest Alternatives]:::error
+
+            %% Rule Execution Engine
+            FreeCancellation --> ExecuteAction[Execute Rule Action]:::process
+            PartialRefund --> ExecuteAction
+            EnforcePenalty --> ExecuteAction
+            ApplyCompensation --> ExecuteAction
+            ApplyEventRules --> ExecuteAction
+            StandardRules --> ExecuteAction
+            ConfirmSpecialist --> ExecuteAction
+            StandardAssignment --> ExecuteAction
+
+            ExecuteAction --> LogRuleExecution[Log Rule Execution<br/>- Rule ID<br/>- Input params<br/>- Output result<br/>- Timestamp]:::database
+
+            %% Rule Validation
+            LogRuleExecution --> ValidateResult{Validate Result}:::decision
+            ValidateResult -->|Invalid| RuleError[Rule Execution Error<br/>- Rollback actions<br/>- Alert admin<br/>- Log error]:::error
+            ValidateResult -->|Valid| ApplyResult[Apply Rule Result<br/>- Update systems<br/>- Notify parties]:::success
+
+            %% Dynamic Rule Updates
+            LoadRules --> RuleVersioning[Check Rule Version]:::process
+            RuleVersioning --> VersionCheck{New Version?}:::decision
+            VersionCheck -->|Yes| ReloadRules[Reload Rules<br/>- Hot reload<br/>- No downtime<br/>- Validate syntax]:::process
+            VersionCheck -->|No| UseCurrentRules[Use Current Rules]:::process
+
+            ReloadRules --> TestRules[Test New Rules<br/>- Dry run mode<br/>- Compare results<br/>- Performance check]:::process
+            TestRules --> TestResult{Tests Pass?}:::decision
+            TestResult -->|Pass| ActivateNewRules[Activate New Rules]:::success
+            TestResult -->|Fail| RevertRules[Revert to Previous<br/>Alert Admin]:::error
+
+            %% Rule Analytics
+            ApplyResult --> CollectMetrics[Collect Rule Metrics<br/>- Execution count<br/>- Success rate<br/>- Performance data]:::process
+            CollectMetrics --> UpdateAnalytics[Update Analytics<br/>- Rule effectiveness<br/>- Business impact<br/>- Optimization hints]:::database
+
+            %% End States
+            UpdateAnalytics --> End([Rule Execution Complete]):::startEnd
+            RuleError --> End
+            NotifyUnavailable --> End
+            ManagerOverride --> ExecuteAction
+            SLAMet --> End
+            RevertRules --> UseCurrentRules
+            ActivateNewRules --> ParseRules
+            UseCurrentRules --> ParseRules
+
+            %% Styling
+            classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+            classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+            classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+            classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+            classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+            classDef database fill:#777,stroke:#555,color:#fff
+            classDef interface fill:#6c757d,stroke:#545b62,color:#fff`,
+
+            uml: `classDiagram
+    class Booking {
+        <<Entity>>
+        +Guid BookingId
+        +Guid CustomerId
+        +Guid WorkerId
+        +Guid ServiceId
+        +DateTime ScheduledDateTime
+        +DateTime BookedAt
+        +BookingStatus Status
+        +decimal BasePrice
+        +decimal FinalPrice
+        +string SpecialRequirements
+        +int Priority
+        +CreateBooking()
+        +UpdateSchedule()
+        +CancelBooking()
+        +ConfirmCompletion()
+    }
+
+    class Service {
+        <<Entity>>
+        +Guid ServiceId
+        +string ServiceName
+        +string Description
+        +decimal BasePrice
+        +int EstimatedDuration
+        +ServiceCategory Category
+        +bool RequiresEquipment
+        +string[] RequiredSkills
+        +GetPriceFactors()
+        +ValidateAvailability()
+    }
+
+    class DynamicPricingEngine {
+        <<Service>>
+        +CalculatePrice()
+        +ApplySurgePricing()
+        +ApplyLoyaltyDiscount()
+        +CheckEnterpriseContract()
+        +ForecastDemand()
+        +GetPriceHistory()
+        +SetPricingRules()
+        +AnalyzeMarketConditions()
+    }
+
+    class PricingRule {
+        <<Entity>>
+        +Guid RuleId
+        +string RuleName
+        +RuleType Type
+        +Json Conditions
+        +decimal Modifier
+        +DateTime EffectiveFrom
+        +DateTime EffectiveTo
+        +int Priority
+        +EvaluateRule()
+        +IsApplicable()
+    }
+
+    class MLDemandPredictor {
+        <<Service>>
+        +TrainModel()
+        +PredictDemand()
+        +AnalyzeHistoricalData()
+        +GetSeasonalFactors()
+        +UpdateModelWeights()
+        +GenerateForecast()
+    }
+
+    class ResourceScheduler {
+        <<Service>>
+        +AllocateResources()
+        +OptimizeSchedule()
+        +CheckAvailability()
+        +ResolveConflicts()
+        +CalculateBufferTime()
+        +ChainJobs()
+        +OptimizeRoutes()
+        +HandleOverflow()
+    }
+
+    class Resource {
+        <<Abstract>>
+        +Guid ResourceId
+        +ResourceType Type
+        +bool IsAvailable
+        +CheckAvailability()
+        +Reserve()
+        +Release()
+    }
+
+    class WorkerResource {
+        <<Concrete>>
+        +Guid WorkerId
+        +string[] Skills
+        +GeoLocation CurrentLocation
+        +int MaxJobsPerDay
+        +GetTravelTime()
+        +CheckSkillMatch()
+    }
+
+    class EquipmentResource {
+        <<Concrete>>
+        +Guid EquipmentId
+        +string EquipmentType
+        +MaintenanceStatus Status
+        +CheckMaintenanceSchedule()
+    }
+
+    class BookingSlot {
+        <<ValueObject>>
+        +DateTime StartTime
+        +DateTime EndTime
+        +Guid ResourceId
+        +SlotStatus Status
+        +int BufferMinutes
+        +bool IsOptimal
+        +CheckOverlap()
+        +CalculateDuration()
+    }
+
+    class RealTimeBookingManager {
+        <<Service>>
+        +WebSocketConnection WSConnection
+        +ProcessBookingRequest()
+        +HandleConcurrency()
+        +UpdateLiveDashboard()
+        +ManageWaitlist()
+        +BroadcastUpdates()
+        +HandleDisconnection()
+    }
+
+    class BookingTransaction {
+        <<Entity>>
+        +Guid TransactionId
+        +Guid BookingId
+        +TransactionStatus Status
+        +DateTime StartedAt
+        +DateTime CompletedAt
+        +string LockToken
+        +BeginTransaction()
+        +CommitTransaction()
+        +RollbackTransaction()
+    }
+
+    class WaitlistManager {
+        <<Service>>
+        +AddToWaitlist()
+        +PrioritizeWaitlist()
+        +NotifyAvailability()
+        +ProcessCancellations()
+        +CalculatePriority()
+        +GetWaitlistPosition()
+    }
+
+    class BusinessRulesEngine {
+        <<Service>>
+        +EvaluateRules()
+        +ApplyCancellationPolicy()
+        +EnforceSLA()
+        +CheckAccessibility()
+        +ValidateSpecialEvent()
+        +GetApplicableRules()
+        +ConfigureRules()
+    }
+
+    class CancellationPolicy {
+        <<Entity>>
+        +Guid PolicyId
+        +string PolicyName
+        +int HoursBeforeService
+        +decimal RefundPercentage
+        +bool RequiresApproval
+        +EvaluateRefund()
+        +CheckEligibility()
+    }
+
+    class SLAContract {
+        <<Entity>>
+        +Guid ContractId
+        +Guid CustomerId
+        +int ResponseTimeHours
+        +int GuaranteedSlots
+        +decimal PenaltyRate
+        +DateTime ValidUntil
+        +CheckCompliance()
+        +CalculatePenalty()
+    }
+
+    class WeatherService {
+        <<ExternalService>>
+        +GetCurrentWeather()
+        +GetForecast()
+        +CheckSevereConditions()
+        +RecommendReschedule()
+    }
+
+    class RouteOptimizer {
+        <<Service>>
+        +CalculateOptimalRoute()
+        +EstimateTravelTime()
+        +GroupNearbyJobs()
+        +MinimizeTravelDistance()
+        +ConsiderTrafficData()
+        +GenerateRouteMap()
+    }
+
+    class BookingCache {
+        <<Infrastructure>>
+        +CacheProvider Provider
+        +TimeSpan TTL
+        +GetAvailability()
+        +InvalidateCache()
+        +WarmupCache()
+        +SetCachePolicy()
+    }
+
+    class LoadBalancer {
+        <<Infrastructure>>
+        +DistributeLoad()
+        +HandleFailover()
+        +MonitorHealth()
+        +ApplyBackpressure()
+        +ScaleResources()
+    }
+
+    class BookingNotification {
+        <<Entity>>
+        +Guid NotificationId
+        +Guid BookingId
+        +NotificationType Type
+        +string Recipient
+        +DateTime ScheduledFor
+        +bool IsSent
+        +SendNotification()
+        +ScheduleReminder()
+    }
+
+    %% Relationships
+    Booking "1" -- "1" Service : requests
+    Booking "*" -- "1" WorkerResource : assigned to
+    Booking "1" -- "*" BookingSlot : occupies
+    Booking "1" -- "*" BookingNotification : triggers
+    
+    DynamicPricingEngine ..> MLDemandPredictor : uses
+    DynamicPricingEngine ..> PricingRule : applies
+    DynamicPricingEngine ..> Service : calculates for
+    
+    ResourceScheduler ..> Resource : manages
+    ResourceScheduler ..> BookingSlot : creates
+    ResourceScheduler ..> RouteOptimizer : uses
+    Resource <|-- WorkerResource : inherits
+    Resource <|-- EquipmentResource : inherits
+    
+    RealTimeBookingManager ..> Booking : processes
+    RealTimeBookingManager ..> BookingTransaction : manages
+    RealTimeBookingManager ..> WaitlistManager : coordinates
+    RealTimeBookingManager ..> BookingCache : uses
+    
+    BusinessRulesEngine ..> CancellationPolicy : enforces
+    BusinessRulesEngine ..> SLAContract : validates
+    BusinessRulesEngine ..> Booking : applies to
+    
+    Booking "*" -- "1" BookingTransaction : tracked by
+    
+    ResourceScheduler ..> WeatherService : consults
+    RealTimeBookingManager ..> LoadBalancer : balanced by
+    
+    WaitlistManager "1" -- "*" Booking : manages
+
+    %% Styling
+    style Booking fill:#e1f5fe,stroke:#01579b,stroke-width:3px
+    style Service fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+    style BookingSlot fill:#f5f5f5,stroke:#424242,stroke-width:2px
+    style BookingNotification fill:#e0f2f1,stroke:#004d40,stroke-width:2px
+    
+    style DynamicPricingEngine fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style ResourceScheduler fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style RealTimeBookingManager fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style BusinessRulesEngine fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style MLDemandPredictor fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style RouteOptimizer fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style WaitlistManager fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    
+    style PricingRule fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+    style CancellationPolicy fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+    style SLAContract fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+    
+    style Resource fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+    style WorkerResource fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+    style EquipmentResource fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+    
+    style BookingTransaction fill:#fff8e1,stroke:#f57f17,stroke-width:2px
+    style WeatherService fill:#ffebee,stroke:#b71c1c,stroke-width:2px
+    
+    style BookingCache fill:#ede7f6,stroke:#311b92,stroke-width:2px
+    style LoadBalancer fill:#ede7f6,stroke:#311b92,stroke-width:2px`
+        };
+
+        // Function to render a specific diagram
+        async function renderDiagram(diagramId) {
+            const containerId = `${diagramId}-diagram`;
+            const errorId = `${diagramId}-error`;
+            const container = document.getElementById(containerId);
+            const errorContainer = document.getElementById(errorId);
+
+            // Clear previous content
+            container.innerHTML = '';
+            errorContainer.style.display = 'none';
+            errorContainer.innerHTML = '';
+
+            try {
+                // Create a unique ID for this render
+                const graphId = `mermaid-${diagramId}-${Date.now()}`;
+                const graphDefinition = diagrams[diagramId];
+
+                if (!graphDefinition) {
+                    throw new Error(`Diagram definition not found for ${diagramId}`);
+                }
+
+                // Render the diagram
+                const { svg } = await mermaid.render(graphId, graphDefinition);
+                container.innerHTML = svg;
+
+                // Add zoom capability
+                addZoomCapability(containerId);
+
+            } catch (error) {
+                console.error(`Error rendering ${diagramId}:`, error);
+                errorContainer.style.display = 'block';
+                errorContainer.innerHTML = `Error rendering diagram: ${error.message}`;
+            }
+        }
+
+        // Function to add zoom capability to diagrams
+        function addZoomCapability(containerId) {
+            const container = document.getElementById(containerId);
+            let scale = 1;
+
+            container.addEventListener('wheel', (e) => {
+                if (e.ctrlKey) {
+                    e.preventDefault();
+                    scale += e.deltaY > 0 ? -0.1 : 0.1;
+                    scale = Math.min(Math.max(0.5, scale), 2);
+                    const svg = container.querySelector('svg');
+                    if (svg) {
+                        svg.style.transform = `scale(${scale})`;
+                        svg.style.transformOrigin = 'center';
+                    }
+                }
+            });
+        }
+
+        // Function to show a specific diagram
+        async function showDiagram(id) {
+            // Remove active class from all containers and buttons
+            document.querySelectorAll('.diagram-container').forEach(d => {
+                d.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-button').forEach(b => {
+                b.classList.remove('active-button');
+            });
+
+            // Add active class to selected container and button
+            document.getElementById(id).classList.add('active');
+            event.target.classList.add('active-button');
+
+            // Render the selected diagram
+            await renderDiagram(id);
+        }
+
+        // Function to export diagram as image
+        function exportDiagram(diagramId) {
+            const svg = document.querySelector(`#${diagramId}-diagram svg`);
+            if (svg) {
+                const svgData = new XMLSerializer().serializeToString(svg);
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const img = new Image();
+
+                img.onload = function () {
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+                    const pngUrl = canvas.toDataURL('image/png');
+
+                    const downloadLink = document.createElement('a');
+                    downloadLink.href = pngUrl;
+                    downloadLink.download = `${diagramId}-diagram.png`;
+                    document.body.appendChild(downloadLink);
+                    downloadLink.click();
+                    document.body.removeChild(downloadLink);
+                };
+
+                img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
+            }
+        }
+
+        // Initial render of overview diagram
+        window.addEventListener('DOMContentLoaded', async () => {
+            await renderDiagram('overview');
+
+            // Add export buttons dynamically
+            document.querySelectorAll('.diagram-container').forEach(container => {
+                const exportBtn = document.createElement('button');
+                exportBtn.className = 'nav-button';
+                exportBtn.style.marginTop = '10px';
+                exportBtn.textContent = 'Export as Image';
+                exportBtn.onclick = () => exportDiagram(container.id);
+                container.appendChild(exportBtn);
+            });
+
+            // Add implementation code examples
+            addCodeExamples();
+        });
+
+        // Function to add code examples
+        function addCodeExamples() {
+            // Add collapsible code examples for each section
+            const codeExamples = {
+                'overview': `
+// BookingController.cs - Main booking endpoint
+[ApiController]
+[Route("api/[controller]")]
+public class BookingController : ControllerBase
+{
+            private readonly IBookingService _bookingService;
+            private readonly IHubContext<BookingHub> _hubContext;
+
+            [HttpPost("create")]
+            [Authorize]
+            public async Task<IActionResult> CreateBooking(BookingRequest request)
+            {
+                // Validate authentication
+                var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+                // Check availability
+                var availability = await _bookingService.CheckAvailability(request);
+                if (!availability.IsAvailable)
+                    return BadRequest(availability.AlternativeTimes);
+
+                // Calculate dynamic price
+                var price = await _bookingService.CalculatePrice(request);
+
+                // Create booking
+                var booking = await _bookingService.CreateBooking(request, price);
+
+                // Send real-time notifications
+                await _hubContext.Clients.Group($"worker-{booking.WorkerId}")
+                    .SendAsync("NewBooking", booking);
+
+                return Ok(booking);
+            }
+}`,
+                'pricing': `
+// DynamicPricingService.cs
+public class DynamicPricingService : IDynamicPricingService
+{
+            private readonly IMLPredictionService _mlService;
+            private readonly IConfiguration _config;
+
+            public async Task<PriceCalculation> CalculatePrice(PricingRequest request)
+            {
+                var calculation = new PriceCalculation();
+
+                // 1. Get base price
+                var basePrice = await GetBasePrice(request.ServiceId);
+                calculation.BasePrice = basePrice;
+
+                // 2. Apply time-based multipliers
+                var timeMultiplier = GetTimeMultiplier(request.BookingTime);
+                calculation.TimeMultiplier = timeMultiplier;
+
+                // 3. Calculate demand surge
+                var demandData = await GetDemandData(request.BookingTime);
+                var surgeMultiplier = CalculateSurge(demandData);
+
+                // 4. ML prediction for advanced pricing
+                if (_config.GetValue<bool>("Pricing:UseMLPrediction"))
+                {
+                    var prediction = await _mlService.PredictDemand(new DemandFeatures
+                    {
+                        DayOfWeek = request.BookingTime.DayOfWeek,
+                        Hour = request.BookingTime.Hour,
+                        ServiceType = request.ServiceId,
+                        Location = request.Location
+                    });
+                    surgeMultiplier = Math.Max(surgeMultiplier, prediction.SuggestedMultiplier);
+                }
+
+                calculation.SurgeMultiplier = surgeMultiplier;
+
+                // 5. Apply discounts
+                var discount = await CalculateDiscounts(request.CustomerId);
+                calculation.Discount = discount;
+
+                // Calculate final price
+                calculation.FinalPrice = basePrice * timeMultiplier * surgeMultiplier * (1 - discount);
+
+                // Log calculation for audit
+                await LogPriceCalculation(calculation);
+
+                return calculation;
+            }
+}`,
+                'scheduling': `
+// ResourceSchedulingService.cs
+public class ResourceSchedulingService : ISchedulingService
+{
+            private readonly IDistributedCache _cache;
+            private readonly IWorkerRepository _workerRepo;
+
+            public async Task<SchedulingResult> FindAvailableWorkers(SchedulingRequest request)
+            {
+                // 1. Get workers with required skills
+                var qualifiedWorkers = await _workerRepo.GetWorkersWithSkills(request.RequiredSkills);
+
+                // 2. Filter by location/service area
+                var nearbyWorkers = qualifiedWorkers.Where(w =>
+                    CalculateDistance(w.Location, request.ServiceLocation) <= w.ServiceRadius);
+
+                var availableSlots = new List<WorkerSlot>();
+
+                foreach (var worker in nearbyWorkers)
+                {
+                    // 3. Check calendar availability
+                    var availability = await GetWorkerAvailability(worker.Id, request.Date);
+
+                    // 4. Calculate travel time from previous job
+                    var travelTime = await CalculateTravelTime(worker, request);
+
+                    // 5. Check if slot is feasible
+                    if (IsSlotAvailable(availability, request, travelTime))
+                    {
+                        // 6. Score the worker
+                        var score = CalculateWorkerScore(worker, request);
+
+                        availableSlots.Add(new WorkerSlot
+                        {
+                            Worker = worker,
+                            Score = score,
+                            EstimatedArrival = request.StartTime.AddMinutes(-travelTime)
+                        });
+                    }
+                }
+
+                // 7. Optimize route if multiple bookings
+                if (request.OptimizeRoute)
+                {
+                    availableSlots = await OptimizeWorkerRoutes(availableSlots, request.Date);
+                }
+
+                return new SchedulingResult
+                {
+                    AvailableSlots = availableSlots.OrderByDescending(s => s.Score).ToList(),
+                    SuggestedWorker = availableSlots.MaxBy(s => s.Score)
+                };
+            }
+}`,
+                'realtime': `
+// BookingHub.cs - SignalR Hub for real-time updates
+public class BookingHub : Hub
+{
+            private readonly IConnectionManager _connectionManager;
+            private readonly IDistributedLockService _lockService;
+
+            public override async Task OnConnectedAsync()
+            {
+                var userId = Context.UserIdentifier;
+                await _connectionManager.AddConnection(userId, Context.ConnectionId);
+
+                // Add to appropriate groups
+                var user = await GetUser(userId);
+                        var user = await GetUser(userId);
+                if (user.Role == "Worker")
+                    await Groups.AddToGroupAsync(Context.ConnectionId, $"worker-{userId}");
+                else if (user.Role == "Customer")
+                    await Groups.AddToGroupAsync(Context.ConnectionId, $"customer-{userId}");
+
+                await base.OnConnectedAsync();
+            }
+
+            public async Task<BookingResult> CreateBooking(BookingRequest request)
+            {
+                // Acquire distributed lock to prevent race conditions
+                var lockKey = $"booking-lock-{request.WorkerId}-{request.TimeSlot}";
+
+                using (var lockHandle = await _lockService.AcquireLockAsync(lockKey, TimeSpan.FromSeconds(30)))
+                {
+                    if (lockHandle == null)
+                    {
+                        await Clients.Caller.SendAsync("BookingFailed", "Another booking in progress");
+                        return new BookingResult { Success = false };
+                    }
+
+                    // Validate in real-time
+                    var isAvailable = await ValidateAvailability(request);
+                    if (!isAvailable)
+                    {
+                        await Clients.Caller.SendAsync("BookingFailed", "Slot no longer available");
+                        return new BookingResult { Success = false };
+                    }
+
+                    // Create booking
+                    var booking = await CreateBookingRecord(request);
+
+                    // Notify all relevant parties
+                    await Clients.Group($"worker-{booking.WorkerId}")
+                        .SendAsync("NewBookingAssigned", booking);
+
+                    await Clients.Group($"customer-{booking.CustomerId}")
+                        .SendAsync("BookingConfirmed", booking);
+
+                    // Update live dashboard
+                    await Clients.Group("admin-dashboard")
+                        .SendAsync("BookingCreated", booking);
+
+                    return new BookingResult { Success = true, BookingId = booking.Id };
+                }
+            }
+}`,
+                'rules': `
+// BusinessRulesEngine.cs
+public class BusinessRulesEngine : IBusinessRulesEngine
+{
+            private readonly IRuleRepository _ruleRepository;
+            private readonly IMemoryCache _cache;
+
+            public async Task<RuleResult> ExecuteRules(RuleContext context)
+            {
+                // Load rules from cache or database
+                var rules = await GetActiveRules(context.RuleCategory);
+
+                var results = new List<RuleExecutionResult>();
+
+                foreach (var rule in rules.OrderBy(r => r.Priority))
+                {
+                    try
+                    {
+                        var result = await ExecuteRule(rule, context);
+                        results.Add(result);
+
+                        // Stop on first blocking rule
+                        if (result.StopProcessing)
+                            break;
+                    }
+                    catch (Exception ex)
+                    {
+                        // Log rule execution error
+                        await LogRuleError(rule, ex);
+                    }
+                }
+
+                return new RuleResult
+                {
+                    Success = results.All(r => r.Success),
+                    ExecutedRules = results,
+                    FinalAction = DetermineAction(results)
+                };
+            }
+
+            private async Task<RuleExecutionResult> ExecuteRule(BusinessRule rule, RuleContext context)
+            {
+                // Example: Cancellation Policy Rule
+                if (rule.Type == RuleType.CancellationPolicy)
+                {
+                    var booking = context.Data as Booking;
+                    var hoursUntilService = (booking.ServiceTime - DateTime.UtcNow).TotalHours;
+
+                    if (hoursUntilService > 24)
+                    {
+                        return new RuleExecutionResult
+                        {
+                            Success = true,
+                            Action = "ALLOW_FREE_CANCELLATION",
+                            Message = "Free cancellation allowed"
+                        };
+                    }
+                    else if (hoursUntilService > 12)
+                    {
+                        return new RuleExecutionResult
+                        {
+                            Success = true,
+                            Action = "PARTIAL_REFUND",
+                            RefundPercentage = 50,
+                            Message = "50% refund applicable"
+                        };
+                    }
+                    else
+                    {
+                        // Check for emergency exception
+                        if (context.HasEmergencyFlag)
+                        {
+                            return new RuleExecutionResult
+                            {
+                                Success = true,
+                                Action = "MANAGER_OVERRIDE_REQUIRED",
+                                Message = "Emergency cancellation - manager approval needed"
+                            };
+                        }
+
+                        return new RuleExecutionResult
+                        {
+                            Success = true,
+                            Action = "NO_REFUND",
+                            Message = "No refund for late cancellation"
+                        };
+                    }
+                }
+
+                // Other rule types...
+                return new RuleExecutionResult { Success = true };
+            }
+}
+
+// NRules Implementation Example
+public class CancellationPolicyRule : Rule
+{
+            public override void Define()
+            {
+                Booking booking = null;
+                CancellationRequest request = null;
+
+                When()
+                    .Match(() => booking, b => b.Status == BookingStatus.Confirmed)
+                    .Match(() => request, r => r.BookingId == booking.Id);
+
+                Then()
+                    .Do(ctx => ProcessCancellation(booking, request, ctx));
+            }
+
+            private void ProcessCancellation(Booking booking, CancellationRequest request, IContext ctx)
+            {
+                var hoursUntilService = (booking.ServiceTime - DateTime.UtcNow).TotalHours;
+
+                if (hoursUntilService > 24)
+                {
+                    ctx.Insert(new CancellationResult
+                    {
+                        BookingId = booking.Id,
+                        RefundAmount = booking.TotalAmount,
+                        Status = "APPROVED"
+                    });
+                }
+                // Additional logic...
+            }
+}`
+            };
+
+            // Add code example sections
+            Object.keys(codeExamples).forEach(key => {
+                const container = document.getElementById(key);
+                if (container) {
+                    const codeSection = document.createElement('div');
+                    codeSection.className = 'implementation-notes';
+                    codeSection.style.marginTop = '20px';
+                    codeSection.innerHTML = `
+                                <h4>Sample Implementation Code (C#/.NET):</h4>
+                                <pre><code>${codeExamples[key].trim()}</code></pre>
+                            `;
+                    container.appendChild(codeSection);
+                }
+            });
+
+            // Add additional implementation tips
+            const implementationTips = {
+                'overview': [
+                    'Use MediatR for CQRS pattern to separate commands and queries',
+                    'Implement repository pattern for data access',
+                    'Use AutoMapper for DTO mappings',
+                    'Add Swagger for API documentation'
+                ],
+                'pricing': [
+                    'Cache pricing calculations with MemoryCache or Redis',
+                    'Use decimal type for all monetary calculations',
+                    'Implement feature flags for ML predictions',
+                    'Log all price calculations for auditing'
+                ],
+                'scheduling': [
+                    'Use spatial indexes in SQL Server for location queries',
+                    'Implement optimistic concurrency for slot booking',
+                    'Consider using Azure Maps or Google Maps API for routing',
+                    'Use background jobs for route optimization'
+                ],
+                'realtime': [
+                    'Configure SignalR with Redis backplane for scaling',
+                    'Implement reconnection logic on client side',
+                    'Use message queuing for guaranteed delivery',
+                    'Monitor WebSocket connection health'
+                ],
+                'rules': [
+                    'Version your rules for backward compatibility',
+                    'Use feature toggles for rule activation',
+                    'Implement dry-run mode for testing',
+                    'Create comprehensive rule documentation'
+                ]
+            };
+
+            // Add tips to each diagram container
+            Object.keys(implementationTips).forEach(key => {
+                const container = document.getElementById(key);
+                if (container) {
+                    const tipsSection = document.createElement('div');
+                    tipsSection.className = 'library-section';
+                    tipsSection.style.marginTop = '15px';
+                    tipsSection.innerHTML = `
+                                <h4>💡 Implementation Tips:</h4>
+                                <ul>
+                                    ${implementationTips[key].map(tip => `<li>${tip}</li>`).join('')}
+                                </ul>
+                            `;
+                    container.appendChild(tipsSection);
+                }
+            });
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey) {
+                switch (e.key) {
+                    case '1': showDiagram('overview'); break;
+                    case '2': showDiagram('pricing'); break;
+                    case '3': showDiagram('scheduling'); break;
+                    case '4': showDiagram('realtime'); break;
+                    case '5': showDiagram('rules'); break;
+                    case '6': showDiagram('uml'); break;
+                }
+            }
+        });
+
+        // Add help tooltip
+        const helpTooltip = document.createElement('div');
+        helpTooltip.style.position = 'fixed';
+        helpTooltip.style.bottom = '20px';
+        helpTooltip.style.right = '20px';
+        helpTooltip.style.background = '#333';
+        helpTooltip.style.color = '#fff';
+        helpTooltip.style.padding = '10px';
+        helpTooltip.style.borderRadius = '5px';
+        helpTooltip.style.fontSize = '12px';
+        helpTooltip.innerHTML = 'Tip: Use Ctrl+Scroll to zoom, Ctrl+1-5 for quick navigation';
+        document.body.appendChild(helpTooltip);
+
+        // Hide tooltip after 5 seconds
+        setTimeout(() => {
+            helpTooltip.style.display = 'none';
+        }, 5000);
+
+        // Add database schema section
+        const schemaSection = document.createElement('div');
+        schemaSection.className = 'implementation-notes';
+        schemaSection.innerHTML = `
+                    <h3>Database Schema Overview</h3>
+                    <pre>
+-- Core Booking Tables
+CREATE TABLE Bookings (
+            Id UNIQUEIDENTIFIER PRIMARY KEY,
+            CustomerId NVARCHAR(450) FOREIGN KEY,
+            WorkerId NVARCHAR(450) FOREIGN KEY,
+            ServiceId INT FOREIGN KEY,
+            StartTime DATETIME2,
+            EndTime DATETIME2,
+            Status NVARCHAR(50),
+            TotalPrice DECIMAL(10,2),
+            CreatedAt DATETIME2,
+            UpdatedAt DATETIME2
+);
+
+CREATE TABLE PriceCalculations (
+            Id UNIQUEIDENTIFIER PRIMARY KEY,
+            BookingId UNIQUEIDENTIFIER FOREIGN KEY,
+            BasePrice DECIMAL(10,2),
+            TimeMultiplier DECIMAL(3,2),
+            SurgeMultiplier DECIMAL(3,2),
+            Discount DECIMAL(3,2),
+            FinalPrice DECIMAL(10,2),
+            CalculatedAt DATETIME2
+);
+
+CREATE TABLE WorkerSchedules (
+            Id INT PRIMARY KEY IDENTITY,
+            WorkerId NVARCHAR(450) FOREIGN KEY,
+            Date DATE,
+            TimeSlotStart TIME,
+            TimeSlotEnd TIME,
+            IsAvailable BIT,
+            BookingId UNIQUEIDENTIFIER NULL
+);
+
+CREATE TABLE BusinessRules (
+            Id INT PRIMARY KEY IDENTITY,
+            RuleName NVARCHAR(100),
+            Category NVARCHAR(50),
+            Priority INT,
+            Conditions NVARCHAR(MAX), -- JSON
+            Actions NVARCHAR(MAX), -- JSON
+            IsActive BIT,
+            Version INT
+);
+                    </pre>
+                `;
+        document.querySelector('.connection-legend').after(schemaSection);
+    </script>
+</body>
+</html>

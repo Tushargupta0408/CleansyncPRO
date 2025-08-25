@@ -1,0 +1,292 @@
+﻿@model CleanSync.WebApp.Models.Dtos.WorkerRegisterDto
+
+@{
+    ViewData["Title"] = "Worker Registration";
+
+}
+@section Scripts {
+    <partial name="~/Views/Shared/_ValidationScriptsPartial" />
+}
+<!-- Worker Form -->
+<div id="worker-form" class="form-container" style="display: none;">
+    <h2 class="text-2xl font-semibold mb-2"><b>Worker Registration</b></h2>
+    <p>Register to join the CleanSync as a <strong>Worker</strong>.</p>
+
+    <form method="post" id="workerForm" asp-action="RegisterWorker" asp-controller="Account" class="worker-registration-form" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+
+        <!-- Full Name -->
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="FirstName">
+                    <strong>First Name</strong> <span class="required">*</span>
+                </label>
+                <input asp-for="FirstName" type="text" placeholder="John" required oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')"
+                       title="Only letters are allowed" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+
+            </div>
+
+            <div class="form-group">
+                <label asp-for="LastName"><strong>Last Name</strong> <span class="required">*</span></label>
+                <input asp-for="LastName" type="text" placeholder="Doe" required oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')"
+                       title="Only letters are allowed" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Email & Phone -->
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Email"><strong>Email</strong> <span class="required">*</span></label>
+                <input asp-for="Email" type="email" id="email-worker" placeholder="example@gmail.com" required />
+                <span asp-validation-for="Email" id="email-error-worker" class="text-danger" > </span>
+               
+                <span class="text-danger"></span>
+
+
+            </div>
+
+            <div class="form-group">
+                <label asp-for="PhoneNumber"><strong>Phone Number</strong> <span class="required">*</span></label>
+                <input asp-for="PhoneNumber" maxlength="10" id="phone-worker" type="tel" placeholder="9876543210" oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                       title="Only 10-digit numbers are allowed" required />
+                <span asp-validation-for="PhoneNumber" id="phone-error-worker" class="text-danger"> </span>
+            
+            </div>
+        </div>
+
+        <!-- Address -->
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="AddressLine1"><strong>Address Line 1</strong> <span class="required">*</span></label>
+                <input asp-for="AddressLine1" type="text" placeholder="Address 1" required />
+                <span asp-validation-for="AddressLine1" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AddressLine2"><strong>Address Line 2</strong></label>
+                <input asp-for="AddressLine2" type="text" placeholder="Address 2" />
+            </div>
+        </div>
+
+        <!-- City & State -->
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="City"><strong>City</strong> <span class="required">*</span></label>
+                <input asp-for="City" type="text" placeholder="Enter City" required oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')"
+                       title="Only letters are allowed" />
+                <span asp-validation-for="City" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StateProvince"><strong>State/Province</strong> <span class="required">*</span></label>
+                <input asp-for="StateProvince" type="text" placeholder="Enter State" required oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')"
+                       title="Only letters are allowed" />
+                <span asp-validation-for="StateProvince" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Country & Postal Code -->
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Country"><strong>Country</strong> <span class="required">*</span></label>
+                <input asp-for="Country" type="text" placeholder="Enter Country" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')"
+                       title="Only letters are allowed" required />
+                <span asp-validation-for="Country" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PostalCode"><strong>Postal Code</strong> <span class="required">*</span></label>
+                <input asp-for="PostalCode" type="text" placeholder="Postal Code" required />
+                <span asp-validation-for="PostalCode" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="form-row">
+            <div class="form-group full-width">
+                <label asp-for="Skills"><strong>Skills</strong> <span class="required">*</span></label>
+                <input asp-for="Skills" type="text" placeholder="e.g., Plumbing, Electrical" required />
+                <span asp-validation-for="Skills" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="Password"><strong>Create Password</strong> <span class="required">*</span></label>
+                <input asp-for="Password" type="password" id="passwordInputWorker" placeholder="Enter Password" required />
+                <span asp-validation-for="Password" class="text-danger"></span>
+                <small id="passwordStrengthworker" class="text-warning"></small>
+
+                <script>
+                    document.getElementById("passwordInputWorker").addEventListener("input", function () {
+                        const value = this.value;
+                        const strengthText = document.getElementById("passwordStrengthworker");
+
+                        if (value.length < 8) {
+                            strengthText.textContent = "Weak password";
+                            strengthText.className = "text-danger";
+                        } else if (!/[A-Z]/.test(value) || !/[0-9]/.test(value)) {
+                            strengthText.textContent = "Medium strength (Add uppercase and number)";
+                            strengthText.className = "text-warning";
+                        } else {
+                            strengthText.textContent = "Strong password";
+                            strengthText.className = "text-success";
+                        }
+                    });
+                </script>
+
+            </div>
+            <div class="form-group">
+                <label asp-for="ConfirmPassword"><strong>Confirm Password</strong> <span class="required">*</span></label>
+                <input asp-for="ConfirmPassword" type="password" placeholder="Confirm Password" required />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- DOB & Certification -->
+        <div class="form-row">
+            <div class="form-group">
+                <label asp-for="DateOfBirth"><strong>Date of Birth</strong> <span class="required">*</span></label>
+                <input asp-for="DateOfBirth" type="date" min="1900-01-01" required />
+                <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="GovernmentId"><strong>Upload Government ID</strong> <span class="required">*</span></label>
+                <input asp-for="GovernmentId" type="file" accept=".pdf,.jpg,.jpeg,.png" required />
+                <span asp-validation-for="GovernmentId" class="text-danger"></span>
+                <small>Accepted: PDF, JPG, PNG</small>
+            </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="form-row">
+            <div class="form-group full-width">
+                <label asp-for="YearsOfExperience"><strong>Experience in Years</strong> <span class="required">*</span></label>
+                <input asp-for="YearsOfExperience" type="text" placeholder="e.g., 3" required oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                       maxlength="2"
+                       title="Age is upto 50 years" />
+                <span asp-validation-for="YearsOfExperience" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Terms -->
+        <div class="form-row">
+            <label class="terms-label">
+                <input asp-for="TermsAccepted" type="checkbox" required />
+                I agree to the <a href="#">terms and conditions</a> <span class="required">*</span>
+                <span asp-validation-for="TermsAccepted" class="text-danger"></span>
+            </label>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-row button-row">
+            <button type="submit" class="submit-btn">Submit</button>
+        </div>
+    </form>
+
+    <script>
+        $(function () {
+            $.validator.unobtrusive.parse('#workerForm');
+        });
+    </script>
+    <div id="result"></div>
+</div>
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+        let emailAlreadyExists = false;
+        let phoneAlreadyExists = false;
+        let lastCheckedEmail = "";
+        let lastCheckedPhone = "";
+
+        const apiBase = "https://localhost:5001"; // ✅ Set your backend API base
+
+        const emailInput = document.getElementById("email-worker");
+        const phoneInput = document.getElementById("phone-worker");
+        const emailErrorSpan = document.getElementById("email-error-worker");
+        const phoneErrorSpan = document.getElementById("phone-error-worker");
+
+        // ✅ Clear errors on input
+        emailInput.addEventListener("input", () => {
+            if (emailInput.value !== lastCheckedEmail) {
+                emailErrorSpan.textContent = "";
+                emailAlreadyExists = false;
+            }
+        });
+
+        phoneInput.addEventListener("input", () => {
+            if (phoneInput.value !== lastCheckedPhone) {
+                phoneErrorSpan.textContent = "";
+                phoneAlreadyExists = false;
+            }
+        });
+
+        // ✅ Check email on blur
+        emailInput.addEventListener("blur", async () => {
+            const email = emailInput.value.trim();
+            if (!email) {
+                emailErrorSpan.textContent = "Email is required.";
+                emailAlreadyExists = true;
+                return;
+            }
+
+            try {
+                const res = await fetch(`${apiBase}/api/Auth/email-exists?email=${encodeURIComponent(email)}`);
+                if (!res.ok) throw new Error("Fetch failed");
+                const data = await res.json();
+
+                lastCheckedEmail = email;
+                if (data.exists) {
+                    emailErrorSpan.textContent = "Email is already registered.";
+                    emailAlreadyExists = true;
+                } else {
+                    emailErrorSpan.textContent = "";
+                    emailAlreadyExists = false;
+                }
+            } catch (err) {
+                emailErrorSpan.textContent = "Error checking email.";
+                console.error("Email check error:", err);
+                emailAlreadyExists = true;
+            }
+        });
+
+        // ✅ Check phone on blur
+        phoneInput.addEventListener("blur", async () => {
+            const phone = phoneInput.value.trim();
+            if (!phone) {
+                phoneErrorSpan.textContent = "Phone number is required.";
+                phoneAlreadyExists = true;
+                return;
+            }
+
+            try {
+                const res = await fetch(`${apiBase}/api/Auth/phone-exists?phone=${encodeURIComponent(phone)}`);
+                if (!res.ok) throw new Error("Fetch failed");
+                const data = await res.json();
+
+                lastCheckedPhone = phone;
+                if (data.exists) {
+                    phoneErrorSpan.textContent = "Phone number is already registered.";
+                    phoneAlreadyExists = true;
+                } else {
+                    phoneErrorSpan.textContent = "";
+                    phoneAlreadyExists = false;
+                }
+            } catch (err) {
+                phoneErrorSpan.textContent = "Error checking phone number.";
+                console.error("Phone check error:", err);
+                phoneAlreadyExists = true;
+            }
+        });
+
+        // ✅ Prevent form submission if there are known issues
+        document.getElementById("workerForm")?.addEventListener("submit", function (e) {
+            if (emailAlreadyExists || phoneAlreadyExists) {
+                e.preventDefault();
+                alert("Please fix validation errors before submitting.");
+            }
+        });
+    });
+</script>
+
+

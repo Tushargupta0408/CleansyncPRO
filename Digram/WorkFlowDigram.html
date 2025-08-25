@@ -1,0 +1,1030 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Worker Management & Verification System - Complete Flow</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10~/Dashboard/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        h2 {
+            color: #555;
+            border-bottom: 2px solid #2196F3;
+            padding-bottom: 10px;
+        }
+
+        .navigation {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .nav-button {
+            padding: 10px 20px;
+            margin: 5px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+            .nav-button:hover {
+                background: #1976D2;
+            }
+
+            .nav-button.active-button {
+                background: #1565C0;
+            }
+
+        .diagram-container {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            min-height: 400px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .connection-legend {
+            background: #fffde7;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid #f9a825;
+        }
+
+        .connection-info {
+            background: #e3f2fd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #2196F3;
+        }
+
+        .implementation-notes {
+            background: #e8f5e9;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #4caf50;
+        }
+
+        .mermaid-container {
+            text-align: center;
+            overflow-x: auto;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .error-message {
+            color: red;
+            display: none;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Worker Management & Verification System</h1>
+    <p class="subtitle">Complete workflow for CleanSync Pro Enterprise Platform</p>
+
+    <div class="navigation">
+        <button class="nav-button active-button" onclick="showDiagram('overview')">Complete Overview</button>
+        <button class="nav-button" onclick="showDiagram('document')">Document Verification</button>
+        <button class="nav-button" onclick="showDiagram('profile')">Profile Management</button>
+        <button class="nav-button" onclick="showDiagram('availability')">Scheduling & Availability</button>
+        <button class="nav-button" onclick="showDiagram('performance')">Performance & QA</button>
+        <button class="nav-button" onclick="showDiagram('uml')">UML Class Diagram</button>
+    </div>
+
+    <div class="connection-legend">
+        <h3>🔗 System Integration Points:</h3>
+        <p><strong>🔵 Process Flow</strong> | <strong>🟢 Success Path</strong> | <strong>🔴 Error Handling</strong> | <strong>🟣 Integration</strong></p>
+        <p>Each module connects with: Identity Management, Booking Engine, Payment System, and Analytics</p>
+    </div>
+
+    <!-- Overview Diagram -->
+    <div id="overview" class="diagram-container active">
+        <h2>Complete System Overview</h2>
+        <div class="connection-info">
+            <strong>Core Components:</strong> Worker Registration, Document Processing, Admin Approval, Profile Management, Performance Tracking
+        </div>
+        <div class="implementation-notes">
+            <strong>Implementation Order:</strong>
+            <ol>
+                <li>Basic worker registration with ASP.NET Identity</li>
+                <li>File upload system for documents</li>
+                <li>Admin dashboard for approvals</li>
+                <li>Worker availability calendar</li>
+                <li>Integration APIs for other modules</li>
+            </ol>
+        </div>
+        <div class="error-message" id="overview-error"></div>
+        <div id="overview-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- Document Verification Diagram -->
+    <div id="document" class="diagram-container">
+        <h2>Document Verification Pipeline</h2>
+        <div class="connection-info">
+            <strong>Process Flow:</strong> Upload → Validation → Admin Review → Approval/Rejection<br>
+            <strong>Document Types:</strong> ID Proof, Certifications, Background Check, Insurance
+        </div>
+        <div class="implementation-notes">
+            <strong>Technical Implementation:</strong>
+            <ul>
+                <li>Use IFormFile for file uploads in ASP.NET MVC</li>
+                <li>Store files in wwwroot/uploads with GUID naming</li>
+                <li>Create DocumentStatus enum: Pending, Approved, Rejected</li>
+                <li>Implement file size and type validation</li>
+            </ul>
+        </div>
+        <div class="error-message" id="document-error"></div>
+        <div id="document-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- Profile Management Diagram -->
+    <div id="profile" class="diagram-container">
+        <h2>Worker Profile Management</h2>
+        <div class="connection-info">
+            <strong>Profile Components:</strong> Personal Info, Skills, Service Areas, Tier Assignment<br>
+            <strong>Integrations:</strong> Identity System, Document Module, Performance Metrics
+        </div>
+        <div class="implementation-notes">
+            <strong>Database Schema:</strong>
+            <ul>
+                <li>Workers table: Id, UserId, Name, Email, Phone, Tier, Status</li>
+                <li>WorkerSkills table: Id, WorkerId, SkillId, CertificationLevel</li>
+                <li>ServiceAreas table: Id, WorkerId, ZipCode, TravelRadius</li>
+            </ul>
+        </div>
+        <div class="error-message" id="profile-error"></div>
+        <div id="profile-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- Availability Diagram -->
+    <div id="availability" class="diagram-container">
+        <h2>Scheduling & Availability Management</h2>
+        <div class="connection-info">
+            <strong>Features:</strong> Calendar Management, Time Slot Booking, Conflict Detection<br>
+            <strong>API Endpoints:</strong> GET /api/worker/availability, POST /api/worker/schedule
+        </div>
+        <div class="implementation-notes">
+            <strong>Implementation Tips:</strong>
+            <ul>
+                <li>Use FullCalendar.js for UI calendar component</li>
+                <li>Store availability as recurring patterns + exceptions</li>
+                <li>Implement optimistic locking for concurrent bookings</li>
+                <li>Cache availability data with MemoryCache</li>
+            </ul>
+        </div>
+        <div class="error-message" id="availability-error"></div>
+        <div id="availability-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- Performance Diagram -->
+    <div id="performance" class="diagram-container">
+        <h2>Performance Tracking & Quality Assurance</h2>
+        <div class="connection-info">
+            <strong>Metrics:</strong> Customer Ratings, Job Completion Rate, Response Time, Tier Progression<br>
+            <strong>Automation:</strong> Auto tier promotion/demotion based on performance thresholds
+        </div>
+        <div class="implementation-notes">
+            <strong>Business Logic:</strong>
+            <ul>
+                <li>Rating threshold for promotion: 4.5+ stars over 20 jobs</li>
+                <li>Auto-demotion: Below 3.0 stars or 3 complaints</li>
+                <li>Use background service for periodic metric calculation</li>
+                <li>Trigger notifications on tier changes</li>
+            </ul>
+        </div>
+        <div class="error-message" id="performance-error"></div>
+        <div id="performance-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- UML Class Diagram -->
+  
+    <div id="uml" class="diagram-container">
+        <h2>Worker Management & Verification System - UML Class Diagram</h2>
+        <div class="connection-info">
+            <strong>Class Structure:</strong> Complete object model for Worker Management module<br>
+            <strong>Relationships:</strong> Associations, Dependencies, and Inheritance patterns
+        </div>
+        <div class="implementation-notes">
+            <strong>Color Legend:</strong>
+            <ul>
+                <li>Light Blue: Core Worker entity</li>
+                <li>Light Orange: Service classes</li>
+                <li>Pink: Document entities</li>
+                <li>Light Green: Scheduling components</li>
+                <li>Yellow: Junction tables</li>
+            </ul>
+        </div>
+        <div class="error-message" id="uml-error"></div>  <!-- THIS WAS THE ISSUE -->
+        <div id="uml-diagram" class="mermaid-container"></div>
+    </div>
+
+    <script>
+        // Initialize mermaid with custom config
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'default',
+            flowchart: {
+                htmlLabels: true,
+                curve: 'linear',
+                rankSpacing: 70,
+                nodeSpacing: 50,
+                padding: 20
+            }
+        });
+
+        // Store diagram definitions
+        const diagrams = {
+            overview: `flowchart TB
+                    Start([Worker Management Module]):::startEnd
+
+                    %% Worker Registration Flow
+                    Start --> RegWorker{Worker Registration}:::decision
+                    RegWorker -->|New Worker| CreateProfile[Create Worker Profile]:::process
+                    CreateProfile --> UploadDocs[Upload Documents<br/>- ID Proof<br/>- Certifications]:::process
+
+                    %% Document Verification Flow
+                    UploadDocs --> ValidateDocs{Validate Documents}:::decision
+                    ValidateDocs -->|Invalid| RejectDocs[Reject & Request Re-upload]:::error
+                    RejectDocs --> UploadDocs
+                    ValidateDocs -->|Valid| StoreDocsMeta[Store Document Metadata]:::database
+                    StoreDocsMeta --> AdminReview[Admin Review Queue]:::process
+
+                    %% Admin Approval Flow
+                    AdminReview --> AdminDecision{Admin Decision}:::decision
+                    AdminDecision -->|Reject| NotifyRejection[Notify Worker - Rejected]:::notification
+                    AdminDecision -->|Approve| ApproveWorker[Approve Worker Profile]:::success
+                    ApproveWorker --> AssignTier[Assign Skill Tier<br/>- Basic<br/>- Premium<br/>- Expert]:::process
+
+                    %% Worker Management Flow
+                    AssignTier --> WorkerDashboard[Worker Dashboard]:::interface
+                    RegWorker -->|Existing Worker| WorkerDashboard
+
+                    WorkerDashboard --> ManageOptions{Management Options}:::decision
+
+                    %% Availability Management
+                    ManageOptions -->|Set Availability| AvailCalendar[Update Availability Calendar]:::process
+                    AvailCalendar --> SyncBooking[Sync with Booking Engine]:::integration
+
+                    %% Profile Updates
+                    ManageOptions -->|Update Profile| UpdateInfo[Update Information<br/>- Skills<br/>- Service Areas<br/>- Preferences]:::process
+                    UpdateInfo --> ValidateUpdate{Validate Changes}:::decision
+                    ValidateUpdate -->|Invalid| ShowError[Show Validation Error]:::error
+                    ValidateUpdate -->|Valid| SaveProfile[Save to Database]:::database
+
+                    %% Performance Tracking
+                    ManageOptions -->|View Performance| ShowMetrics[Display Performance Metrics<br/>- Rating<br/>- Jobs Completed<br/>- Customer Feedback]:::report
+                    %% Integration Points
+                 SyncBooking --> BookingAPI[Booking Engine API]:::api
+                 SaveProfile --> NotifySystem[Notify Other Modules]:::integration
+                 ShowMetrics --> AnalyticsAPI[Analytics Module API]:::api
+
+                 %% End States
+                 NotifyRejection --> End([End]):::startEnd
+                 BookingAPI --> End
+                 NotifySystem --> End
+                 AnalyticsAPI --> End
+                 ShowError --> WorkerDashboard
+
+                 %% Styling
+                 classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+                 classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+                 classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+                 classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+                 classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+                 classDef database fill:#777,stroke:#555,color:#fff
+                 classDef integration fill:#9467bd,stroke:#7b4ea8,color:#fff
+                 classDef api fill:#ff7f0e,stroke:#ff6600,color:#fff
+                 classDef notification fill:#17a2b8,stroke:#138496,color:#fff
+                 classDef interface fill:#6c757d,stroke:#545b62,color:#fff
+                 classDef report fill:#20c997,stroke:#1ba47e,color:#fff`,
+
+            document: `flowchart TB
+                 Start([Document Upload Process]):::startEnd
+
+                 %% Upload Flow
+                 Start --> SelectDoc[Select Document Type<br/>- ID Proof<br/>- Certification<br/>- Background Check<br/>- Insurance]:::process
+                 SelectDoc --> UploadFile[Upload File<br/>Max Size: 10MB<br/>Formats: PDF, JPG, PNG]:::process
+
+                 %% Validation Pipeline
+                 UploadFile --> FileCheck{File Validation}:::decision
+                 FileCheck -->|Invalid Format/Size| ErrorMsg[Show Error Message]:::error
+                 FileCheck -->|Valid| VirusScan[Virus Scan]:::process
+                 ErrorMsg --> SelectDoc
+
+                 VirusScan --> ScanResult{Scan Result}:::decision
+                 ScanResult -->|Infected| Quarantine[Quarantine File]:::error
+                 ScanResult -->|Clean| ExtractMeta[Extract Metadata<br/>- File Hash<br/>- Upload Time<br/>- Document Type]:::process
+
+                 %% Storage and Processing
+                 ExtractMeta --> StoreFile[Store in File System<br/>Path: /uploads/2024/01/abc123]:::database
+                 StoreFile --> CreateRecord[Create Database Record<br/>- WorkerId<br/>- DocumentType<br/>- FilePath<br/>- Status: Pending]:::database
+
+                 %% Admin Review Process
+                 CreateRecord --> AdminQueue[Add to Admin Queue]:::process
+                 AdminQueue --> AdminNotify[Notify Admin<br/>Email + Dashboard Alert]:::notification
+
+                 AdminNotify --> AdminReview[Admin Reviews Document]:::interface
+                 AdminReview --> AdminAction{Admin Decision}:::decision
+
+                 %% Approval Flow
+                 AdminAction -->|Approve| UpdateStatus1[Update Status: Approved]:::success
+                 AdminAction -->|Reject| UpdateStatus2[Update Status: Rejected<br/>Add Rejection Reason]:::error
+                 AdminAction -->|Request More Info| RequestInfo[Request Additional Info]:::process
+
+                 UpdateStatus1 --> NotifyWorker1[Notify Worker: Approved]:::notification
+                 UpdateStatus2 --> NotifyWorker2[Notify Worker: Rejected]:::notification
+                 RequestInfo --> NotifyWorker3[Notify Worker: More Info Needed]:::notification
+
+                 %% Completion
+                 NotifyWorker1 --> UpdateProfile[Update Worker Profile<br/>Document Verified]:::success
+                 UpdateProfile --> End([Process Complete]):::startEnd
+                 NotifyWorker2 --> End
+                 NotifyWorker3 --> SelectDoc
+
+                 %% Styling
+                 classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+                 classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+                 classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+                 classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+                 classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+                 classDef database fill:#777,stroke:#555,color:#fff
+                 classDef notification fill:#17a2b8,stroke:#138496,color:#fff
+                 classDef interface fill:#6c757d,stroke:#545b62,color:#fff`,
+
+            profile: `flowchart TB
+                 Start([Profile Management]):::startEnd
+
+                 %% Entry Point
+                 Start --> Dashboard[Worker Dashboard]:::interface
+                 Dashboard --> Actions{Select Action}:::decision
+
+                 %% Personal Information
+                 Actions -->|Edit Personal Info| PersonalInfo[Edit Personal Information<br/>- Name<br/>- Phone<br/>- Email<br/>- Address]:::process
+                 PersonalInfo --> ValidateInfo{Validate Input}:::decision
+                 ValidateInfo -->|Invalid| ShowErrors1[Display Validation Errors]:::error
+                 ValidateInfo -->|Valid| SavePersonal[Save Personal Info]:::database
+                 ShowErrors1 --> PersonalInfo
+
+                 %% Skills Management
+                 Actions -->|Manage Skills| SkillsList[View Current Skills]:::process
+                 SkillsList --> SkillAction{Skill Action}:::decision
+                 SkillAction -->|Add Skill| AddSkill[Add New Skill<br/>- Select from List<br/>- Upload Certification]:::process
+                 SkillAction -->|Remove Skill| RemoveSkill[Remove Skill]:::process
+                 AddSkill --> ValidateSkill{Validate Certification}:::decision
+                 ValidateSkill -->|Invalid| ShowErrors2[Show Skill Error]:::error
+                 ValidateSkill -->|Valid| SaveSkill[Save Skill to Profile]:::database
+                 RemoveSkill --> ConfirmRemove{Confirm Removal}:::decision
+                 ConfirmRemove -->|Yes| UpdateSkills[Update Skills List]:::database
+                 ConfirmRemove -->|No| SkillsList
+
+                 %% Service Areas
+                 Actions -->|Service Areas| AreasList[View Service Areas]:::process
+                 AreasList --> AreaAction{Area Action}:::decision
+                 AreaAction -->|Add Area| AddArea[Add Service Area<br/>- Enter Zip Code<br/>- Set Travel Radius]:::process
+                 AreaAction -->|Remove Area| RemoveArea[Remove Service Area]:::process
+                 AddArea --> ValidateArea{Validate Area}:::decision
+                 ValidateArea -->|Invalid Zip| ShowErrors3[Invalid Zip Code]:::error
+                 ValidateArea -->|Valid| CheckCapacity{Check Area Capacity}:::decision
+                 CheckCapacity -->|Full| ShowErrors4[Area at Capacity]:::error
+                 CheckCapacity -->|Available| SaveArea[Save Service Area]:::database
+
+                 %% Profile Picture
+                 Actions -->|Update Photo| UploadPhoto[Upload Profile Photo<br/>Max 5MB<br/>JPG/PNG only]:::process
+                 UploadPhoto --> ValidatePhoto{Validate Photo}:::decision
+                 ValidatePhoto -->|Invalid| ShowErrors5[Photo Error]:::error
+                 ValidatePhoto -->|Valid| ProcessPhoto[Resize & Optimize Photo]:::process
+                 ProcessPhoto --> SavePhoto[Save Profile Photo]:::database
+
+                 %% Background Check
+                 Actions -->|Background Check| CheckStatus{Check Status}:::decision
+                 CheckStatus -->|Not Started| InitiateCheck[Initiate Background Check]:::process
+                 CheckStatus -->|In Progress| ShowProgress[Show Check Progress]:::interface
+                 CheckStatus -->|Complete| ShowResults[Display Results]:::success
+                 InitiateCheck --> ThirdPartyAPI[Call Background Check API]:::api
+                 ThirdPartyAPI --> UpdateStatus[Update Check Status]:::database
+
+                 %% Save and Sync
+                 SavePersonal --> SyncData[Sync with Other Modules]:::integration
+                 SaveSkill --> SyncData
+                 SaveArea --> SyncData
+                 SavePhoto --> SyncData
+                 UpdateStatus --> SyncData
+
+                 SyncData --> NotifyModules[Notify Related Modules<br/>- Booking Engine<br/>- Analytics<br/>- Payment]:::notification
+                 NotifyModules --> RefreshDashboard[Refresh Dashboard]:::interface
+                 RefreshDashboard --> End([Profile Updated]):::startEnd
+
+                 %% Error Paths
+                 ShowErrors1 --> Dashboard
+                 ShowErrors2 --> SkillsList
+                 ShowErrors3 --> AreasList
+                 ShowErrors4 --> AreasList
+                 ShowErrors5 --> Dashboard
+
+                 %% Styling
+                 classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+                 classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+                 classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+                 classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+                 classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+                 classDef database fill:#777,stroke:#555,color:#fff
+                 classDef integration fill:#9467bd,stroke:#7b4ea8,color:#fff
+                 classDef api fill:#ff7f0e,stroke:#ff6600,color:#fff
+                 classDef notification fill:#17a2b8,stroke:#138496,color:#fff
+                 classDef interface fill:#6c757d,stroke:#545b62,color:#fff`,
+
+            availability: `flowchart TB
+                 Start([Availability Management]):::startEnd
+
+                 %% Main Entry
+                 Start --> CalendarView[Calendar View<br/>- Monthly View<br/>- Weekly View<br/>- Daily View]:::interface
+                 CalendarView --> Action{Select Action}:::decision
+
+                 %% Set Availability
+                 Action -->|Set Available| SelectDates[Select Date Range]:::process
+                 SelectDates --> SelectTime[Select Time Slots<br/>- Morning: 6AM-12PM<br/>- Afternoon: 12PM-6PM<br/>- Evening: 6PM-10PM]:::process
+                 SelectTime --> RecurringCheck{Set as Recurring?}:::decision
+
+                 %% Recurring Pattern
+                 RecurringCheck -->|Yes| RecurringPattern[Set Pattern<br/>- Daily<br/>- Weekly<br/>- Monthly<br/>- Custom]:::process
+                 RecurringCheck -->|No| SingleAvail[Single Day Availability]:::process
+                 RecurringPattern --> SetEndDate[Set End Date<br/>or<br/>Number of Occurrences]:::process
+
+                 %% Validation
+                 SetEndDate --> ValidateAvail{Validate Availability}:::decision
+                 SingleAvail --> ValidateAvail
+                 ValidateAvail -->|Conflict Found| ShowConflict[Show Conflicting Bookings]:::error
+                 ValidateAvail -->|Valid| SaveAvail[Save Availability]:::database
+                 ShowConflict --> ResolveConflict{Resolve Conflict}:::decision
+                 ResolveConflict -->|Override| OverrideBooking[Cancel Existing Bookings<br/>Notify Customers]:::process
+                 ResolveConflict -->|Modify| SelectTime
+
+                 %% Block Time Off
+                 Action -->|Block Time| BlockTime[Select Dates to Block]:::process
+                 BlockTime --> BlockReason[Enter Reason<br/>- Vacation<br/>- Sick Leave<br/>- Personal<br/>- Training]:::process
+                 BlockReason --> ValidateBlock{Check Existing Bookings}:::decision
+                 ValidateBlock -->|Has Bookings| HandleBookings[Handle Existing Bookings<br/>- Reassign<br/>- Cancel<br/>- Reschedule]:::process
+                 ValidateBlock -->|No Bookings| SaveBlock[Save Blocked Time]:::database
+                 HandleBookings --> NotifyAffected[Notify Affected Customers]:::notification
+
+                 %% View Schedule
+                 Action -->|View Schedule| LoadSchedule[Load Schedule Data]:::process
+                 LoadSchedule --> DisplaySchedule[Display Schedule<br/>- Available Slots: Green<br/>- Booked Slots: Blue<br/>- Blocked Time: Red]:::interface
+                 DisplaySchedule --> ScheduleAction{Schedule Action}:::decision
+                 ScheduleAction -->|View Details| ShowDetails[Show Booking Details<br/>- Customer Info<br/>- Service Type<br/>- Location]:::interface
+                 ScheduleAction -->|Export| ExportSchedule[Export to<br/>- PDF<br/>- Excel<br/>- iCal]:::process
+
+                 %% Real-time Sync
+                 SaveAvail --> SyncBooking[Sync with Booking Engine]:::integration
+                 SaveBlock --> SyncBooking
+                 OverrideBooking --> SyncBooking
+                 NotifyAffected --> SyncBooking
+
+                 SyncBooking --> UpdateCache[Update Availability Cache]:::database
+                 UpdateCache --> BroadcastUpdate[Broadcast Update<br/>to Connected Clients]:::api
+
+                     %% Availability API
+                BroadcastUpdate --> AvailAPI[Availability API<br/>GET /api/worker/:id/availability<br/>POST /api/worker/:id/schedule]:::api
+                AvailAPI --> NotifyBooking[Notify Booking Engine]:::notification
+                NotifyBooking --> End([Availability Updated]):::startEnd
+
+                %% Other End States
+                ShowDetails --> CalendarView
+                ExportSchedule --> End
+
+                %% Styling
+                classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+                classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+                classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+                classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+                classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+                classDef database fill:#777,stroke:#555,color:#fff
+                classDef integration fill:#9467bd,stroke:#7b4ea8,color:#fff
+                classDef api fill:#ff7f0e,stroke:#ff6600,color:#fff
+                classDef notification fill:#17a2b8,stroke:#138496,color:#fff
+                classDef interface fill:#6c757d,stroke:#545b62,color:#fff`,
+
+            performance: `flowchart TB
+                Start([Performance & QA System]):::startEnd
+
+                %% Data Collection
+                Start --> CollectData[Collect Performance Data]:::process
+                CollectData --> DataSources{Data Sources}:::decision
+
+                %% Customer Feedback
+                DataSources -->|Customer Ratings| RatingSystem[Rating Collection<br/>- 1-5 Stars<br/>- Written Feedback<br/>- Service Categories]:::process
+                RatingSystem --> ValidateRating{Validate Rating}:::decision
+                ValidateRating -->|Suspicious| FraudCheck[Fraud Detection<br/>- IP Check<br/>- Pattern Analysis<br/>- Customer History]:::process
+                ValidateRating -->|Valid| StoreRating[Store Rating Data]:::database
+                FraudCheck --> FraudResult{Fraud Detected?}:::decision
+                FraudResult -->|Yes| FlagReview[Flag for Manual Review]:::error
+                FraudResult -->|No| StoreRating
+
+                %% Job Metrics
+                DataSources -->|Job Data| JobMetrics[Collect Job Metrics<br/>- Completion Time<br/>- On-Time Arrival<br/>- Service Quality]:::process
+                JobMetrics --> CalculateScores[Calculate Scores<br/>- Efficiency Score<br/>- Punctuality Score<br/>- Quality Score]:::process
+
+                %% Response Metrics
+                DataSources -->|Response Time| ResponseMetrics[Track Response Metrics<br/>- Booking Accept Time<br/>- Customer Query Response<br/>- Issue Resolution Time]:::process
+                ResponseMetrics --> AnalyzeResponse[Analyze Response Patterns]:::process
+
+                %% Performance Calculation
+                StoreRating --> AggregateData[Aggregate All Metrics]:::process
+                CalculateScores --> AggregateData
+                AnalyzeResponse --> AggregateData
+
+                AggregateData --> CalculatePerformance[Calculate Overall Performance<br/>- Weighted Average<br/>- Recent Jobs Weight: 60%<br/>- Historical Weight: 40%]:::process
+
+                %% Tier Evaluation
+                CalculatePerformance --> EvaluateTier{Evaluate Tier Status}:::decision
+
+                %% Promotion Path
+                EvaluateTier -->|Eligible for Promotion| PromotionCheck[Check Promotion Criteria<br/>- Min 20 Jobs<br/>- 4.5+ Rating<br/>- 95% Completion Rate]:::process
+                PromotionCheck --> MeetsPromotion{Meets All Criteria?}:::decision
+                MeetsPromotion -->|Yes| PromoteWorker[Promote to Next Tier<br/>Basic → Premium<br/>Premium → Expert]:::success
+                MeetsPromotion -->|No| MaintainTier[Maintain Current Tier]:::process
+
+                %% Demotion Path
+                EvaluateTier -->|Below Standards| DemotionCheck[Check Demotion Triggers<br/>- Below 3.0 Rating<br/>- 3+ Complaints<br/>- <80% Completion]:::process
+                DemotionCheck --> MeetsDemotion{Meets Demotion Criteria?}:::decision
+                MeetsDemotion -->|Yes| DemoteWorker[Demote to Lower Tier<br/>Expert → Premium<br/>Premium → Basic]:::error
+                MeetsDemotion -->|No| WarningCheck{Warning Threshold?}:::decision
+                WarningCheck -->|Yes| IssueWarning[Issue Performance Warning]:::notification
+                WarningCheck -->|No| MaintainTier
+
+                %% Update System
+                PromoteWorker --> UpdateProfile[Update Worker Profile]:::database
+                DemoteWorker --> UpdateProfile
+                IssueWarning --> UpdateProfile
+                MaintainTier --> UpdateProfile
+
+                UpdateProfile --> NotifyWorker[Notify Worker<br/>- Email Notification<br/>- Dashboard Alert<br/>- Performance Report]:::notification
+
+                %% Reporting
+                NotifyWorker --> GenerateReport[Generate Performance Report<br/>- Monthly Summary<br/>- Improvement Areas<br/>- Achievement Badges]:::report
+                GenerateReport --> StoreReport[Store Report History]:::database
+
+                %% Analytics Integration
+                StoreReport --> AnalyticsSync[Sync with Analytics Module]:::integration
+                AnalyticsSync --> UpdateDashboard[Update Performance Dashboard]:::interface
+
+                %% Admin Review
+                FlagReview --> AdminReview[Admin Manual Review]:::interface
+                AdminReview --> AdminDecision{Admin Decision}:::decision
+                AdminDecision -->|Approve| StoreRating
+                AdminDecision -->|Reject| DiscardRating[Discard Fraudulent Rating]:::error
+
+                %% End States
+                UpdateDashboard --> End([Performance Updated]):::startEnd
+                DiscardRating --> End
+
+                %% Styling
+                classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+                classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+                classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+                classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+                classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+                classDef database fill:#777,stroke:#555,color:#fff
+                classDef integration fill:#9467bd,stroke:#7b4ea8,color:#fff
+                classDef notification fill:#17a2b8,stroke:#138496,color:#fff
+                classDef interface fill:#6c757d,stroke:#545b62,color:#fff
+                classDef report fill:#20c997,stroke:#1ba47e,color:#fff`,
+
+            uml: `classDiagram
+        class Worker {
+            <<Entity>>
+            +Guid WorkerId
+            +Guid UserId
+            +string FirstName
+            +string LastName
+            +string ProfilePhoto
+            +DateTime DateOfBirth
+            +string NationalId
+            +WorkerStatus Status
+            +SkillTier CurrentTier
+            +DateTime JoinedDate
+            +bool IsActive
+            +UpdateProfile()
+            +SubmitDocuments()
+            +SetAvailability()
+        }
+
+        class Document {
+            <<Entity>>
+            +Guid DocumentId
+            +Guid WorkerId
+            +DocumentType Type
+            +string FileName
+            +string StorageUrl
+            +byte[] FileHash
+            +DateTime UploadedAt
+            +VerificationStatus Status
+            +Json ExtractedData
+            +Upload()
+            +GetMetadata()
+            +MarkAsVerified()
+        }
+
+        class DocumentVerificationService {
+            <<Service>>
+            +ClassifyDocument()
+            +PerformOCR()
+            +ValidateExtractedData()
+            +DetectFraud()
+            +VerifyDigitalSignature()
+            +ProcessBatch()
+            +GenerateVerificationReport()
+        }
+
+        class WorkerSkill {
+            <<Entity>>
+            +Guid SkillId
+            +string SkillName
+            +string Category
+            +int ProficiencyLevel
+            +bool RequiresCertification
+            +ValidateSkill()
+            +GetRequiredTraining()
+        }
+
+        class WorkerCertification {
+            <<Entity>>
+            +Guid CertificationId
+            +Guid WorkerId
+            +Guid SkillId
+            +string CertificateNumber
+            +DateTime IssuedDate
+            +DateTime ExpiryDate
+            +string IssuingAuthority
+            +bool IsValid
+            +CheckExpiry()
+            +RenewCertification()
+        }
+
+        class ScheduleManager {
+            <<Service>>
+            +Guid ScheduleId
+            +CreateSchedule()
+            +CheckAvailability()
+            +ResolveConflicts()
+            +OptimizeTravelTime()
+            +AllocateWorkersBySkill()
+            +HandleEmergencyReassignment()
+            +GenerateScheduleReport()
+        }
+
+        class WorkerAvailability {
+            <<Entity>>
+            +Guid AvailabilityId
+            +Guid WorkerId
+            +DateTime StartTime
+            +DateTime EndTime
+            +bool IsRecurring
+            +string RecurrencePattern
+            +GeoLocation PreferredArea
+            +int MaxTravelDistance
+            +SetAvailability()
+            +CheckConflict()
+        }
+
+        class PerformanceMetric {
+            <<Entity>>
+            +Guid MetricId
+            +Guid WorkerId
+            +float QualityScore
+            +float PunctualityScore
+            +float CustomerRating
+            +int CompletedJobs
+            +int CancelledJobs
+            +DateTime PeriodStart
+            +DateTime PeriodEnd
+            +CalculateOverallScore()
+            +DetermineTierPromotion()
+        }
+
+        class QualityAssuranceService {
+            <<Service>>
+            +AnalyzeFeedback()
+            +CalculatePerformanceScore()
+            +ProcessTierPromotion()
+            +IdentifyTrainingNeeds()
+            +GenerateComplianceReport()
+            +FlagUnderperformers()
+            +RecommendRewards()
+        }
+
+        class Equipment {
+            <<Entity>>
+            +Guid EquipmentId
+            +string Name
+            +string SerialNumber
+            +EquipmentType Type
+            +EquipmentStatus Status
+            +DateTime LastMaintenanceDate
+            +CheckAvailability()
+            +ScheduleMaintenance()
+        }
+
+        class WorkerEquipment {
+            <<Junction>>
+            +Guid WorkerId
+            +Guid EquipmentId
+            +DateTime AssignedDate
+            +DateTime ReturnDate
+            +string Condition
+            +AssignEquipment()
+            +ReturnEquipment()
+        }
+
+        class RealTimeTracker {
+            <<Service>>
+            +Guid TrackingId
+            +Guid WorkerId
+            +UpdateLocation()
+            +CheckGeofence()
+            +CalculateETA()
+            +SendNotification()
+            +DetectAnomalies()
+            +GenerateHeatmap()
+        }
+
+        class GPSLocation {
+            <<ValueObject>>
+            +double Latitude
+            +double Longitude
+            +float Accuracy
+            +DateTime Timestamp
+            +float Speed
+            +float Heading
+            +CalculateDistance()
+            +IsInGeofence()
+        }
+
+        class NotificationService {
+            <<Service>>
+            +SendJobAssignment()
+            +SendScheduleUpdate()
+            +SendEmergencyAlert()
+            +SendDocumentStatus()
+            +ConfigurePreferences()
+            +TrackDeliveryStatus()
+        }
+
+        class DocumentProcessor {
+            <<Service>>
+            +Guid ProcessorId
+            +QueueDocument()
+            +ProcessWithBackpressure()
+            +HandleResumableUpload()
+            +ExtractMetadata()
+            +CompressDocument()
+            +ArchiveDocument()
+        }
+
+        class WorkerSkillMapping {
+            <<Junction>>
+            +Guid WorkerId
+            +Guid SkillId
+            +int ProficiencyLevel
+            +DateTime AcquiredDate
+            +DateTime LastAssessedDate
+            +UpdateProficiency()
+        }
+
+        class EmergencyResponse {
+            <<Entity>>
+            +Guid ResponseId
+            +Guid WorkerId
+            +EmergencyType Type
+            +GPSLocation Location
+            +DateTime ReportedAt
+            +string Description
+            +ResponseStatus Status
+            +InitiateResponse()
+            +NotifyEmergencyContacts()
+        }
+
+        Worker "1" -- "*" Document : uploads
+        Worker "1" -- "*" WorkerAvailability : manages
+        Worker "1" -- "*" WorkerSkillMapping : possesses
+        Worker "1" -- "*" WorkerCertification : holds
+        Worker "1" -- "*" PerformanceMetric : evaluated by
+        Worker "1" -- "*" WorkerEquipment : uses
+
+        WorkerSkill "1" -- "*" WorkerSkillMapping : mapped to
+        WorkerSkill "1" -- "*" WorkerCertification : requires
+
+        Equipment "1" -- "*" WorkerEquipment : assigned through
+
+        Document "*" -- "1" DocumentVerificationService : processed by
+        DocumentVerificationService ..> DocumentProcessor : uses
+
+        Worker "*" -- "1" RealTimeTracker : tracked by
+        RealTimeTracker ..> GPSLocation : updates
+        RealTimeTracker ..> NotificationService : triggers
+
+        ScheduleManager ..> WorkerAvailability : checks
+        ScheduleManager ..> WorkerSkillMapping : considers
+        ScheduleManager ..> RealTimeTracker : monitors
+
+        QualityAssuranceService ..> PerformanceMetric : analyzes
+        QualityAssuranceService ..> Worker : evaluates
+
+        Worker "1" -- "*" EmergencyResponse : reports
+        EmergencyResponse ..> NotificationService : alerts through
+
+        style Worker fill:#e1f5fe,stroke:#01579b,stroke-width:3px
+        style Document fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+        style WorkerSkill fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+        style WorkerCertification fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+        style Equipment fill:#ede7f6,stroke:#311b92,stroke-width:2px
+
+        style DocumentVerificationService fill:#fff3e0,stroke:#e65100,stroke-width:3px
+        style ScheduleManager fill:#fff3e0,stroke:#e65100,stroke-width:3px
+        style QualityAssuranceService fill:#fff3e0,stroke:#e65100,stroke-width:3px
+        style RealTimeTracker fill:#fff3e0,stroke:#e65100,stroke-width:3px
+        style NotificationService fill:#fff3e0,stroke:#e65100,stroke-width:3px
+        style DocumentProcessor fill:#fff3e0,stroke:#e65100,stroke-width:3px
+
+        style WorkerAvailability fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+        style PerformanceMetric fill:#e0f2f1,stroke:#004d40,stroke-width:2px
+        style GPSLocation fill:#f5f5f5,stroke:#424242,stroke-width:2px
+        style EmergencyResponse fill:#ffebee,stroke:#b71c1c,stroke-width:3px
+
+        style WorkerEquipment fill:#fff8e1,stroke:#f57f17,stroke-width:2px
+        style WorkerSkillMapping fill:#fff8e1,stroke:#f57f17,stroke-width:2px`
+        };
+
+        // Function to render a specific diagram
+        async function renderDiagram(diagramId) {
+            const containerId = `${diagramId}-diagram`;
+            const errorId = `${diagramId}-error`;
+            const container = document.getElementById(containerId);
+            const errorContainer = document.getElementById(errorId);
+
+            // Clear previous content
+            container.innerHTML = '';
+            errorContainer.style.display = 'none';
+            errorContainer.innerHTML = '';
+
+            try {
+                // Create a unique ID for this render
+                const graphId = `mermaid-${diagramId}-${Date.now()}`;
+                const graphDefinition = diagrams[diagramId];
+
+                if (!graphDefinition) {
+                    throw new Error(`Diagram definition not found for ${diagramId}`);
+                }
+
+                // Render the diagram
+                const { svg } = await mermaid.render(graphId, graphDefinition);
+                container.innerHTML = svg;
+
+                // Add zoom capability
+                addZoomCapability(containerId);
+
+            } catch (error) {
+                console.error(`Error rendering ${diagramId}:`, error);
+                errorContainer.style.display = 'block';
+                errorContainer.innerHTML = `Error rendering diagram: ${error.message}`;
+            }
+        }
+
+        // Function to add zoom capability to diagrams
+        function addZoomCapability(containerId) {
+            const container = document.getElementById(containerId);
+            let scale = 1;
+
+            container.addEventListener('wheel', (e) => {
+                if (e.ctrlKey) {
+                    e.preventDefault();
+                    scale += e.deltaY > 0 ? -0.1 : 0.1;
+                    scale = Math.min(Math.max(0.5, scale), 2);
+                    const svg = container.querySelector('svg');
+                    if (svg) {
+                        svg.style.transform = `scale(${scale})`;
+                        svg.style.transformOrigin = 'center';
+                    }
+                }
+            });
+        }
+
+        // Function to show a specific diagram
+        async function showDiagram(id) {
+            // Remove active class from all containers and buttons
+            document.querySelectorAll('.diagram-container').forEach(d => {
+                d.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-button').forEach(b => {
+                b.classList.remove('active-button');
+            });
+
+            // Add active class to selected container and button
+            document.getElementById(id).classList.add('active');
+            event.target.classList.add('active-button');
+
+            // Render the selected diagram
+            await renderDiagram(id);
+        }
+
+        // Function to export diagram as image
+        function exportDiagram(diagramId) {
+            const svg = document.querySelector(`#${diagramId}-diagram svg`);
+            if (svg) {
+                const svgData = new XMLSerializer().serializeToString(svg);
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const img = new Image();
+
+                img.onload = function () {
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+                    const pngUrl = canvas.toDataURL('image/png');
+
+                    const downloadLink = document.createElement('a');
+                    downloadLink.href = pngUrl;
+                    downloadLink.download = `${diagramId}-diagram.png`;
+                    document.body.appendChild(downloadLink);
+                    downloadLink.click();
+                    document.body.removeChild(downloadLink);
+                };
+
+                img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
+            }
+        }
+
+        // Initial render of overview diagram
+        window.addEventListener('DOMContentLoaded', async () => {
+            await renderDiagram('overview');
+
+            // Add export buttons dynamically
+            document.querySelectorAll('.diagram-container').forEach(container => {
+                const exportBtn = document.createElement('button');
+                exportBtn.className = 'nav-button';
+                exportBtn.style.marginTop = '10px';
+                exportBtn.textContent = 'Export as Image';
+                exportBtn.onclick = () => exportDiagram(container.id);
+                container.appendChild(exportBtn);
+            });
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey) {
+                switch (e.key) {
+                    case '1': showDiagram('overview'); break;
+                    case '2': showDiagram('document'); break;
+                    case '3': showDiagram('profile'); break;
+                    case '4': showDiagram('availability'); break;
+                    case '5': showDiagram('performance'); break;
+                    case "6": showDiagram("uml"); break;
+
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+

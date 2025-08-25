@@ -1,0 +1,554 @@
+﻿<script src="https://cdn.jsdelivr.net/npm/@@tabler/core@latest~/Dashboard/dist/js/tabler.min.js"></script>
+
+<script src="~/Dashboard/dist/libs/apexcharts/apexcharts.min.js" defer></script>
+<script src="~/Dashboard/dist/libs/jsvectormap/jsvectormap.min.js" defer></script>
+<script src="~/Dashboard/dist/libs/jsvectormap/maps/world.js" defer></script>
+<script src="~/Dashboard/dist/libs/jsvectormap/maps/world-merc.js" defer></script>
+<!-- END PAGE LIBRARIES -->
+<!-- BEGIN GLOBAL MANDATORY SCRIPTS -->
+<script src="~/Dashboard/dist/js/tabler.js" defer></script>
+<!-- END GLOBAL MANDATORY SCRIPTS -->
+<!-- BEGIN DEMO SCRIPTS -->
+<script src="../preview/js/demo.js" defer></script>
+<!-- END DEMO SCRIPTS -->
+<!-- BEGIN PAGE SCRIPTS -->
+<script>
+    function handleAction(button, status) {
+        // Find the parent container of the clicked button
+        const buttonContainer = button.parentElement;
+
+        // Replace buttons with status text
+        buttonContainer.innerHTML = `<span class="${status === 'Verified' ? 'text-success' : 'text-danger'} fw-bold">${status}</span>`;
+    }
+</script>
+<script>
+                                                                                                  @*script for worker performance*@
+    document.addEventListener("DOMContentLoaded", function () {
+        const noDataContainer = document.getElementById("noDataContainer");
+        const workerContainer = document.getElementById("workerContainer");
+
+        // Simulated backend response
+        const workers = [
+            { name: "John Doe", service: "2BHK Deep Cleaning", rating: 4.8 },
+            { name: "Jane Smith", service: "Pest Control", rating: 4.5 }
+        ];
+        // If workers array is empty → no data will stay
+
+        if (workers.length > 0) {
+            // Hide the no data image
+            noDataContainer.style.display = "none";
+
+            // Show worker container
+            workerContainer.style.display = "flex";
+
+            // Generate cards dynamically
+            workers.forEach(worker => {
+                // Outer card
+                const outerCard = document.createElement("div");
+                outerCard.style.border = "1px solid #ccc";
+                outerCard.style.borderRadius = "10px";
+                outerCard.style.padding = "15px";
+                outerCard.style.background = "#fff";
+                outerCard.style.boxShadow = "0 2px 5px rgba(0,0,0,0.1)";
+                outerCard.style.width = "250px";
+
+                // Inner card
+                const innerCard = document.createElement("div");
+                innerCard.style.border = "1px solid #eee";
+                innerCard.style.borderRadius = "8px";
+                innerCard.style.padding = "10px";
+                innerCard.style.background = "#f9f9f9";
+
+                // Worker details inside inner card
+                innerCard.innerHTML =
+                    <h3 style="margin:0;">${worker.name}</h3>
+                    <p style="margin:5px 0; font-size:14px;">${worker.service}</p>
+                    <p style="margin:0; font-size:12px; color:#888;">⭐ ${worker.rating}</p>
+                ;
+
+                // Append inner card into outer card
+                outerCard.appendChild(innerCard);
+
+                // Append outer card into container
+                workerContainer.appendChild(outerCard);
+            });
+
+        } else {
+            // Keep showing the no data image
+            noDataContainer.style.display = "block";
+            workerContainer.style.display = "none";
+        }
+    });
+</script>
+
+<!-- Example click handlers -->
+<script>
+    document.querySelector('.btn-outline-warning').addEventListener('click', function () {
+        alert('Viewing Payment Issues...');
+    });
+
+    document.querySelector('.btn-outline-info').addEventListener('click', function () {
+        alert('Initiating Refund...');
+    });
+</script>
+
+
+<script>
+    const calendarBody = document.getElementById("calendar-body");             //this script is for the calender
+    const monthYearTitle = document.getElementById("month-year");
+
+    const monthNames = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+    ];
+
+    const today = new Date();
+    const currentMonth = today.getMonth();
+    const currentYear = today.getFullYear();
+    const currentDate = today.getDate();
+
+    function generateCalendar(month, year) {
+        calendarBody.innerHTML = "";
+        monthYearTitle.textContent = `${monthNames[month]} ${year}`;
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        let date = 1;
+        for (let i = 0; i < 6; i++) {
+            const row = document.createElement("tr");
+
+            for (let j = 0; j < 7; j++) {
+                const cell = document.createElement("td");
+                cell.setAttribute("style", "border: 1px solid #ccc; padding: 12px; width: 14.28%; height: 67.2px; text-align: center;");
+
+                if (i === 0 && j < firstDay) {
+
+                    cell.textContent = "";
+                } else if (date > daysInMonth) {
+
+                    cell.textContent = "";
+                } else {
+                    cell.textContent = date;
+
+                    if (date === currentDate && month === today.getMonth() && year === today.getFullYear()) {
+                        cell.style.backgroundColor = "#FF8C00";
+                        cell.style.Color = "#000000";
+                        cell.style.fontWeight = "bold";
+                        cell.style.border = "2px solid #ff9800";
+                    }
+
+                    date++;
+                }
+
+                row.appendChild(cell);
+            }
+
+            calendarBody.appendChild(row);
+
+            if (date > daysInMonth) break;
+        }
+    }
+
+    generateCalendar(currentMonth, currentYear);
+</script>
+
+
+
+
+
+<script>
+                                                                                                                   @*script for monthly revenue*@
+    document.addEventListener("DOMContentLoaded", function () {
+        let revenueElement = document.getElementById("monthlyRevenue");
+
+        // Show ₹0 initially
+        revenueElement.textContent = "₹0";
+
+        // Fetch from backend
+        fetch("/api/revenue/monthly") // Your API endpoint
+            .then(res => res.json())
+            .then(data => {
+                if (data && data.revenue !== undefined) {
+                    // Format as Indian Rupees
+                    revenueElement.textContent = data.revenue.toLocaleString("en-IN", {
+                        style: "currency",
+                        currency: "INR"
+                    });
+                }
+            })
+            .catch(err => console.error("Error fetching revenue:", err));
+    });
+</script>
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        let bookingsElement = document.getElementById("totalBookingsToday");
+
+        // Show 0 initially
+        bookingsElement.textContent = "0";
+
+        // Fetch only today's bookings from backend
+        fetch("/api/bookings/today") // Change to your real API endpoint
+            .then(res => res.json())
+            .then(data => {
+                if (data && data.totalBookingsToday !== undefined) {
+                    bookingsElement.textContent = data.totalBookingsToday;
+                }
+            })
+            .catch(err => console.error("Error fetching today's total bookings:", err));
+    });
+</script>
+<script>
+                                                                                                                    @*Active worker's today script*@'
+    // Function to animate counting numbers
+    function animateCount(element, start, end, duration) {
+        let startTime = null;
+
+        function updateCount(currentTime) {
+            if (!startTime) startTime = currentTime;
+            const progress = Math.min((currentTime - startTime) / duration, 1);
+            const currentValue = Math.floor(progress * (end - start) + start);
+            element.textContent = currentValue.toLocaleString('en-IN'); // Format as Indian style (1,23,456)
+            if (progress < 1) {
+                requestAnimationFrame(updateCount);
+            }
+        }
+
+        requestAnimationFrame(updateCount);
+    }
+
+    // Fetch data from backend and update the number
+    async function loadActiveWorkers() {
+        try {
+            const response = await fetch('/api/workers/active-today'); // Replace with your backend endpoint
+            const data = await response.json();
+            const activeWorkers = data.count || 0;
+
+            const element = document.getElementById('activeworker');
+            animateCount(element, 0, activeWorkers, 1500); // Animate over 1.5 sec
+        } catch (error) {
+            console.error('Error fetching active workers:', error);
+        }
+    }
+
+    // Run when page loads
+    document.addEventListener('DOMContentLoaded', loadActiveWorkers);
+</script>
+
+<script>
+                                                                                                            @*script for booking success rate*@
+    document.addEventListener("DOMContentLoaded", function () {
+        let successRateElement = document.getElementById("bookingSuccessRate");
+
+        // Initially show 0%
+        successRateElement.textContent = "0%";
+
+        // Fetch today's booking success rate from backend
+        fetch("/api/bookings/success-rate/today") // Your API endpoint
+            .then(res => res.json())
+            .then(data => {
+                if (data && data.successRate !== undefined) {
+                    successRateElement.textContent = `${data.successRate}%`;
+                }
+            })
+            .catch(err => console.error("Error fetching booking success rate:", err));
+    });
+</script>
+
+<script>
+                                                                                                     @*script for cancelled bookings*@
+    document.addEventListener("DOMContentLoaded", function () {
+        let cancelledElement = document.getElementById("cancelledBookings");
+
+        // Show 0 initially
+        cancelledElement.textContent = "0";
+
+        // Fetch from backend
+        fetch("/api/bookings/cancelled") // Replace with your actual API endpoint
+            .then(res => res.json())
+            .then(data => {
+                if (data && data.cancelledCount !== undefined) {
+                    cancelledElement.textContent = data.cancelledCount;
+                }
+            })
+            .catch(err => console.error("Error fetching cancelled bookings:", err));
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctxHeatmap = document.getElementById('bookingHeatmap').getContext('2d');
+
+    new Chart(ctxHeatmap, {
+        type: 'bar', // Using bar chart for compatibility
+        data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [
+                {
+                    label: 'Morning',
+                    // data: [5, 7, 3, 6, 2, 4, 8],
+                    backgroundColor: '#ffb703'
+                },
+                {
+                    label: 'Afternoon',
+                    // data: [3, 1, 4, 5, 2, 6, 7],
+                    backgroundColor: '#219ebc'
+                },
+                {
+                    label: 'Evening',
+                    // data: [8, 4, 5, 3, 7, 2, 6],
+                    backgroundColor: '#8ecae6'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    labels: { color: '#FF8C00' }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function (context) {
+                            return `${context.dataset.label}: ${context.raw} bookings`;
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    stacked: true,
+                    ticks: { color: '#FF8C00' },
+                    grid: { color: '#444' }
+                },
+                y: {
+                    stacked: true,
+                    ticks: { color: '#FF8C00' },
+                    grid: { color: '#444' }
+                }
+            }
+        }
+    });
+</script>
+
+<script>
+                                                                                                                     //customer feedback script
+                            function renderFeedback(feedbackList) {
+  const container = document.getElementById("feedback-list");
+  const svgElement = document.getElementById("noDataContainer");
+
+  if (!feedbackList || feedbackList.length === 0) {
+    container.style.display = "none";
+    svgElement.style.display = "block";
+  } else {
+    container.style.display = "block";
+    svgElement.style.display = "none";
+
+    container.innerHTML = feedbackList.map(item => `
+<div class="feedback-item">
+    <strong>${item.name}</strong>
+    <p>${item.comment}</p>
+    <p>Rating: ${'⭐'.repeat(item.rating)}${'☆'.repeat(5 - item.rating)}</p>
+</div>
+    `).join('');
+  }
+}
+</script>
+<script>
+        window.tabler_map_vector = window.tabler_map_vector || {};                                                                       //global presence script
+        document.addEventListener("DOMContentLoaded", function () {
+            const map = window.tabler_map_vector["map-world"] = new jsVectorMap({
+                selector: '#map-world',
+                map: 'world',
+                backgroundColor: 'transparent',
+                regionStyle: {
+                    initial: {
+                        fill: 'var(--tblr-bg-surface-secondary)',
+                        stroke: 'var(--tblr-border-color)',
+                        strokeWidth: 2,
+                    }
+                },
+                zoomOnScroll: false,
+                zoomButtons: false,
+                series: {
+                    regions: [{
+                        attribute: "fill",
+                        scale: {
+                            scale1: 'color-mix(in srgb, transparent, var(--tblr-primary) 10%)',
+                            scale2: 'color-mix(in srgb, transparent, var(--tblr-primary) 20%)',
+                            scale3: 'color-mix(in srgb, transparent, var(--tblr-primary) 30%)',
+                            scale4: 'color-mix(in srgb, transparent, var(--tblr-primary) 40%)',
+                            scale5: 'color-mix(in srgb, transparent, var(--tblr-primary) 50%)',
+                            scale6: 'color-mix(in srgb, transparent, var(--tblr-primary) 60%)',
+                            scale7: 'color-mix(in srgb, transparent, var(--tblr-primary) 70%)',
+                            scale8: 'color-mix(in srgb, transparent, var(--tblr-primary) 80%)',
+                            scale9: 'color-mix(in srgb, transparent, var(--tblr-primary) 90%)',
+                            scale10: 'color-mix(in srgb, transparent, var(--tblr-primary) 100%)',
+                        },
+                        values: { "AF": "scale2", "AL": "scale2", "DZ": "scale4", "AO": "scale3", "AG": "scale1", "AR": "scale5", "AM": "scale1", "AU": "scale7", "AT": "scale5", "AZ": "scale3", "BS": "scale1", "BH": "scale2", "BD": "scale4", "BB": "scale1", "BY": "scale3", "BE": "scale5", "BZ": "scale1", "BJ": "scale1", "BT": "scale1", "BO": "scale2", "BA": "scale2", "BW": "scale2", "BR": "scale8", "BN": "scale2", "BG": "scale2", "BF": "scale1", "BI": "scale1", "KH": "scale2", "CM": "scale2", "CA": "scale7", "CV": "scale1", "CF": "scale1", "TD": "scale1", "CL": "scale4", "CN": "scale9", "CO": "scale5", "KM": "scale1", "CD": "scale2", "CG": "scale2", "CR": "scale2", "CI": "scale2", "HR": "scale3", "CY": "scale2", "CZ": "scale4", "DK": "scale5", "DJ": "scale1", "DM": "scale1", "DO": "scale3", "EC": "scale3", "EG": "scale5", "SV": "scale2", "GQ": "scale2", "ER": "scale1", "EE": "scale2", "ET": "scale2", "FJ": "scale1", "FI": "scale5", "FR": "scale8", "GA": "scale2", "GM": "scale1", "GE": "scale2", "DE": "scale8", "GH": "scale2", "GR": "scale5", "GD": "scale1", "GT": "scale2", "GN": "scale1", "GW": "scale1", "GY": "scale1", "HT": "scale1", "HN": "scale2", "HK": "scale5", "HU": "scale4", "IS": "scale2", "IN": "scale7", "ID": "scale6", "IR": "scale5", "IQ": "scale3", "IE": "scale5", "IL": "scale5", "IT": "scale8", "JM": "scale2", "JP": "scale9", "JO": "scale2", "KZ": "scale4", "KE": "scale2", "KI": "scale1", "KR": "scale6", "KW": "scale4", "KG": "scale1", "LA": "scale1", "LV": "scale2", "LB": "scale2", "LS": "scale1", "LR": "scale1", "LY": "scale3", "LT": "scale2", "LU": "scale3", "MK": "scale1", "MG": "scale1", "MW": "scale1", "MY": "scale5", "MV": "scale1", "ML": "scale1", "MT": "scale1", "MR": "scale1", "MU": "scale1", "MX": "scale7", "MD": "scale1", "MN": "scale1", "ME": "scale1", "MA": "scale3", "MZ": "scale2", "MM": "scale2", "NA": "scale2", "NP": "scale2", "NL": "scale6", "NZ": "scale4", "NI": "scale1", "NE": "scale1", "NG": "scale5", "NO": "scale5", "OM": "scale3", "PK": "scale4", "PA": "scale2", "PG": "scale1", "PY": "scale2", "PE": "scale4", "PH": "scale4", "PL": "scale10", "PT": "scale5", "QA": "scale4", "RO": "scale4", "RU": "scale7", "RW": "scale1", "WS": "scale1", "ST": "scale1", "SA": "scale5", "SN": "scale2", "RS": "scale2", "SC": "scale1", "SL": "scale1", "SG": "scale5", "SK": "scale3", "SI": "scale2", "SB": "scale1", "ZA": "scale5", "ES": "scale7", "LK": "scale2", "KN": "scale1", "LC": "scale1", "VC": "scale1", "SD": "scale3", "SR": "scale1", "SZ": "scale1", "SE": "scale5", "CH": "scale6", "SY": "scale3", "TW": "scale5", "TJ": "scale1", "TZ": "scale2", "TH": "scale5", "TL": "scale1", "TG": "scale1", "TO": "scale1", "TT": "scale2", "TN": "scale2", "TR": "scale6", "TM": "scale1", "UG": "scale2", "UA": "scale4", "AE": "scale5", "GB": "scale8", "US": "scale10", "UY": "scale2", "UZ": "scale2", "VU": "scale1", "VE": "scale5", "VN": "scale4", "YE": "scale2", "ZM": "scale2", "ZW": "scale1" },
+                    }]
+                }
+            });
+            window.addEventListener("resize", () => {
+                map.updateSize();
+            });
+        });</script>
+
+
+
+<script>
+                                                                          //worker issues script
+
+    //script for worker isuues
+    // Example data - replace with real data
+    const feedbacks = [
+      // your data here
+      // Uncomment below to test data rendering
+      { firstName: "Alice", lastName: "Brown", email: "alice.brown@example.com", issue: "Login button not responsive." },
+      { firstName: "Carlos", lastName: "Mendez", email: "carlos.m@example.com", issue: "Page takes too long to load." },
+      { firstName: "Diana", lastName: "Lee", email: "diana.lee@example.com", issue: "Form validation not working." }
+    ];
+
+    const noIssuesDiv = document.getElementById('worker-no-issues');
+    const dashboard = document.getElementById('worker-dashboard');
+
+    function renderFeedbacks(data) {
+      dashboard.innerHTML = '';
+
+      if (data.length === 0) {
+        noIssuesDiv.style.display = 'block';
+        dashboard.style.display = 'none';
+        return;
+      }
+
+      noIssuesDiv.style.display = 'none';
+      dashboard.style.display = 'flex';
+
+      data.forEach(worker => {
+        const card = document.createElement('div');
+        card.classList.add('card');  // add your CSS card class
+        card.style.padding = '0.5rem 1rem';
+        card.innerHTML = `
+          <h5>${worker.firstName} ${worker.lastName}</h5>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <p><strong>Email:</strong> ${worker.email}</p>
+            <p><strong style="color:red;">Issue:</strong> ${worker.issue}</p>
+          </div>
+        `;
+
+        dashboard.appendChild(card);
+      });
+
+      // Limit container height for scrolling beyond 3 cards
+      const maxVisibleCards = 3;
+      if (data.length <= maxVisibleCards) {
+        dashboard.style.maxHeight = 'auto';
+        dashboard.style.overflowY = 'hidden';
+      } else {
+        dashboard.style.maxHeight = '28rem';
+        dashboard.style.overflowY = 'auto';
+      }
+    }
+
+    renderFeedbacks(feedbacks);
+</script>
+
+
+<script>
+    // Customer issues script
+    const customerFeedbacks = [
+      { firstName: "Alice", lastName: "Brown", email: "alice.brown@example.com", issue: "Login button not responsive." },
+      { firstName: "Carlos", lastName: "Mendez", email: "carlos.m@example.com", issue: "Page takes too long to load." },
+      { firstName: "Diana", lastName: "Lee", email: "diana.lee@example.com", issue: "Form validation not working." }
+    ];
+
+    const customerNoIssuesDiv = document.getElementById('customer-no-issues');
+    const customerDashboard = document.getElementById('customer-dashboard');
+
+    function renderCustomerFeedbacks(data) {
+      customerDashboard.innerHTML = '';
+
+      if (data.length === 0) {
+        customerNoIssuesDiv.style.display = 'block';
+        customerDashboard.style.display = 'none';
+        return;
+      }
+
+      customerNoIssuesDiv.style.display = 'none';
+      customerDashboard.style.display = 'flex';
+
+      data.forEach(customer => {
+        const card = document.createElement('div');
+        card.classList.add('card');
+        card.style.padding = '0.5rem 1rem';
+        card.innerHTML = `
+          <h5>${customer.firstName} ${customer.lastName}</h5>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <p><strong>Email:</strong> ${customer.email}</p>
+            <p><strong style="color:red;">Issue:</strong> ${customer.issue}</p>
+          </div>
+        `;
+        customerDashboard.appendChild(card);
+      });
+
+      const maxVisibleCards = 3;
+      if (data.length <= maxVisibleCards) {
+        customerDashboard.style.maxHeight = 'auto';
+        customerDashboard.style.overflowY = 'hidden';
+      } else {
+        customerDashboard.style.maxHeight = '28rem';
+        customerDashboard.style.overflowY = 'auto';
+      }
+    }
+
+    renderCustomerFeedbacks(customerFeedbacks);
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+      function fetchCustomers() {
+        return new Promise(resolve => {
+          setTimeout(() => {
+            // Simulate fetched data - try [] to simulate no data
+            resolve([
+              { id: "12306773", name: "Vasanthi Agarwal" },
+              { id: "65789023", name: "Aishwarya Netha" },
+              { id: "80876545", name: "Jamesh Chary" },
+              { id: "98765743", name: "Himansh Kumar" },
+              { id: "78765434", name: "Akash Kumar" },
+              { id: "88880000", name: "John Smith" }
+            ]);
+          }, 2000);
+        });
+      }
+
+      const tableBody = document.getElementById('recent-table-body');
+      const noCustomersDiv = document.getElementById('no-customers');
+      const tableContainer = document.getElementById('recent-table-container');
+
+      function renderCustomers(data) {
+        tableBody.innerHTML = '';
+
+        if (data.length === 0) {
+          noCustomersDiv.style.display = 'block';
+          tableContainer.style.display = 'none';
+          return;
+        }
+
+        noCustomersDiv.style.display = 'none';
+        tableContainer.style.display = 'block';
+
+        data.forEach(customer => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td class="customer-id">${customer.id}</td>
+            <td>${customer.name}</td>
+          `;
+          tableBody.appendChild(row);
+        });
+      }
+
+      fetchCustomers().then(renderCustomers);
+    });
+</script>

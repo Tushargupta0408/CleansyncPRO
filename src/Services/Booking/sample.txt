@@ -1,0 +1,38 @@
+﻿
+🔹 6. Live Booking Tracker (Post-Submission)
+WebSocket connection for:
+
+Real-time booking status (Scheduled, In Progress, Completed)
+
+Live worker location (if job is ongoing)
+
+Notification for ETA or changes
+
+🔹 7. Booking History & Actions
+Paginated list of:
+
+Past bookings with status
+
+Invoices/Receipts (PDF download)
+
+Feedback/rating option
+
+Repeat booking option
+
+Filtering options (date, service type, location)
+
+🔹 8. Notification Center
+Real-time alerts:
+
+Booking confirmations
+
+Schedule updates
+
+Worker assignment
+
+Integration with centralized notification service
+
+🔹 9. Support / Help
+Link to raise disputes, cancellations, or refund requests
+
+Chatbot/Live support (if integrated)

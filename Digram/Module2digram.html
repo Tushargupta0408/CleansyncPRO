@@ -1,0 +1,639 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Large Mermaid Diagram</title>
+    <script type="module">
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10~/Dashboard/dist/mermaid.esm.min.mjs";
+
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: "default", // You can change to 'dark', 'forest', etc.
+            securityLevel: "loose", // Allows HTML labels and custom styling
+            maxTextSize: 100000, // Increase text size limit
+            flowchart: {
+                curve: "basis", // Smoother edges (optional)
+                htmlLabels: true,
+                useMaxWidth: true
+            },
+            logLevel: 1,
+            fontFamily: "Arial",
+        });
+    </script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+
+        .mermaid-container {
+            width: 100vw;
+            height: 100vh;
+            overflow: auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .mermaid {
+            max-width: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="mermaid-container">
+        <div class="mermaid">
+            %% Paste your large Mermaid diagram code below this line
+            flowchart TD
+            %% Enhanced Color Scheme and Styles
+            classDef systemInit fill:#e3f2fd,stroke:#1976d2,stroke-width:2px,color:#0d47a1
+            classDef entryPoint fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#4a148c
+            classDef document fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#e65100
+            classDef verification fill:#e8f5e8,stroke:#388e3c,stroke-width:2px,color:#1b5e20
+            classDef scheduling fill:#e1f5fe,stroke:#0097a7,stroke-width:2px,color:#006064
+            classDef performance fill:#fce4ec,stroke:#c2185b,stroke-width:2px,color:#880e4f
+            classDef geospatial fill:#f1f8e9,stroke:#689f38,stroke-width:2px,color:#33691e
+            classDef notification fill:#fff8e1,stroke:#ffa000,stroke-width:2px,color:#ff6f00
+            classDef database fill:#fcf4ff,stroke:#8e24aa,stroke-width:2px,color:#4a148c
+            classDef ai fill:#e8eaf6,stroke:#5e35b1,stroke-width:2px,color:#311b92
+            classDef error fill:#ffebee,stroke:#d32f2f,stroke-width:2px,color:#b71c1c
+            classDef success fill:#e0f2f1,stroke:#00796b,stroke-width:2px,color:#004d40
+            classDef decision fill:#fff3cd,stroke:#ffc107,stroke-width:2px,color:#856404
+            classDef external fill:#f5f5f5,stroke:#616161,stroke-width:2px,color:#212121
+            classDef realtime fill:#e0f7fa,stroke:#00acc1,stroke-width:2px,color:#006064
+            classDef quality fill:#fef7e0,stroke:#f9a825,stroke-width:2px,color:#f57f17
+            classDef capacity fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
+            classDef security fill:#fce4ec,stroke:#ad1457,stroke-width:2px,color:#880e4f
+            classDef workflow fill:#e1f5fe,stroke:#0277bd,stroke-width:2px,color:#01579b
+
+            %% System Initialization
+            START[🚀 Worker Management System Start] --> INIT_CORE[Initialize Core Services]
+            INIT_CORE --> INIT_DB[Initialize Database Pool]
+            INIT_DB --> INIT_STORAGE[Initialize Document Storage]
+            INIT_STORAGE --> INIT_OCR[Initialize OCR Engine]
+            INIT_OCR --> INIT_GEO[Initialize Geospatial Services]
+            INIT_GEO --> INIT_AI[Initialize AI Processing Engine]
+            INIT_AI --> INIT_NOTIF[Initialize Notification Service]
+            INIT_NOTIF --> INIT_CACHE[Initialize Redis Cache]
+            INIT_CACHE --> INIT_QUEUES[Initialize Message Queues]
+            INIT_QUEUES --> SYSTEM_READY[✅ System Ready]
+
+            class START,INIT_CORE,INIT_DB,INIT_STORAGE,INIT_OCR,INIT_GEO,INIT_AI,INIT_NOTIF,INIT_CACHE,INIT_QUEUES,SYSTEM_READY systemInit
+
+            %% Entry Points
+            subgraph EntryPoints["🌐 System Entry Points"]
+            WORKER_REG[👤 Worker Registration]
+            DOC_UPLOAD[📄 Document Upload]
+            PROFILE_UPDATE[✏️ Profile Management]
+            AVAILABILITY_SET[📅 Availability Management]
+            PERFORMANCE_REVIEW[📊 Performance Review]
+            ADMIN_VERIFY[🔍 Admin Verification]
+            LOCATION_UPDATE[📍 Location Tracking]
+            JOB_ASSIGNMENT[🎯 Job Assignment]
+            SKILL_ASSESSMENT[🏆 Skill Assessment]
+            EMERGENCY_ALERT[🚨 Emergency Response]
+            CAPACITY_PLANNING[📈 Capacity Planning]
+            EQUIPMENT_MANAGE[🔧 Equipment Management]
+            end
+
+            class WORKER_REG,DOC_UPLOAD,PROFILE_UPDATE,AVAILABILITY_SET,PERFORMANCE_REVIEW,ADMIN_VERIFY,LOCATION_UPDATE,JOB_ASSIGNMENT,SKILL_ASSESSMENT,EMERGENCY_ALERT,CAPACITY_PLANNING,EQUIPMENT_MANAGE entryPoint
+
+            %% Document Verification Pipeline
+            subgraph DocumentPipeline["📄 Advanced Document Verification Pipeline"]
+            DOC_START[Document Upload Request] --> DOC_VALIDATE_SIZE{File Size Check}
+            DOC_VALIDATE_SIZE -->|✅ Valid| DOC_VALIDATE_TYPE{File Type Validation}
+            DOC_VALIDATE_SIZE -->|❌ Too Large| DOC_ERR_SIZE[File Size Exceeded]
+
+            DOC_VALIDATE_TYPE -->|✅ Valid| DOC_VIRUS_SCAN[Virus Scan Process]
+            DOC_VALIDATE_TYPE -->|❌ Invalid| DOC_ERR_TYPE[Invalid File Type]
+
+            DOC_VIRUS_SCAN --> DOC_SCAN_RESULT{Scan Result}
+            DOC_SCAN_RESULT -->|✅ Clean| DOC_METADATA[Extract Metadata]
+            DOC_SCAN_RESULT -->|❌ Infected| DOC_ERR_VIRUS[Virus Detected]
+
+            DOC_METADATA --> DOC_AI_CLASSIFY[AI Document Classification]
+            DOC_AI_CLASSIFY --> DOC_CLASSIFY_RESULT{Document Type}
+
+            DOC_CLASSIFY_RESULT -->|ID Document| DOC_ID_PIPELINE[ID Document Processing]
+            DOC_CLASSIFY_RESULT -->|Certification| DOC_CERT_PIPELINE[Certification Processing]
+            DOC_CLASSIFY_RESULT -->|Insurance| DOC_INS_PIPELINE[Insurance Processing]
+            DOC_CLASSIFY_RESULT -->|License| DOC_LICENSE_PIPELINE[License Processing]
+            DOC_CLASSIFY_RESULT -->|Unknown| DOC_ERR_UNKNOWN[Unknown Document Type]
+
+            %% ID Document Processing
+            DOC_ID_PIPELINE --> DOC_OCR_ID[OCR Text Extraction]
+            DOC_OCR_ID --> DOC_ID_FIELDS[Extract ID Fields]
+            DOC_ID_FIELDS --> DOC_ID_VALIDATE{Validate ID Data}
+            DOC_ID_VALIDATE -->|✅ Valid| DOC_ID_FRAUD[Fraud Detection Check]
+            DOC_ID_VALIDATE -->|❌ Invalid| DOC_ERR_ID_INVALID[Invalid ID Data]
+
+            DOC_ID_FRAUD --> DOC_FRAUD_RESULT{Fraud Check Result}
+            DOC_FRAUD_RESULT -->|✅ Legitimate| DOC_ID_SIGNATURE[Digital Signature Verification]
+            DOC_FRAUD_RESULT -->|❌ Suspicious| DOC_ERR_FRAUD[Fraud Detected]
+
+            DOC_ID_SIGNATURE --> DOC_SIG_RESULT{Signature Valid?}
+            DOC_SIG_RESULT -->|✅ Valid| DOC_ID_STORE[Store ID Document]
+            DOC_SIG_RESULT -->|❌ Invalid| DOC_ERR_SIGNATURE[Invalid Signature]
+
+            %% Certification Processing
+            DOC_CERT_PIPELINE --> DOC_OCR_CERT[OCR Certificate Extraction]
+            DOC_OCR_CERT --> DOC_CERT_FIELDS[Extract Certificate Fields]
+            DOC_CERT_FIELDS --> DOC_CERT_VALIDATE{Validate Certificate}
+            DOC_CERT_VALIDATE -->|✅ Valid| DOC_CERT_AUTHORITY[Authority Verification]
+            DOC_CERT_VALIDATE -->|❌ Invalid| DOC_ERR_CERT_INVALID[Invalid Certificate]
+
+            DOC_CERT_AUTHORITY --> DOC_AUTH_RESULT{Authority Response}
+            DOC_AUTH_RESULT -->|✅ Verified| DOC_CERT_EXPIRY[Check Expiry Date]
+            DOC_AUTH_RESULT -->|❌ Not Verified| DOC_ERR_AUTH[Authority Verification Failed]
+
+            DOC_CERT_EXPIRY --> DOC_EXPIRY_RESULT{Expiry Check}
+            DOC_EXPIRY_RESULT -->|✅ Valid| DOC_CERT_STORE[Store Certificate]
+            DOC_EXPIRY_RESULT -->|❌ Expired| DOC_ERR_EXPIRED[Certificate Expired]
+
+            %% Insurance Processing
+            DOC_INS_PIPELINE --> DOC_OCR_INS[OCR Insurance Extraction]
+            DOC_OCR_INS --> DOC_INS_FIELDS[Extract Insurance Fields]
+            DOC_INS_FIELDS --> DOC_INS_VALIDATE{Validate Insurance}
+            DOC_INS_VALIDATE -->|✅ Valid| DOC_INS_PROVIDER[Provider Verification]
+            DOC_INS_VALIDATE -->|❌ Invalid| DOC_ERR_INS_INVALID[Invalid Insurance]
+
+            DOC_INS_PROVIDER --> DOC_PROVIDER_RESULT{Provider Response}
+            DOC_PROVIDER_RESULT -->|✅ Verified| DOC_INS_COVERAGE[Check Coverage]
+            DOC_PROVIDER_RESULT -->|❌ Not Verified| DOC_ERR_PROVIDER[Provider Verification Failed]
+
+            DOC_INS_COVERAGE --> DOC_COVERAGE_RESULT{Coverage Valid?}
+            DOC_COVERAGE_RESULT -->|✅ Valid| DOC_INS_STORE[Store Insurance]
+            DOC_COVERAGE_RESULT -->|❌ Invalid| DOC_ERR_COVERAGE[Invalid Coverage]
+
+            %% License Processing
+            DOC_LICENSE_PIPELINE --> DOC_OCR_LICENSE[OCR License Extraction]
+            DOC_OCR_LICENSE --> DOC_LICENSE_FIELDS[Extract License Fields]
+            DOC_LICENSE_FIELDS --> DOC_LICENSE_VALIDATE{Validate License}
+            DOC_LICENSE_VALIDATE -->|✅ Valid| DOC_LICENSE_AUTHORITY[Authority Check]
+            DOC_LICENSE_VALIDATE -->|❌ Invalid| DOC_ERR_LICENSE_INVALID[Invalid License]
+
+            DOC_LICENSE_AUTHORITY --> DOC_LICENSE_AUTH_RESULT{Authority Response}
+            DOC_LICENSE_AUTH_RESULT -->|✅ Verified| DOC_LICENSE_STATUS[Check Status]
+            DOC_LICENSE_AUTH_RESULT -->|❌ Not Verified| DOC_ERR_LICENSE_AUTH[License Authority Failed]
+
+            DOC_LICENSE_STATUS --> DOC_STATUS_RESULT{Status Valid?}
+            DOC_STATUS_RESULT -->|✅ Active| DOC_LICENSE_STORE[Store License]
+            DOC_STATUS_RESULT -->|❌ Inactive| DOC_ERR_LICENSE_STATUS[License Inactive]
+
+            %% Document Storage and Admin Review
+            DOC_ID_STORE --> DOC_QUEUE_ADMIN[Queue for Admin Review]
+            DOC_CERT_STORE --> DOC_QUEUE_ADMIN
+            DOC_INS_STORE --> DOC_QUEUE_ADMIN
+            DOC_LICENSE_STORE --> DOC_QUEUE_ADMIN
+
+            DOC_QUEUE_ADMIN --> DOC_ADMIN_NOTIF[Notify Admin]
+            DOC_ADMIN_NOTIF --> DOC_PENDING_REVIEW[Document Pending Review]
+
+            DOC_PENDING_REVIEW --> DOC_ADMIN_REVIEW{Admin Review}
+            DOC_ADMIN_REVIEW -->|✅ Approved| DOC_APPROVE[Approve Document]
+            DOC_ADMIN_REVIEW -->|❌ Rejected| DOC_REJECT[Reject Document]
+            DOC_ADMIN_REVIEW -->|🔄 Resubmit| DOC_RESUBMIT[Request Resubmission]
+
+            DOC_APPROVE --> DOC_UPDATE_WORKER[Update Worker Status]
+            DOC_UPDATE_WORKER --> DOC_WORKER_NOTIF[Notify Worker]
+            DOC_WORKER_NOTIF --> DOC_SUCCESS[✅ Document Verified]
+
+            DOC_REJECT --> DOC_REJECTION_NOTIF[Send Rejection Notice]
+            DOC_RESUBMIT --> DOC_RESUBMIT_NOTIF[Send Resubmission Request]
+
+            %% Error Handling
+            DOC_ERR_SIZE --> DOC_LOG_ERROR[Log Error]
+            DOC_ERR_TYPE --> DOC_LOG_ERROR
+            DOC_ERR_VIRUS --> DOC_LOG_ERROR
+            DOC_ERR_UNKNOWN --> DOC_LOG_ERROR
+            DOC_ERR_ID_INVALID --> DOC_LOG_ERROR
+            DOC_ERR_FRAUD --> DOC_LOG_ERROR
+            DOC_ERR_SIGNATURE --> DOC_LOG_ERROR
+            DOC_ERR_CERT_INVALID --> DOC_LOG_ERROR
+            DOC_ERR_AUTH --> DOC_LOG_ERROR
+            DOC_ERR_EXPIRED --> DOC_LOG_ERROR
+            DOC_ERR_INS_INVALID --> DOC_LOG_ERROR
+            DOC_ERR_PROVIDER --> DOC_LOG_ERROR
+            DOC_ERR_COVERAGE --> DOC_LOG_ERROR
+            DOC_ERR_LICENSE_INVALID --> DOC_LOG_ERROR
+            DOC_ERR_LICENSE_AUTH --> DOC_LOG_ERROR
+            DOC_ERR_LICENSE_STATUS --> DOC_LOG_ERROR
+
+            DOC_LOG_ERROR --> DOC_FAILED[Document Processing Failed]
+            end
+
+            class DOC_VALIDATE_SIZE,DOC_VALIDATE_TYPE,DOC_SCAN_RESULT,DOC_CLASSIFY_RESULT,DOC_ID_VALIDATE,DOC_FRAUD_RESULT,DOC_SIG_RESULT,DOC_CERT_VALIDATE,DOC_AUTH_RESULT,DOC_EXPIRY_RESULT,DOC_INS_VALIDATE,DOC_PROVIDER_RESULT,DOC_COVERAGE_RESULT,DOC_LICENSE_VALIDATE,DOC_LICENSE_AUTH_RESULT,DOC_STATUS_RESULT,DOC_ADMIN_REVIEW document
+            class DOC_ERR_SIZE,DOC_ERR_TYPE,DOC_ERR_VIRUS,DOC_ERR_UNKNOWN,DOC_ERR_ID_INVALID,DOC_ERR_FRAUD,DOC_ERR_SIGNATURE,DOC_ERR_CERT_INVALID,DOC_ERR_AUTH,DOC_ERR_EXPIRED,DOC_ERR_INS_INVALID,DOC_ERR_PROVIDER,DOC_ERR_COVERAGE,DOC_ERR_LICENSE_INVALID,DOC_ERR_LICENSE_AUTH,DOC_ERR_LICENSE_STATUS,DOC_FAILED error
+            class DOC_VIRUS_SCAN,DOC_METADATA,DOC_AI_CLASSIFY,DOC_OCR_ID,DOC_OCR_CERT,DOC_OCR_INS,DOC_OCR_LICENSE,DOC_ID_FRAUD,DOC_ID_SIGNATURE,DOC_CERT_AUTHORITY,DOC_CERT_EXPIRY,DOC_INS_PROVIDER,DOC_INS_COVERAGE,DOC_LICENSE_AUTHORITY,DOC_LICENSE_STATUS ai
+            class DOC_ID_FIELDS,DOC_CERT_FIELDS,DOC_INS_FIELDS,DOC_LICENSE_FIELDS,DOC_ID_STORE,DOC_CERT_STORE,DOC_INS_STORE,DOC_LICENSE_STORE document
+
+
+
+            %% Diagram 2 part 2
+
+
+            %% Enhanced Color Scheme and Styles
+            classDef systemInit fill:#e3f2fd,stroke:#1976d2,stroke-width:2px,color:#0d47a1
+            classDef entryPoint fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#4a148c
+            classDef document fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#e65100
+            classDef verification fill:#e8f5e8,stroke:#388e3c,stroke-width:2px,color:#1b5e20
+            classDef scheduling fill:#e1f5fe,stroke:#0097a7,stroke-width:2px,color:#006064
+            classDef performance fill:#fce4ec,stroke:#c2185b,stroke-width:2px,color:#880e4f
+            classDef geospatial fill:#f1f8e9,stroke:#689f38,stroke-width:2px,color:#33691e
+            classDef notification fill:#fff8e1,stroke:#ffa000,stroke-width:2px,color:#ff6f00
+            classDef database fill:#fcf4ff,stroke:#8e24aa,stroke-width:2px,color:#4a148c
+            classDef ai fill:#e8eaf6,stroke:#5e35b1,stroke-width:2px,color:#311b92
+            classDef error fill:#ffebee,stroke:#d32f2f,stroke-width:2px,color:#b71c1c
+            classDef success fill:#e0f2f1,stroke:#00796b,stroke-width:2px,color:#004d40
+            classDef decision fill:#fff3cd,stroke:#ffc107,stroke-width:2px,color:#856404
+            classDef external fill:#f5f5f5,stroke:#616161,stroke-width:2px,color:#212121
+            classDef realtime fill:#e0f7fa,stroke:#00acc1,stroke-width:2px,color:#006064
+            classDef quality fill:#fef7e0,stroke:#f9a825,stroke-width:2px,color:#f57f17
+            classDef capacity fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
+            classDef security fill:#fce4ec,stroke:#ad1457,stroke-width:2px,color:#880e4f
+            classDef workflow fill:#e1f5fe,stroke:#0277bd,stroke-width:2px,color:#01579b
+
+            %% Advanced Workforce Management
+            subgraph WorkforceManagement["👥 Advanced Workforce Management"]
+            WM_START[Workforce Management Request] --> WM_TYPE{Operation Type}
+            WM_TYPE -->|Capacity Planning| WM_CAPACITY[Capacity Planning Process]
+            WM_TYPE -->|Skill Allocation| WM_SKILL_ALLOC[Skill-Based Allocation]
+            WM_TYPE -->|Travel Optimization| WM_TRAVEL[Travel Time Optimization]
+            WM_TYPE -->|Conflict Resolution| WM_CONFLICT[Schedule Conflict Resolution]
+            WM_TYPE -->|Equipment Management| WM_EQUIPMENT[Equipment Inventory]
+
+            %% Capacity Planning
+            WM_CAPACITY --> WM_DEMAND_FORECAST[Demand Forecasting]
+            WM_DEMAND_FORECAST --> WM_HISTORICAL[Analyze Historical Data]
+            WM_HISTORICAL --> WM_SEASONAL[Seasonal Pattern Analysis]
+            WM_SEASONAL --> WM_PREDICT[Predict Future Demand]
+            WM_PREDICT --> WM_CAPACITY_CALC[Calculate Required Capacity]
+
+            WM_CAPACITY_CALC --> WM_RESOURCE_CHECK{Resource Availability}
+            WM_RESOURCE_CHECK -->|✅ Sufficient| WM_CAPACITY_ASSIGN[Assign Resources]
+            WM_RESOURCE_CHECK -->|❌ Insufficient| WM_CAPACITY_SHORTAGE[Handle Shortage]
+
+            WM_CAPACITY_SHORTAGE --> WM_SHORTAGE_OPTIONS{Shortage Options}
+            WM_SHORTAGE_OPTIONS -->|Hire More| WM_HIRING_REQ[Create Hiring Request]
+            WM_SHORTAGE_OPTIONS -->|Overtime| WM_OVERTIME[Schedule Overtime]
+            WM_SHORTAGE_OPTIONS -->|Reschedule| WM_RESCHEDULE[Reschedule Jobs]
+
+            %% Skill-Based Allocation
+            WM_SKILL_ALLOC --> WM_JOB_ANALYSIS[Analyze Job Requirements]
+            WM_JOB_ANALYSIS --> WM_SKILL_MATCH[Match Skills to Jobs]
+            WM_SKILL_MATCH --> WM_WORKER_POOL[Identify Worker Pool]
+            WM_WORKER_POOL --> WM_SKILL_SCORE[Calculate Skill Scores]
+            WM_SKILL_SCORE --> WM_AVAILABILITY_CHECK[Check Availability]
+
+            WM_AVAILABILITY_CHECK --> WM_AVAILABLE_WORKERS{Available Workers}
+            WM_AVAILABLE_WORKERS -->|✅ Found| WM_OPTIMAL_MATCH[Find Optimal Match]
+            WM_AVAILABLE_WORKERS -->|❌ None| WM_SKILL_SHORTAGE[Handle Skill Shortage]
+
+            WM_OPTIMAL_MATCH --> WM_ASSIGN_WORKER[Assign Worker]
+            WM_SKILL_SHORTAGE --> WM_SKILL_OPTIONS{Shortage Options}
+            WM_SKILL_OPTIONS -->|Train Existing| WM_TRAINING_REQ[Create Training Request]
+            WM_SKILL_OPTIONS -->|Hire Skilled| WM_SKILLED_HIRING[Hire Skilled Worker]
+            WM_SKILL_OPTIONS -->|Outsource| WM_OUTSOURCE[Outsource Job]
+
+            %% Travel Time Optimization
+            WM_TRAVEL --> WM_LOCATION_DATA[Gather Location Data]
+            WM_LOCATION_DATA --> WM_TRAFFIC_CHECK[Check Traffic Conditions]
+            WM_TRAFFIC_CHECK --> WM_ROUTE_CALC[Calculate Optimal Routes]
+            WM_ROUTE_CALC --> WM_GEOSPATIAL[Geospatial Analysis]
+            WM_GEOSPATIAL --> WM_MINIMIZE_TRAVEL[Minimize Travel Time]
+
+            WM_MINIMIZE_TRAVEL --> WM_ROUTE_RESULT{Route Optimized}
+            WM_ROUTE_RESULT -->|✅ Optimized| WM_ROUTE_ASSIGN[Assign Optimized Route]
+            WM_ROUTE_RESULT -->|❌ No Optimization| WM_ROUTE_MANUAL[Manual Route Assignment]
+
+            %% Schedule Conflict Resolution
+            WM_CONFLICT --> WM_DETECT_CONFLICTS[Detect Conflicts]
+            WM_DETECT_CONFLICTS --> WM_CONFLICT_TYPE{Conflict Type}
+            WM_CONFLICT_TYPE -->|Time Overlap| WM_TIME_CONFLICT[Time Conflict Resolution]
+            WM_CONFLICT_TYPE -->|Resource Conflict| WM_RESOURCE_CONFLICT[Resource Conflict Resolution]
+            WM_CONFLICT_TYPE -->|Skill Conflict| WM_SKILL_CONFLICT[Skill Conflict Resolution]
+
+            WM_TIME_CONFLICT --> WM_TIME_OPTIONS{Resolution Options}
+            WM_TIME_OPTIONS -->|Reschedule| WM_TIME_RESCHEDULE[Reschedule Appointment]
+            WM_TIME_OPTIONS -->|Split Time| WM_TIME_SPLIT[Split Time Slots]
+            WM_TIME_OPTIONS -->|Assign Different Worker| WM_REASSIGN[Reassign Worker]
+
+            WM_RESOURCE_CONFLICT --> WM_RESOURCE_OPTIONS{Resolution Options}
+            WM_RESOURCE_OPTIONS -->|Reallocate| WM_REALLOCATE[Reallocate Resources]
+            WM_RESOURCE_OPTIONS -->|Acquire More| WM_ACQUIRE[Acquire Additional Resources]
+
+            %% Equipment Management
+            WM_EQUIPMENT --> WM_INVENTORY_CHECK[Check Equipment Inventory]
+            WM_INVENTORY_CHECK --> WM_EQUIPMENT_STATUS{Equipment Status}
+            WM_EQUIPMENT_STATUS -->|Available| WM_EQUIPMENT_ASSIGN[Assign Equipment]
+            WM_EQUIPMENT_STATUS -->|Maintenance| WM_MAINTENANCE[Schedule Maintenance]
+            WM_EQUIPMENT_STATUS -->|Unavailable| WM_EQUIPMENT_SHORTAGE[Handle Equipment Shortage]
+
+            WM_EQUIPMENT_SHORTAGE --> WM_EQUIPMENT_OPTIONS{Shortage Options}
+            WM_EQUIPMENT_OPTIONS -->|Purchase| WM_PURCHASE[Purchase Equipment]
+            WM_EQUIPMENT_OPTIONS -->|Rent| WM_RENT[Rent Equipment]
+            WM_EQUIPMENT_OPTIONS -->|Reschedule| WM_EQUIPMENT_RESCHEDULE[Reschedule Job]
+
+            %% Success Paths
+            WM_CAPACITY_ASSIGN --> WM_SUCCESS[✅ Workforce Management Complete]
+            WM_ASSIGN_WORKER --> WM_SUCCESS
+            WM_ROUTE_ASSIGN --> WM_SUCCESS
+            WM_TIME_RESCHEDULE --> WM_SUCCESS
+            WM_REASSIGN --> WM_SUCCESS
+            WM_REALLOCATE --> WM_SUCCESS
+            WM_EQUIPMENT_ASSIGN --> WM_SUCCESS
+
+            %% Additional Processes
+            WM_HIRING_REQ --> WM_HR_PROCESS[HR Processing]
+            WM_TRAINING_REQ --> WM_TRAINING_PROCESS[Training Process]
+            WM_MAINTENANCE --> WM_MAINTENANCE_SCHEDULE[Schedule Maintenance]
+            end
+
+            class WM_TYPE,WM_RESOURCE_CHECK,WM_SHORTAGE_OPTIONS,WM_AVAILABLE_WORKERS,WM_SKILL_OPTIONS,WM_ROUTE_RESULT,WM_CONFLICT_TYPE,WM_TIME_OPTIONS,WM_RESOURCE_OPTIONS,WM_EQUIPMENT_STATUS,WM_EQUIPMENT_OPTIONS capacity
+            class WM_DEMAND_FORECAST,WM_HISTORICAL,WM_SEASONAL,WM_PREDICT,WM_CAPACITY_CALC,WM_JOB_ANALYSIS,WM_SKILL_MATCH,WM_WORKER_POOL,WM_SKILL_SCORE,WM_AVAILABILITY_CHECK,WM_OPTIMAL_MATCH,WM_LOCATION_DATA,WM_TRAFFIC_CHECK,WM_ROUTE_CALC,WM_GEOSPATIAL,WM_MINIMIZE_TRAVEL,WM_DETECT_CONFLICTS,WM_INVENTORY_CHECK ai
+            class WM_CAPACITY_ASSIGN,WM_ASSIGN_WORKER,WM_ROUTE_ASSIGN,WM_TIME_RESCHEDULE,WM_REASSIGN,WM_REALLOCATE,WM_EQUIPMENT_ASSIGN,WM_SUCCESS success
+            class WM_CAPACITY_SHORTAGE,WM_SKILL_SHORTAGE,WM_TIME_CONFLICT,WM_RESOURCE_CONFLICT,WM_SKILL_CONFLICT,WM_EQUIPMENT_SHORTAGE scheduling
+            class WM_HIRING_REQ,WM_OVERTIME,WM_RESCHEDULE,WM_TRAINING_REQ,WM_SKILLED_HIRING,WM_OUTSOURCE,WM_ROUTE_MANUAL,WM_TIME_SPLIT,WM_ACQUIRE,WM_MAINTENANCE,WM_PURCHASE,WM_RENT,WM_EQUIPMENT_RESCHEDULE,WM_HR_PROCESS,WM_TRAINING_PROCESS,WM_MAINTENANCE_SCHEDULE workflow
+
+            %% Quality Assurance System
+            subgraph QualityAssurance["🎯 Quality Assurance System"]
+            QA_START[Quality Assurance Trigger] --> QA_TRIGGER_TYPE{Trigger Type}
+            QA_TRIGGER_TYPE -->|Job Completion| QA_JOB_COMPLETE[Job Completion Review]
+            QA_TRIGGER_TYPE -->|Customer Feedback| QA_CUSTOMER_FEEDBACK[Customer Feedback Analysis]
+            QA_TRIGGER_TYPE -->|Periodic Review| QA_PERIODIC[Periodic Assessment]
+            QA_TRIGGER_TYPE -->|Complaint| QA_COMPLAINT[Complaint Investigation]
+            QA_TRIGGER_TYPE -->|Performance Alert| QA_PERFORMANCE_ALERT[Performance Alert Review]
+
+            %% Job Completion Review
+            QA_JOB_COMPLETE --> QA_COLLECT_METRICS[Collect Performance Metrics]
+            QA_COLLECT_METRICS --> QA_TIME_ANALYSIS[Time Analysis]
+            QA_TIME_ANALYSIS --> QA_QUALITY_CHECK[Quality Check]
+            QA_QUALITY_CHECK --> QA_CUSTOMER_SATISFACTION[Customer Satisfaction]
+            QA_CUSTOMER_SATISFACTION --> QA_CALCULATE_SCORE[Calculate Performance Score]
+
+            %% Customer Feedback Analysis
+            QA_CUSTOMER_FEEDBACK --> QA_SENTIMENT_ANALYSIS[Sentiment Analysis]
+            QA_SENTIMENT_ANALYSIS --> QA_FEEDBACK_CLASSIFICATION[Classify Feedback]
+            QA_FEEDBACK_CLASSIFICATION --> QA_FEEDBACK_SCORE[Extract Feedback Score]
+            QA_FEEDBACK_SCORE --> QA_FEEDBACK_TRENDS[Analyze Trends]
+
+            %% Periodic Assessment
+            QA_PERIODIC --> QA_HISTORICAL_DATA[Gather Historical Data]
+            QA_HISTORICAL_DATA --> QA_TREND_ANALYSIS[Trend Analysis]
+            QA_TREND_ANALYSIS --> QA_PERFORMANCE_PATTERNS[Performance Patterns]
+            QA_PERFORMANCE_PATTERNS --> QA_BENCHMARK[Benchmark Against Peers]
+
+            %% Complaint Investigation
+            QA_COMPLAINT --> QA_INVESTIGATE[Investigation Process]
+            QA_INVESTIGATE --> QA_EVIDENCE_COLLECTION[Evidence Collection]
+            QA_EVIDENCE_COLLECTION --> QA_WITNESS_STATEMENTS[Witness Statements]
+            QA_WITNESS_STATEMENTS --> QA_INVESTIGATION_FINDINGS[Investigation Findings]
+
+            %% Performance Alert Review
+            QA_PERFORMANCE_ALERT --> QA_ALERT_VALIDATION[Validate Alert]
+            QA_ALERT_VALIDATION --> QA_ALERT_SEVERITY{Alert Severity}
+            QA_ALERT_SEVERITY -->|High| QA_IMMEDIATE_ACTION[Immediate Action Required]
+            QA_ALERT_SEVERITY -->|Medium| QA_SCHEDULED_REVIEW[Schedule Review]
+            QA_ALERT_SEVERITY -->|Low| QA_MONITOR[Monitor Situation]
+
+            %% Multi-Factor Performance Scoring
+            QA_CALCULATE_SCORE --> QA_SCORING_ALGORITHM[Multi-Factor Scoring Algorithm]
+            QA_FEEDBACK_TRENDS --> QA_SCORING_ALGORITHM
+            QA_BENCHMARK --> QA_SCORING_ALGORITHM
+            QA_INVESTIGATION_FINDINGS --> QA_SCORING_ALGORITHM
+
+            QA_SCORING_ALGORITHM --> QA_WEIGHT_FACTORS[Apply Weight Factors]
+            QA_WEIGHT_FACTORS --> QA_NORMALIZED_SCORE[Normalize Score]
+            QA_NORMALIZED_SCORE --> QA_TIER_EVALUATION{Tier Evaluation}
+
+            %% Tier Promotion/Demotion Logic
+            QA_TIER_EVALUATION -->|⬆️ Promotion| QA_PROMOTION_CRITERIA[Check Promotion Criteria]
+            QA_TIER_EVALUATION -->|⬇️ Demotion| QA_DEMOTION_CRITERIA[Check Demotion Criteria]
+            QA_TIER_EVALUATION -->|➡️ Maintain| QA_MAINTAIN_TIER[Maintain Current Tier]
+
+            QA_PROMOTION_CRITERIA --> QA_PROMOTION_VALIDATION{Validation Passed}
+            QA_PROMOTION_VALIDATION -->|✅ Yes| QA_PROMOTE_WORKER[Promote Worker]
+            QA_PROMOTION_VALIDATION -->|❌ No| QA_PROMOTION_DENIED[Promotion Denied]
+
+            QA_DEMOTION_CRITERIA --> QA_DEMOTION_VALIDATION{Validation Passed}
+            QA_DEMOTION_VALIDATION -->|✅ Yes| QA_DEMOTE_WORKER[Demote Worker]
+            QA_DEMOTION_VALIDATION -->|❌ No| QA_DEMOTION_DENIED[Demotion Denied]
+
+            %% Post-Tier Actions
+            QA_PROMOTE_WORKER --> QA_UPDATE_BENEFITS[Update Benefits & Privileges]
+            QA_DEMOTE_WORKER --> QA_ASSIGN_TRAINING[Assign Training Program]
+            QA_MAINTAIN_TIER --> QA_CONTINUE_STATUS[Continue Current Status]
+
+            QA_UPDATE_BENEFITS --> QA_PROMOTION_NOTIFICATION[Send Promotion Notification]
+            QA_ASSIGN_TRAINING --> QA_TRAINING_NOTIFICATION[Send Training Notification]
+            QA_CONTINUE_STATUS --> QA_STATUS_UPDATE[Regular Status Update]
+
+            %% Compliance Certification Tracking
+            QA_PROMOTION_NOTIFICATION --> QA_COMPLIANCE_CHECK[Compliance Verification]
+            QA_TRAINING_NOTIFICATION --> QA_COMPLIANCE_CHECK
+            QA_STATUS_UPDATE --> QA_COMPLIANCE_CHECK
+
+            %% Continuing Compliance Certification Tracking
+            QA_COMPLIANCE_CHECK --> QA_CERT_STATUS{Certification Status}
+            QA_CERT_STATUS -->|Valid| QA_CERT_VALID[Certifications Valid]
+            QA_CERT_STATUS -->|Expiring| QA_CERT_RENEWAL[Schedule Renewal]
+            QA_CERT_STATUS -->|Expired| QA_CERT_SUSPEND[Suspend Worker]
+
+            QA_CERT_RENEWAL --> QA_RENEWAL_NOTIF[Send Renewal Notification]
+            QA_CERT_SUSPEND --> QA_SUSPEND_NOTIF[Send Suspension Notice]
+
+            %% Final QA Outcomes
+            QA_CERT_VALID --> QA_UPDATE_DATABASE[Update Worker Database]
+            QA_RENEWAL_NOTIF --> QA_UPDATE_DATABASE
+            QA_SUSPEND_NOTIF --> QA_UPDATE_DATABASE
+            QA_PROMOTION_DENIED --> QA_UPDATE_DATABASE
+            QA_DEMOTION_DENIED --> QA_UPDATE_DATABASE
+
+            QA_UPDATE_DATABASE --> QA_GENERATE_REPORT[Generate QA Report]
+            QA_GENERATE_REPORT --> QA_COMPLETE[✅ QA Process Complete]
+            end
+
+            class QA_TRIGGER_TYPE,QA_ALERT_SEVERITY,QA_TIER_EVALUATION,QA_PROMOTION_VALIDATION,QA_DEMOTION_VALIDATION,QA_CERT_STATUS quality
+            class QA_SENTIMENT_ANALYSIS,QA_FEEDBACK_CLASSIFICATION,QA_SCORING_ALGORITHM,QA_WEIGHT_FACTORS,QA_NORMALIZED_SCORE ai
+            class QA_PROMOTE_WORKER,QA_UPDATE_BENEFITS,QA_CERT_VALID,QA_UPDATE_DATABASE,QA_COMPLETE success
+            class QA_DEMOTE_WORKER,QA_CERT_SUSPEND,QA_SUSPEND_NOTIF error
+            class QA_COLLECT_METRICS,QA_TIME_ANALYSIS,QA_QUALITY_CHECK,QA_CUSTOMER_SATISFACTION,QA_CALCULATE_SCORE,QA_HISTORICAL_DATA,QA_TREND_ANALYSIS,QA_PERFORMANCE_PATTERNS,QA_BENCHMARK,QA_INVESTIGATE,QA_EVIDENCE_COLLECTION,QA_WITNESS_STATEMENTS,QA_INVESTIGATION_FINDINGS performance
+            class QA_PROMOTION_NOTIFICATION,QA_TRAINING_NOTIFICATION,QA_STATUS_UPDATE,QA_RENEWAL_NOTIF,QA_GENERATE_REPORT notification
+
+
+            %% Digram 3 Real-Time Operations
+
+
+            %% Enhanced Color Scheme and Styles
+            classDef systemInit fill:#e3f2fd,stroke:#1976d2,stroke-width:2px,color:#0d47a1
+            classDef entryPoint fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#4a148c
+            classDef document fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#e65100
+            classDef verification fill:#e8f5e8,stroke:#388e3c,stroke-width:2px,color:#1b5e20
+            classDef scheduling fill:#e1f5fe,stroke:#0097a7,stroke-width:2px,color:#006064
+            classDef performance fill:#fce4ec,stroke:#c2185b,stroke-width:2px,color:#880e4f
+            classDef geospatial fill:#f1f8e9,stroke:#689f38,stroke-width:2px,color:#33691e
+            classDef notification fill:#fff8e1,stroke:#ffa000,stroke-width:2px,color:#ff6f00
+            classDef database fill:#fcf4ff,stroke:#8e24aa,stroke-width:2px,color:#4a148c
+            classDef ai fill:#e8eaf6,stroke:#5e35b1,stroke-width:2px,color:#311b92
+            classDef error fill:#ffebee,stroke:#d32f2f,stroke-width:2px,color:#b71c1c
+            classDef success fill:#e0f2f1,stroke:#00796b,stroke-width:2px,color:#004d40
+            classDef decision fill:#fff3cd,stroke:#ffc107,stroke-width:2px,color:#856404
+            classDef external fill:#f5f5f5,stroke:#616161,stroke-width:2px,color:#212121
+            classDef realtime fill:#e0f7fa,stroke:#00acc1,stroke-width:2px,color:#006064
+            classDef quality fill:#fef7e0,stroke:#f9a825,stroke-width:2px,color:#f57f17
+            classDef capacity fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
+            classDef security fill:#fce4ec,stroke:#ad1457,stroke-width:2px,color:#880e4f
+            classDef workflow fill:#e1f5fe,stroke:#0277bd,stroke-width:2px,color:#01579b
+
+            %% Real-Time Operations
+            subgraph RealTimeOperations["📡 Real-Time Operations"]
+            RT_START[Real-Time Operations Hub] --> RT_SERVICE_TYPE{Service Type}
+            RT_SERVICE_TYPE -->|Push Notifications| RT_PUSH[Push Notification Service]
+            RT_SERVICE_TYPE -->|GPS Tracking| RT_GPS[Live GPS Tracking]
+            RT_SERVICE_TYPE -->|Emergency Response| RT_EMERGENCY[Emergency Coordination]
+            RT_SERVICE_TYPE -->|Workforce Heatmap| RT_HEATMAP[Workforce Visualization]
+            RT_SERVICE_TYPE -->|Job Assignment| RT_JOB_ASSIGN[Real-Time Assignment]
+
+            %% Push Notification Service
+            RT_PUSH --> RT_NOTIF_TYPE{Notification Type}
+            RT_NOTIF_TYPE -->|Job Alert| RT_JOB_ALERT[New Job Alert]
+            RT_NOTIF_TYPE -->|Schedule Change| RT_SCHEDULE_ALERT[Schedule Update]
+            RT_NOTIF_TYPE -->|Emergency| RT_EMERGENCY_ALERT[Emergency Alert]
+            RT_NOTIF_TYPE -->|Status Update| RT_STATUS_ALERT[Status Notification]
+            RT_NOTIF_TYPE -->|Payment| RT_PAYMENT_ALERT[Payment Notification]
+
+            RT_JOB_ALERT --> RT_WORKER_FILTER[Filter Available Workers]
+            RT_WORKER_FILTER --> RT_PROXIMITY_CHECK[Check Proximity]
+            RT_PROXIMITY_CHECK --> RT_SKILL_MATCH_RT[Match Required Skills]
+            RT_SKILL_MATCH_RT --> RT_SEND_PUSH[Send Push Notification]
+
+            RT_SCHEDULE_ALERT --> RT_AFFECTED_WORKERS[Identify Affected Workers]
+            RT_AFFECTED_WORKERS --> RT_SEND_PUSH
+
+            RT_EMERGENCY_ALERT --> RT_BROADCAST[Broadcast to All]
+            RT_BROADCAST --> RT_SEND_PUSH
+
+            RT_SEND_PUSH --> RT_DELIVERY_TRACK[Track Delivery Status]
+            RT_DELIVERY_TRACK --> RT_DELIVERY_STATUS{Delivery Status}
+            RT_DELIVERY_STATUS -->|Delivered| RT_LOG_DELIVERY[Log Successful Delivery]
+            RT_DELIVERY_STATUS -->|Failed| RT_RETRY_PUSH[Retry Notification]
+            RT_DELIVERY_STATUS -->|Pending| RT_QUEUE_MONITOR[Monitor Queue]
+
+            RT_RETRY_PUSH --> RT_RETRY_COUNT{Retry Attempts}
+            RT_RETRY_COUNT -->|< 3| RT_SEND_PUSH
+            RT_RETRY_COUNT -->|>= 3| RT_FALLBACK_SMS[Fallback to SMS]
+
+            %% GPS Tracking System
+            RT_GPS --> RT_TRACKING_INIT[Initialize Tracking]
+            RT_TRACKING_INIT --> RT_PERMISSION_CHECK{Location Permission}
+            RT_PERMISSION_CHECK -->|Granted| RT_START_TRACKING[Start GPS Tracking]
+            RT_PERMISSION_CHECK -->|Denied| RT_REQUEST_PERMISSION[Request Permission]
+
+            RT_START_TRACKING --> RT_LOCATION_UPDATE[Receive Location Update]
+            RT_LOCATION_UPDATE --> RT_VALIDATE_LOCATION{Validate Location}
+            RT_VALIDATE_LOCATION -->|Valid| RT_UPDATE_POSITION[Update Worker Position]
+            RT_VALIDATE_LOCATION -->|Invalid| RT_LOCATION_ERROR[Handle Location Error]
+
+            RT_UPDATE_POSITION --> RT_GEOFENCE_CHECK{Geofence Check}
+            RT_GEOFENCE_CHECK -->|Inside| RT_ARRIVAL_DETECT[Detect Arrival]
+            RT_GEOFENCE_CHECK -->|Outside| RT_TRACK_MOVEMENT[Track Movement]
+            RT_GEOFENCE_CHECK -->|Leaving| RT_DEPARTURE_DETECT[Detect Departure]
+
+            RT_ARRIVAL_DETECT --> RT_JOB_STATUS_UPDATE[Update Job Status: Arrived]
+            RT_DEPARTURE_DETECT --> RT_JOB_COMPLETE_CHECK{Job Completed?}
+            RT_JOB_COMPLETE_CHECK -->|Yes| RT_MARK_COMPLETE[Mark Job Complete]
+            RT_JOB_COMPLETE_CHECK -->|No| RT_ALERT_DEPARTURE[Alert Early Departure]
+
+            RT_TRACK_MOVEMENT --> RT_CALCULATE_ETA[Calculate ETA]
+            RT_CALCULATE_ETA --> RT_UPDATE_CUSTOMER[Update Customer ETA]
+            RT_UPDATE_CUSTOMER --> RT_STORE_LOCATION[Store Location History]
+
+            %% Emergency Response System
+            RT_EMERGENCY --> RT_EMERGENCY_TYPE{Emergency Type}
+            RT_EMERGENCY_TYPE -->|Worker Safety| RT_WORKER_EMERGENCY[Worker Emergency]
+            RT_EMERGENCY_TYPE -->|Customer Emergency| RT_CUSTOMER_EMERGENCY[Customer Emergency]
+            RT_EMERGENCY_TYPE -->|Natural Disaster| RT_DISASTER[Disaster Response]
+            RT_EMERGENCY_TYPE -->|Security Threat| RT_SECURITY[Security Response]
+            RT_WORKER_EMERGENCY --> RT_SOS_SIGNAL[SOS Signal Received]
+            RT_SOS_SIGNAL --> RT_LOCATE_WORKER[Get Worker Location]
+            RT_LOCATE_WORKER --> RT_CONTACT_EMERGENCY[Contact Emergency Services]
+            RT_CONTACT_EMERGENCY --> RT_NOTIFY_ADMIN[Notify Admin Team]
+            RT_NOTIFY_ADMIN --> RT_DISPATCH_HELP[Dispatch Assistance]
+
+            RT_CUSTOMER_EMERGENCY --> RT_ASSESS_SITUATION[Assess Situation]
+            RT_ASSESS_SITUATION --> RT_EMERGENCY_PROTOCOL{Protocol Type}
+            RT_EMERGENCY_PROTOCOL -->|Medical| RT_MEDICAL_RESPONSE[Medical Response]
+            RT_EMERGENCY_PROTOCOL -->|Security| RT_SECURITY_RESPONSE[Security Response]
+            RT_EMERGENCY_PROTOCOL -->|Other| RT_GENERAL_RESPONSE[General Response]
+
+            RT_DISASTER --> RT_EVACUATION_CHECK{Evacuation Needed?}
+            RT_EVACUATION_CHECK -->|Yes| RT_EVACUATION_PROTOCOL[Initiate Evacuation]
+            RT_EVACUATION_CHECK -->|No| RT_SAFETY_INSTRUCTIONS[Send Safety Instructions]
+
+            RT_EVACUATION_PROTOCOL --> RT_NOTIFY_ALL_WORKERS[Notify All Workers]
+            RT_NOTIFY_ALL_WORKERS --> RT_TRACK_EVACUATION[Track Evacuation Status]
+            RT_TRACK_EVACUATION --> RT_SAFE_ZONES[Direct to Safe Zones]
+
+            %% Workforce Heatmap Visualization
+            RT_HEATMAP --> RT_COLLECT_POSITIONS[Collect All Worker Positions]
+            RT_COLLECT_POSITIONS --> RT_AGGREGATE_DATA[Aggregate Location Data]
+            RT_AGGREGATE_DATA --> RT_CALCULATE_DENSITY[Calculate Density Zones]
+            RT_CALCULATE_DENSITY --> RT_GENERATE_HEATMAP[Generate Heatmap]
+
+            RT_GENERATE_HEATMAP --> RT_OVERLAY_JOBS[Overlay Job Locations]
+            RT_OVERLAY_JOBS --> RT_IDENTIFY_GAPS[Identify Coverage Gaps]
+            RT_IDENTIFY_GAPS --> RT_OPTIMIZATION_SUGGEST[Suggest Optimizations]
+            RT_OPTIMIZATION_SUGGEST --> RT_UPDATE_VISUALIZATION[Update Visualization]
+
+            RT_UPDATE_VISUALIZATION --> RT_STREAM_UPDATES[Stream Real-Time Updates]
+            RT_STREAM_UPDATES --> RT_DASHBOARD_UPDATE[Update Admin Dashboard]
+            RT_DASHBOARD_UPDATE --> RT_ANALYTICS_FEED[Feed Analytics Engine]
+
+            %% Real-Time Job Assignment
+            RT_JOB_ASSIGN --> RT_NEW_JOB[New Job Request]
+            RT_NEW_JOB --> RT_URGENT_CHECK{Urgent Job?}
+            RT_URGENT_CHECK -->|Yes| RT_PRIORITY_ASSIGN[Priority Assignment]
+            RT_URGENT_CHECK -->|No| RT_NORMAL_ASSIGN[Normal Assignment]
+
+            RT_PRIORITY_ASSIGN --> RT_FIND_NEAREST[Find Nearest Available Worker]
+            RT_FIND_NEAREST --> RT_SKILL_VERIFY[Verify Skills Match]
+            RT_SKILL_VERIFY --> RT_INSTANT_ASSIGN[Instant Assignment]
+            RT_INSTANT_ASSIGN --> RT_CONFIRM_ACCEPT{Worker Accepts?}
+
+            RT_CONFIRM_ACCEPT -->|Yes| RT_JOB_CONFIRMED[Job Confirmed]
+            RT_CONFIRM_ACCEPT -->|No| RT_FIND_ALTERNATIVE[Find Alternative Worker]
+            RT_CONFIRM_ACCEPT -->|Timeout| RT_TIMEOUT_HANDLE[Handle Timeout]
+
+            RT_NORMAL_ASSIGN --> RT_QUEUE_JOB[Queue for Assignment]
+            RT_QUEUE_JOB --> RT_BATCH_PROCESS[Batch Process Assignments]
+            RT_BATCH_PROCESS --> RT_OPTIMIZE_ROUTES[Optimize All Routes]
+            RT_OPTIMIZE_ROUTES --> RT_BULK_NOTIFY[Bulk Notify Workers]
+
+            %% Success and Error Handling
+            RT_JOB_CONFIRMED --> RT_UPDATE_SYSTEMS[Update All Systems]
+            RT_UPDATE_SYSTEMS --> RT_SUCCESS[✅ Real-Time Operation Complete]
+
+            RT_LOCATION_ERROR --> RT_ERROR_LOG[Log Error]
+            RT_ALERT_DEPARTURE --> RT_ERROR_LOG
+            RT_TIMEOUT_HANDLE --> RT_ERROR_LOG
+            RT_ERROR_LOG --> RT_ERROR_RECOVERY[Error Recovery Process]
+
+            %% WebSocket Connections
+            RT_SUCCESS --> RT_WEBSOCKET_UPDATE[WebSocket Update]
+            RT_WEBSOCKET_UPDATE --> RT_CLIENT_SYNC[Sync All Clients]
+            RT_CLIENT_SYNC --> RT_COMPLETE[✅ Operation Synced]
+            end
+
+            class RT_SERVICE_TYPE,RT_NOTIF_TYPE,RT_DELIVERY_STATUS,RT_RETRY_COUNT,RT_PERMISSION_CHECK,RT_VALIDATE_LOCATION,RT_GEOFENCE_CHECK,RT_JOB_COMPLETE_CHECK,RT_EMERGENCY_TYPE,RT_EMERGENCY_PROTOCOL,RT_EVACUATION_CHECK,RT_URGENT_CHECK,RT_CONFIRM_ACCEPT realtime
+            class RT_WORKER_FILTER,RT_PROXIMITY_CHECK,RT_SKILL_MATCH_RT,RT_CALCULATE_ETA,RT_LOCATE_WORKER,RT_CALCULATE_DENSITY,RT_IDENTIFY_GAPS,RT_OPTIMIZATION_SUGGEST,RT_FIND_NEAREST,RT_SKILL_VERIFY,RT_OPTIMIZE_ROUTES ai
+            class RT_LOG_DELIVERY,RT_UPDATE_POSITION,RT_JOB_STATUS_UPDATE,RT_MARK_COMPLETE,RT_STORE_LOCATION,RT_JOB_CONFIRMED,RT_UPDATE_SYSTEMS,RT_SUCCESS,RT_COMPLETE success
+            class RT_LOCATION_ERROR,RT_ALERT_DEPARTURE,RT_TIMEOUT_HANDLE,RT_ERROR_LOG,RT_ERROR_RECOVERY error
+            class RT_SEND_PUSH,RT_DELIVERY_TRACK,RT_FALLBACK_SMS,RT_UPDATE_CUSTOMER,RT_NOTIFY_ADMIN,RT_NOTIFY_ALL_WORKERS,RT_STREAM_UPDATES,RT_DASHBOARD_UPDATE,RT_BULK_NOTIFY,RT_WEBSOCKET_UPDATE,RT_CLIENT_SYNC notification
+            class RT_SOS_SIGNAL,RT_CONTACT_EMERGENCY,RT_DISPATCH_HELP,RT_MEDICAL_RESPONSE,RT_SECURITY_RESPONSE,RT_EVACUATION_PROTOCOL,RT_SAFE_ZONES security
+
+
+        </div>
+    </div>
+</body>
+</html>

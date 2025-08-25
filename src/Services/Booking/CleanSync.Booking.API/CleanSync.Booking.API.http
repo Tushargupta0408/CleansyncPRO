@@ -1,0 +1,6 @@
+@CleanSync.Booking.API_HostAddress = http://localhost:5045
+
+GET {{CleanSync.Booking.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

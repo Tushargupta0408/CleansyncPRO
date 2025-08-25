@@ -1,0 +1,2083 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics & Reporting System - Complete Flow</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10~/Dashboard/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        h2 {
+            color: #555;
+            border-bottom: 2px solid #9C27B0;
+            padding-bottom: 10px;
+        }
+
+        .navigation {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .nav-button {
+            padding: 10px 20px;
+            margin: 5px;
+            background: #9C27B0;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+            .nav-button:hover {
+                background: #7B1FA2;
+            }
+
+            .nav-button.active-button {
+                background: #6A1B9A;
+            }
+
+        .diagram-container {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            min-height: 400px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .connection-legend {
+            background: #fffde7;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid #f9a825;
+        }
+
+        .connection-info {
+            background: #e3f2fd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #2196F3;
+        }
+
+        .implementation-notes {
+            background: #e8f5e9;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #4caf50;
+        }
+
+        .library-section {
+            background: #f3e5f5;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #ab47bc;
+        }
+
+        .performance-warning {
+            background: #ffebee;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #ef5350;
+            color: #c62828;
+        }
+
+        .mermaid-container {
+            text-align: center;
+            overflow-x: auto;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .error-message {
+            color: red;
+            display: none;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin: 5px 0;
+        }
+
+        pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+
+        .metrics-section {
+            background: #e1f5fe;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #039be5;
+        }
+    </style>
+</head>
+<body>
+    <h1>Analytics & Reporting System</h1>
+    <p class="subtitle">Business Intelligence & Real-Time Analytics for CleanSync Pro</p>
+
+    <div class="navigation">
+        <button class="nav-button active-button" onclick="showDiagram('overview')">System Overview</button>
+        <button class="nav-button" onclick="showDiagram('realtime')">Real-Time Analytics</button>
+        <button class="nav-button" onclick="showDiagram('reporting')">Advanced Reporting</button>
+        <button class="nav-button" onclick="showDiagram('business')">Business Intelligence</button>
+        <button class="nav-button" onclick="showDiagram('monitoring')">System Monitoring</button>
+        <button class="nav-button" onclick="showDiagram('uml')">UML Class Diagram</button>
+    </div>
+
+    <div class="connection-legend">
+        <h3>🔗 Module Integration Points:</h3>
+        <p><strong>📊 Analytics Engine</strong> | <strong>📈 Reporting</strong> | <strong>🧠 ML/BI</strong> | <strong>🔍 Monitoring</strong></p>
+        <p>This module collects data from: All other modules - Identity, Worker, Booking, Payment</p>
+    </div>
+
+    <div class="metrics-section">
+        <h3>📏 Key Metrics to Track:</h3>
+        <p><strong>Business KPIs:</strong> Revenue, Bookings, Customer Satisfaction, Worker Performance</p>
+        <p><strong>Operational:</strong> Response Times, System Uptime, Error Rates, API Usage</p>
+        <p><strong>Financial:</strong> MRR, Churn Rate, LTV, CAC, Payment Success Rate</p>
+    </div>
+
+    <!-- Overview Diagram -->
+    <div id="overview" class="diagram-container active">
+        <h2>Analytics & Reporting System Overview</h2>
+        <div class="connection-info">
+            <strong>Core Components:</strong> Data Pipeline, Real-Time Processing, Report Generation, BI Tools, Monitoring
+        </div>
+        <div class="implementation-notes">
+            <strong>Implementation Order for Beginners:</strong>
+            <ol>
+                <li>Set up basic database views for common reports</li>
+                <li>Implement simple dashboard with Chart.js</li>
+                <li>Add scheduled report generation</li>
+                <li>Implement real-time metrics with SignalR</li>
+                <li>Add advanced analytics features</li>
+                <li>Integrate ML predictions</li>
+            </ol>
+        </div>
+        <div class="library-section">
+            <strong>🛠️ Essential Analytics Libraries:</strong>
+            <ul>
+                <li><strong>Application Insights</strong> - Azure monitoring and analytics</li>
+                <li><strong>Serilog</strong> - Structured logging with sinks</li>
+                <li><strong>Hangfire</strong> - Background job processing</li>
+                <li><strong>ML.NET</strong> - Machine learning predictions</li>
+                <li><strong>Chart.js / D3.js</strong> - Data visualization</li>
+                <li><strong>SignalR</strong> - Real-time dashboard updates</li>
+                <li><strong>ElasticSearch</strong> - Log aggregation and search</li>
+            </ul>
+        </div>
+        <div class="error-message" id="overview-error"></div>
+        <div id="overview-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- Real-Time Analytics Diagram -->
+    <div id="realtime" class="diagram-container">
+        <h2>Real-Time Analytics Engine</h2>
+        <div class="connection-info">
+            <strong>Features:</strong> Stream Processing, Live Dashboards, Anomaly Detection, Alerts
+        </div>
+        <div class="implementation-notes">
+            <strong>Data Pipeline Steps:</strong>
+            <ul>
+                <li>Capture events from all modules using Event Sourcing</li>
+                <li>Process streams with Azure Stream Analytics or custom processor</li>
+                <li>Store in time-series database (InfluxDB/TimescaleDB)</li>
+                <li>Push updates via SignalR to dashboards</li>
+                <li>Trigger alerts based on thresholds</li>
+            </ul>
+        </div>
+        <div class="performance-warning">
+            <strong>⚠️ Performance Considerations:</strong>
+            <ul>
+                <li>Use event batching to reduce database writes</li>
+                <li>Implement data retention policies</li>
+                <li>Use caching for frequently accessed metrics</li>
+                <li>Consider read replicas for analytics queries</li>
+            </ul>
+        </div>
+        <div class="error-message" id="realtime-error"></div>
+        <div id="realtime-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- Advanced Reporting Diagram -->
+    <div id="reporting" class="diagram-container">
+        <h2>Advanced Reporting System</h2>
+        <div class="connection-info">
+            <strong>Features:</strong> Report Builder, Scheduled Distribution, Export Formats, Templating
+        </div>
+        <div class="implementation-notes">
+            <strong>Report Types to Implement:</strong>
+            <ul>
+                <li>Daily operational summary</li>
+                <li>Weekly performance reports</li>
+                <li>Monthly financial statements</li>
+                <li>Custom ad-hoc reports</li>
+                <li>Executive dashboards</li>
+            </ul>
+        </div>
+        <div class="library-section">
+            <strong>🛠️ Reporting Libraries:</strong>
+            <ul>
+                <li><strong>FastReport</strong> - Report designer and generator</li>
+                <li><strong>ClosedXML</strong> - Excel report generation</li>
+                <li><strong>iTextSharp</strong> - PDF generation</li>
+                <li><strong>RazorLight</strong> - HTML report templates</li>
+                <li><strong>Quartz.NET</strong> - Report scheduling</li>
+            </ul>
+        </div>
+        <div class="error-message" id="reporting-error"></div>
+        <div id="reporting-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- Business Intelligence Diagram -->
+    <div id="business" class="diagram-container">
+        <h2>Business Intelligence Suite</h2>
+        <div class="connection-info">
+            <strong>Features:</strong> Customer Segmentation, Predictive Analytics, Churn Analysis, LTV Calculation
+        </div>
+        <div class="implementation-notes">
+            <strong>ML Models to Build:</strong>
+            <ul>
+                <li>Customer churn prediction using historical data</li>
+                <li>Worker performance scoring</li>
+                <li>Demand forecasting for resource planning</li>
+                <li>Dynamic pricing optimization</li>
+                <li>Customer lifetime value prediction</li>
+            </ul>
+        </div>
+        <div class="library-section">
+            <strong>🛠️ BI & ML Tools:</strong>
+            <ul>
+                <li><strong>ML.NET</strong> - .NET machine learning framework</li>
+                <li><strong>Python Integration</strong> - For advanced analytics</li>
+                <li><strong>Power BI Embedded</strong> - Interactive dashboards</li>
+                <li><strong>Azure Cognitive Services</strong> - Pre-built AI models</li>
+            </ul>
+        </div>
+        <div class="error-message" id="business-error"></div>
+        <div id="business-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- System Monitoring Diagram -->
+    <div id="monitoring" class="diagram-container">
+        <h2>System Health Monitoring</h2>
+        <div class="connection-info">
+            <strong>Features:</strong> Performance Metrics, SLA Tracking, Alert Management, Capacity Planning
+        </div>
+        <div class="implementation-notes">
+            <strong>Monitoring Stack:</strong>
+            <ul>
+                <li>Application Performance Monitoring (APM)</li>
+                <li>Infrastructure monitoring</li>
+                <li>Business metric tracking</li>
+                <li>Error tracking and alerting</li>
+                <li>User behavior analytics</li>
+            </ul>
+        </div>
+        <div class="library-section">
+            <strong>🛠️ Monitoring Tools:</strong>
+            <ul>
+                <li><strong>Application Insights</strong> - Full APM solution</li>
+                <li><strong>Prometheus + Grafana</strong> - Metrics and dashboards</li>
+                <li><strong>ELK Stack</strong> - Log aggregation</li>
+                <li><strong>PagerDuty API</strong> - Alert escalation</li>
+                <li><strong>Health Checks UI</strong> - Service health dashboard</li>
+            </ul>
+        </div>
+        <div class="error-message" id="monitoring-error"></div>
+        <div id="monitoring-diagram" class="mermaid-container"></div>
+    </div>
+
+
+
+    <div id="uml" class="diagram-container">
+        <h2>Analytics & Reporting System - UML Class Diagram</h2>
+        <div class="connection-info">
+            <strong>Features:</strong> Performance Metrics, SLA Tracking, Alert Management, Capacity Planning
+        </div>
+        <div class="implementation-notes">
+            <strong>Monitoring Stack:</strong>
+            <ul>
+                <li>Application Performance Monitoring (APM)</li>
+                <li>Infrastructure monitoring</li>
+                <li>Business metric tracking</li>
+                <li>Error tracking and alerting</li>
+                <li>User behavior analytics</li>
+            </ul>
+        </div>
+        <div class="library-section">
+            <strong>🛠️ Monitoring Tools:</strong>
+            <ul>
+                <li><strong>Application Insights</strong> - Full APM solution</li>
+                <li><strong>Prometheus + Grafana</strong> - Metrics and dashboards</li>
+                <li><strong>ELK Stack</strong> - Log aggregation</li>
+                <li><strong>PagerDuty API</strong> - Alert escalation</li>
+                <li><strong>Health Checks UI</strong> - Service health dashboard</li>
+            </ul>
+        </div>
+        <div class="error-message" id="uml-error"></div>
+        <div id="uml-diagram" class="mermaid-container"></div>
+    </div>
+
+
+
+
+
+    <script>
+        // Initialize mermaid
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'default',
+            flowchart: {
+                htmlLabels: true,
+                curve: 'linear',
+                rankSpacing: 70,
+                nodeSpacing: 50,
+                padding: 20
+            }
+        });
+
+        // Store diagram definitions
+        const diagrams = {
+            overview: `flowchart TB
+            Start([Analytics & Reporting System]):::startEnd
+
+                %% Data Sources
+            Start --> DataSources[Data Sources]:::process
+            DataSources --> IdentityData[Identity Module<br/>- User Activity<br/>- Login Metrics<br/>- Role Usage]:::database
+            DataSources --> BookingData[Booking Module<br/>- Booking Volume<br/>- Service Types<br/>- Cancellations]:::database
+            DataSources --> PaymentData[Payment Module<br/>- Revenue Data<br/>- Transaction Metrics<br/>- Subscription Info]:::database
+            DataSources --> WorkerData[Worker Module<br/>- Performance Data<br/>- Availability<br/>- Ratings]:::database
+
+            %% Data Pipeline
+            IdentityData --> ETLProcess[ETL Pipeline<br/>- Extract<br/>- Transform<br/>- Load]:::process
+            BookingData --> ETLProcess
+            PaymentData --> ETLProcess
+            WorkerData --> ETLProcess
+
+            %% Processing Layers
+            ETLProcess --> ProcessingType{Processing Type}:::decision
+            ProcessingType -->|Real-Time| StreamProcessing[Stream Processing<br/>- Event Streaming<br/>- Live Metrics<br/>- Instant Alerts]:::process
+            ProcessingType -->|Batch| BatchProcessing[Batch Processing<br/>- Daily Aggregations<br/>- Report Generation<br/>- ML Training]:::process
+
+            %% Storage
+            StreamProcessing --> TimeSeriesDB[Time Series Database<br/>- InfluxDB/TimescaleDB<br/>- Real-time Metrics<br/>- Performance Data]:::database
+            BatchProcessing --> DataWarehouse[Data Warehouse<br/>- Star Schema<br/>- Historical Data<br/>- Aggregated Metrics]:::database
+
+            %% Analytics Components
+            TimeSeriesDB --> RealTimeAnalytics[Real-Time Analytics<br/>- Live Dashboards<br/>- Anomaly Detection<br/>- Instant KPIs]:::analytics
+            DataWarehouse --> ReportingEngine[Reporting Engine<br/>- Scheduled Reports<br/>- Ad-hoc Queries<br/>- Data Export]:::analytics
+            DataWarehouse --> BIEngine[BI Engine<br/>- Predictive Models<br/>- Customer Insights<br/>- Trend Analysis]:::analytics
+
+            %% Monitoring
+            RealTimeAnalytics --> MonitoringSystem[System Monitoring<br/>- Health Checks<br/>- Performance Metrics<br/>- SLA Tracking]:::monitoring
+
+            %% Output Channels
+            RealTimeAnalytics --> LiveDashboard[Live Dashboard<br/>- SignalR Updates<br/>- Real-time Charts<br/>- Alerts]:::interface
+            ReportingEngine --> ReportDistribution[Report Distribution<br/>- Email<br/>- API<br/>- File Export]:::interface
+            BIEngine --> BIDashboard[BI Dashboard<br/>- Interactive Visuals<br/>- Drill-down<br/>- Predictions]:::interface
+            MonitoringSystem --> AlertSystem[Alert System<br/>- Email/SMS<br/>- PagerDuty<br/>- Slack]:::notification
+
+            %% End States
+            LiveDashboard --> End([Analytics Delivered]):::startEnd
+            ReportDistribution --> End
+            BIDashboard --> End
+            AlertSystem --> End
+
+            %% Styling
+            classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+            classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+            classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+            classDef database fill:#777,stroke:#555,color:#fff
+            classDef analytics fill:#ff7f0e,stroke:#ff6600,color:#fff
+            classDef monitoring fill:#e91e63,stroke:#c2185b,color:#fff
+            classDef interface fill:#6c757d,stroke:#545b62,color:#fff
+            classDef notification fill:#17a2b8,stroke:#138496,color:#fff`,
+
+            realtime: `flowchart TB
+            Start([Real-Time Analytics Engine]):::startEnd
+
+            %% Event Ingestion
+            Start --> EventSource{Event Source}:::decision
+            EventSource -->|User Activity| UserEvents[User Events<br/>- Page Views<br/>- Click Actions<br/>- Session Data]:::process
+            EventSource -->|Booking Events| BookingEvents[Booking Events<br/>- New Bookings<br/>- Cancellations<br/>- Modifications]:::process
+            EventSource -->|Payment Events| PaymentEvents[Payment Events<br/>- Transactions<br/>- Failed Payments<br/>- Refunds]:::process
+            EventSource -->|System Events| SystemEvents[System Events<br/>- API Calls<br/>- Errors<br/>- Performance]:::process
+
+            %% Event Hub
+            UserEvents --> EventHub[Event Hub/Queue<br/>- Azure Event Hub<br/>- RabbitMQ<br/>- Kafka]:::integration
+            BookingEvents --> EventHub
+            PaymentEvents --> EventHub
+            SystemEvents --> EventHub
+
+            %% Stream Processing
+            EventHub --> StreamProcessor[Stream Processor<br/>- Azure Stream Analytics<br/>- Custom Processor<br/>- Apache Flink]:::process
+
+            StreamProcessor --> ProcessingLogic{Processing Logic}:::decision
+
+            %% Aggregations
+            ProcessingLogic -->|Aggregation| WindowedAggregation[Windowed Aggregation<br/>- 1 min windows<br/>- 5 min windows<br/>- 1 hour windows]:::process
+            WindowedAggregation --> CalculateMetrics[Calculate Metrics<br/>- Count/Sum/Avg<br/>- Min/Max<br/>- Percentiles]:::process
+
+            %% Pattern Detection
+            ProcessingLogic -->|Pattern| PatternDetection[Pattern Detection<br/>- Sequence Analysis<br/>- Trend Detection<br/>- Correlation]:::process
+            PatternDetection --> IdentifyPatterns[Identify Patterns<br/>- Usage Spikes<br/>- Error Patterns<br/>- User Behavior]:::process
+
+            %% Anomaly Detection
+            ProcessingLogic -->|Anomaly| AnomalyDetection[Anomaly Detection<br/>- Statistical Models<br/>- ML Models<br/>- Threshold Based]:::analytics
+
+            AnomalyDetection --> TrainModel[Train/Update Model<br/>- Historical Data<br/>- Seasonality<br/>- Business Rules]:::process
+            TrainModel --> DetectAnomalies[Detect Anomalies<br/>- Outliers<br/>- Sudden Changes<br/>- Pattern Breaks]:::process
+
+            %% Storage
+            CalculateMetrics --> TimeSeriesStore[Time Series Storage<br/>- InfluxDB<br/>- TimescaleDB<br/>- Prometheus]:::database
+            IdentifyPatterns --> TimeSeriesStore
+            DetectAnomalies --> AlertCheck{Alert Threshold?}:::decision
+
+            %% Alerting
+            AlertCheck -->|Exceeded| GenerateAlert[Generate Alert<br/>- Calculate Severity<br/>- Add Context<br/>- Set Priority]:::notification
+            AlertCheck -->|Normal| TimeSeriesStore
+
+            GenerateAlert --> AlertRouter{Alert Type}:::decision
+            AlertRouter -->|Critical| ImmediateAlert[Immediate Alert<br/>- PagerDuty<br/>- SMS<br/>- Phone Call]:::error
+            AlertRouter -->|Warning| DelayedAlert[Delayed Alert<br/>- Email<br/>- Slack<br/>- Dashboard]:::notification
+            AlertRouter -->|Info| LogAlert[Log Alert<br/>- Dashboard Only<br/>- Historical Record]:::process
+
+            %% Real-Time Dashboard
+            TimeSeriesStore --> DashboardUpdate[Dashboard Update<br/>- SignalR Push<br/>- WebSocket<br/>- SSE]:::interface
+
+            DashboardUpdate --> VisualizeData[Visualize Data<br/>- Line Charts<br/>- Gauges<br/>- Heat Maps<br/>- Tables]:::interface
+
+            VisualizeData --> ClientDashboard[Client Dashboard<br/>- Auto-refresh<br/>- Drill-down<br/>- Time Range]:::interface
+
+            %% Predictive Analytics
+            TimeSeriesStore --> PredictiveModel[Predictive Model<br/>- Capacity Planning<br/>- Demand Forecast<br/>- Trend Prediction]:::analytics
+
+            PredictiveModel --> GeneratePredictions[Generate Predictions<br/>- Next Hour<br/>- Next Day<br/>- Next Week]:::process
+            GeneratePredictions --> DashboardUpdate
+
+            %% End States
+            ClientDashboard --> End([Real-Time Analytics Active]):::startEnd
+            ImmediateAlert --> End
+            DelayedAlert --> End
+            LogAlert --> TimeSeriesStore
+
+            %% Styling
+            classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+            classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+            classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+            classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+            classDef database fill:#777,stroke:#555,color:#fff
+            classDef analytics fill:#ff7f0e,stroke:#ff6600,color:#fff
+            classDef integration fill:#9467bd,stroke:#7b4ea8,color:#fff
+            classDef interface fill:#6c757d,stroke:#545b62,color:#fff
+            classDef notification fill:#17a2b8,stroke:#138496,color:#fff`,
+
+            reporting: `flowchart TB
+            Start([Advanced Reporting System]):::startEnd
+
+            %% Report Request
+            Start --> ReportRequest{Report Request Type}:::decision
+            ReportRequest -->|Scheduled| ScheduledReport[Scheduled Report<br/>- Daily Summary<br/>- Weekly Performance<br/>- Monthly Financial]:::process
+            ReportRequest -->|Ad-hoc| AdhocReport[Ad-hoc Report<br/>- Custom Query<br/>- User Defined<br/>- One-time]:::process
+            ReportRequest -->|Dashboard| DashboardReport[Dashboard Export<br/>- Current View<br/>- Date Range<br/>- Filters Applied]:::process
+
+            %% Report Builder
+            ScheduledReport --> LoadTemplate[Load Report Template<br/>- Layout Design<br/>- Data Sources<br/>- Parameters]:::process
+            AdhocReport --> QueryBuilder[Query Builder<br/>- Visual Designer<br/>- SQL Editor<br/>- Join Tables]:::interface
+            DashboardReport --> CaptureState[Capture Dashboard State<br/>- Active Filters<br/>- Time Range<br/>- Visualizations]:::process
+
+            %% Data Collection
+            LoadTemplate --> DefineParameters[Define Parameters<br/>- Date Range<br/>- Filters<br/>- Grouping<br/>- Sorting]:::process
+            QueryBuilder --> ValidateQuery[Validate Query<br/>- Syntax Check<br/>- Permission Check<br/>- Performance Check]:::security
+            CaptureState --> DefineParameters
+
+            DefineParameters --> DataSource{Select Data Source}:::decision
+            ValidateQuery --> DataSource
+
+            %% Data Sources
+            DataSource -->|Transactional| LiveDatabase[Live Database<br/>- Real-time Data<br/>- Current State<br/>- Immediate]:::database
+            DataSource -->|Historical| DataWarehouse[Data Warehouse<br/>- Aggregated Data<br/>- Historical Trends<br/>- Optimized]:::database
+            DataSource -->|Mixed| HybridSource[Hybrid Source<br/>- Recent + Historical<br/>- Best of Both]:::database
+
+            %% Query Execution
+            LiveDatabase --> ExecuteQuery[Execute Query<br/>- Apply Filters<br/>- Join Tables<br/>- Aggregate Data]:::process
+            DataWarehouse --> ExecuteQuery
+            HybridSource --> ExecuteQuery
+
+            ExecuteQuery --> QueryOptimizer[Query Optimizer<br/>- Execution Plan<br/>- Index Usage<br/>- Caching]:::process
+
+            QueryOptimizer --> CheckCache{Result Cached?}:::decision
+            CheckCache -->|Yes| ReturnCached[Return Cached Data<br/>- Check Expiry<br/>- Validate Freshness]:::success
+            CheckCache -->|No| RunQuery[Run Query<br/>- Monitor Performance<br/>- Progress Updates]:::process
+
+            RunQuery --> ProcessResults[Process Results<br/>- Data Transformation<br/>- Calculations<br/>- Formatting]:::process
+            ReturnCached --> ProcessResults
+
+            %% Report Generation
+            ProcessResults --> FormatSelection{Output Format}:::decision
+
+            FormatSelection -->|PDF| GeneratePDF[Generate PDF<br/>- Apply Template<br/>- Add Charts<br/>- Format Tables]:::process
+            FormatSelection -->|Excel| GenerateExcel[Generate Excel<br/>- Multiple Sheets<br/>- Formulas<br/>- Pivot Tables]:::process
+            FormatSelection -->|HTML| GenerateHTML[Generate HTML<br/>- Interactive<br/>- Responsive<br/>- Embeddable]:::process
+            FormatSelection -->|CSV| GenerateCSV[Generate CSV<br/>- Raw Data<br/>- Custom Delimiter<br/>- Large Files]:::process
+
+                %% Post Processing
+            GeneratePDF --> AddMetadata[Add Metadata<br/>- Generation Time<br/>- User Info<br/>- Report Parameters]:::process
+            GenerateExcel --> AddMetadata
+            GenerateHTML --> AddMetadata
+            GenerateCSV --> AddMetadata
+
+            AddMetadata --> SecurityCheck{Apply Security?}:::decision
+            SecurityCheck -->|Yes| ApplySecurity[Apply Security<br/>- Watermark<br/>- Encryption<br/>- Access Control]:::security
+            SecurityCheck -->|No| SkipSecurity[Skip Security]:::process
+
+            ApplySecurity --> StoreReport[Store Report<br/>- File System<br/>- Blob Storage<br/>- Database]:::database
+            SkipSecurity --> StoreReport
+
+            %% Distribution
+            StoreReport --> DistributionMethod{Distribution Method}:::decision
+
+            DistributionMethod -->|Email| EmailDistribution[Email Distribution<br/>- Attach Report<br/>- Secure Link<br/>- Schedule Send]:::notification
+            DistributionMethod -->|API| APIDistribution[API Distribution<br/>- REST Endpoint<br/>- Authentication<br/>- Rate Limiting]:::api
+            DistributionMethod -->|Portal| PortalDistribution[Portal Distribution<br/>- User Dashboard<br/>- Download Link<br/>- Preview]:::interface
+            DistributionMethod -->|FTP| FTPDistribution[FTP Distribution<br/>- Secure Transfer<br/>- Automated Upload<br/>- Partner Integration]:::integration
+
+            %% Tracking
+            EmailDistribution --> TrackDelivery[Track Delivery<br/>- Sent Status<br/>- Open Rate<br/>- Download Count]:::process
+            APIDistribution --> TrackDelivery
+            PortalDistribution --> TrackDelivery
+            FTPDistribution --> TrackDelivery
+
+            %% Archive
+            TrackDelivery --> ArchiveReport[Archive Report<br/>- Retention Policy<br/>- Compression<br/>- Searchable Index]:::database
+
+            %% End States
+            ArchiveReport --> End([Report Delivered]):::startEnd
+
+            %% Styling
+            classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+            classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+            classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+            classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+            classDef database fill:#777,stroke:#555,color:#fff
+            classDef security fill:#e91e63,stroke:#c2185b,color:#fff
+            classDef notification fill:#17a2b8,stroke:#138496,color:#fff
+            classDef api fill:#ff7f0e,stroke:#ff6600,color:#fff
+            classDef interface fill:#6c757d,stroke:#545b62,color:#fff
+            classDef integration fill:#9467bd,stroke:#7b4ea8,color:#fff`,
+
+            business: `flowchart TB
+            Start([Business Intelligence Suite]):::startEnd
+
+            %% BI Entry Points
+            Start --> AnalysisType{Analysis Type}:::decision
+            AnalysisType -->|Segmentation| CustomerSegmentation[Customer Segmentation]:::process
+            AnalysisType -->|Predictive| PredictiveAnalytics[Predictive Analytics]:::process
+            AnalysisType -->|Descriptive| DescriptiveAnalytics[Descriptive Analytics]:::process
+            AnalysisType -->|Prescriptive| PrescriptiveAnalytics[Prescriptive Analytics]:::process
+
+            %% Customer Segmentation
+            CustomerSegmentation --> LoadCustomerData[Load Customer Data<br/>- Demographics<br/>- Behavior<br/>- Transaction History<br/>- Preferences]:::database
+
+            LoadCustomerData --> FeatureEngineering[Feature Engineering<br/>- RFM Analysis<br/>- Engagement Score<br/>- Service Preferences<br/>- Location Patterns]:::process
+
+            FeatureEngineering --> ClusteringAlgorithm[Clustering Algorithm<br/>- K-Means<br/>- DBSCAN<br/>- Hierarchical<br/>- ML.NET AutoML]:::analytics
+
+            ClusteringAlgorithm --> IdentifySegments[Identify Segments<br/>- High Value<br/>- Frequent Users<br/>- At Risk<br/>- New Customers]:::process
+
+            IdentifySegments --> SegmentProfiles[Create Segment Profiles<br/>- Characteristics<br/>- Size<br/>- Value<br/>- Behavior]:::report
+
+            %% Predictive Analytics
+            PredictiveAnalytics --> SelectModel{Select Prediction Model}:::decision
+
+            SelectModel -->|Churn| ChurnPrediction[Churn Prediction<br/>- Feature Selection<br/>- Model Training<br/>- Risk Scoring]:::analytics
+            SelectModel -->|LTV| LTVPrediction[LTV Prediction<br/>- Revenue History<br/>- Engagement<br/>- Retention]:::analytics
+            SelectModel -->|Demand| DemandForecasting[Demand Forecasting<br/>- Time Series<br/>- Seasonality<br/>- External Factors]:::analytics
+
+            %% Churn Analysis
+            ChurnPrediction --> ChurnFeatures[Extract Churn Features<br/>- Last Activity<br/>- Frequency Decline<br/>- Support Tickets<br/>- Payment Issues]:::process
+
+            ChurnFeatures --> TrainChurnModel[Train Churn Model<br/>- Random Forest<br/>- Gradient Boosting<br/>- Neural Network]:::analytics
+
+            TrainChurnModel --> ValidateModel[Validate Model<br/>- Cross Validation<br/>- ROC Curve<br/>- Precision/Recall]:::process
+
+            ValidateModel --> ChurnScoring[Score Customers<br/>- Risk Probability<br/>- Risk Category<br/>- Intervention Priority]:::process
+
+            ChurnScoring --> InterventionStrategy[Intervention Strategy<br/>- Retention Offers<br/>- Personal Outreach<br/>- Service Improvement]:::report
+
+            %% LTV Calculation
+            LTVPrediction --> HistoricalAnalysis[Historical Analysis<br/>- Average Revenue<br/>- Service Duration<br/>- Upsell Rate]:::process
+
+            HistoricalAnalysis --> LTVModel[LTV Model<br/>- Cohort Analysis<br/>- Survival Curves<br/>- Revenue Projection]:::analytics
+
+            LTVModel --> CalculateLTV[Calculate LTV<br/>- By Segment<br/>- By Service<br/>- By Channel]:::process
+
+            CalculateLTV --> OptimizeCAC[Optimize CAC<br/>- Channel ROI<br/>- Target Segments<br/>- Budget Allocation]:::report
+
+            %% Market Basket Analysis
+            DescriptiveAnalytics --> MarketBasket[Market Basket Analysis<br/>- Service Combinations<br/>- Cross-sell Opportunities<br/>- Bundle Recommendations]:::analytics
+
+            MarketBasket --> AssociationRules[Association Rules<br/>- Support<br/>- Confidence<br/>- Lift]:::process
+
+            AssociationRules --> ServiceBundles[Recommend Bundles<br/>- Popular Combinations<br/>- Personalized Offers<br/>- Pricing Strategy]:::report
+
+            %% Prescriptive Analytics
+            PrescriptiveAnalytics --> OptimizationGoal{Optimization Goal}:::decision
+
+            OptimizationGoal -->|Revenue| RevenueOptimization[Revenue Optimization<br/>- Pricing Strategy<br/>- Discount Rules<br/>- Upsell Timing]:::analytics
+            OptimizationGoal -->|Operations| OperationalOptimization[Operational Optimization<br/>- Resource Allocation<br/>- Route Planning<br/>- Scheduling]:::analytics
+
+            %% BI Dashboard
+            SegmentProfiles --> BIDashboard[BI Dashboard<br/>- Interactive Visuals<br/>- Drill-down<br/>- Filters<br/>- Export]:::interface
+            InterventionStrategy --> BIDashboard
+            OptimizeCAC --> BIDashboard
+            ServiceBundles --> BIDashboard
+            RevenueOptimization --> BIDashboard
+            OperationalOptimization --> BIDashboard
+
+            %% Action Items
+            BIDashboard --> GenerateActions[Generate Action Items<br/>- Automated Campaigns<br/>- Task Assignment<br/>- Follow-up Schedule]:::process
+
+            GenerateActions --> TrackOutcomes[Track Outcomes<br/>- A/B Testing<br/>- Performance Metrics<br/>- ROI Calculation]:::monitoring
+
+            %% End States
+            TrackOutcomes --> End([BI Insights Delivered]):::startEnd
+
+            %% Styling
+            classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+            classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+            classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+            classDef analytics fill:#ff7f0e,stroke:#ff6600,color:#fff
+            classDef report fill:#20c997,stroke:#1ba47e,color:#fff
+            classDef interface fill:#6c757d,stroke:#545b62,color:#fff
+            classDef monitoring fill:#e91e63,stroke:#c2185b,color:#fff`,
+
+            monitoring: `flowchart TB
+            Start([System Health Monitoring]):::startEnd
+
+            %% Monitoring Layers
+            Start --> MonitoringLayer{Monitoring Layer}:::decision
+            MonitoringLayer -->|Application| AppMonitoring[Application Monitoring<br/>- Performance Metrics<br/>- Error Tracking<br/>- User Sessions]:::process
+            MonitoringLayer -->|Infrastructure| InfraMonitoring[Infrastructure Monitoring<br/>- Server Health<br/>- Network Status<br/>- Resource Usage]:::process
+            MonitoringLayer -->|Business| BusinessMonitoring[Business Monitoring<br/>- KPI Tracking<br/>- SLA Compliance<br/>- Revenue Metrics]:::process
+            MonitoringLayer -->|Security| SecurityMonitoring[Security Monitoring<br/>- Access Logs<br/>- Threat Detection<br/>- Compliance]:::security
+
+            %% Application Monitoring
+            AppMonitoring --> CollectAPM[Collect APM Data<br/>- Response Times<br/>- Throughput<br/>- Error Rates<br/>- Dependencies]:::process
+
+            CollectAPM --> AppInsights[Application Insights<br/>- Telemetry Data<br/>- Custom Events<br/>- Traces<br/>- Exceptions]:::database
+
+            AppInsights --> AnalyzePerformance[Analyze Performance<br/>- Slow Queries<br/>- Memory Leaks<br/>- CPU Spikes<br/>- Bottlenecks]:::analytics
+
+            AnalyzePerformance --> PerformanceAlert{Performance Issue?}:::decision
+            PerformanceAlert -->|Yes| CreateIncident[Create Incident<br/>- Severity Level<br/>- Impact Assessment<br/>- Root Cause]:::error
+            PerformanceAlert -->|No| ContinueMonitoring[Continue Monitoring]:::process
+
+            %% Infrastructure Monitoring
+            InfraMonitoring --> CollectMetrics[Collect Metrics<br/>- CPU Usage<br/>- Memory<br/>- Disk I/O<br/>- Network]:::process
+
+            CollectMetrics --> MetricsDB[Metrics Database<br/>- Prometheus<br/>- InfluxDB<br/>- Azure Monitor]:::database
+
+            MetricsDB --> CheckThresholds[Check Thresholds<br/>- CPU > 80%<br/>- Memory > 90%<br/>- Disk > 85%<br/>- Response > 2s]:::process
+
+            CheckThresholds --> ThresholdExceeded{Threshold Exceeded?}:::decision
+            ThresholdExceeded -->|Yes| AutoScale{Auto-Scale Possible?}:::decision
+            ThresholdExceeded -->|No| UpdateDashboard[Update Dashboard]:::interface
+
+            AutoScale -->|Yes| TriggerAutoScale[Trigger Auto-Scale<br/>- Add Instances<br/>- Increase Resources<br/>- Load Balance]:::process
+            AutoScale -->|No| ManualIntervention[Manual Intervention<br/>- Alert DevOps<br/>- Escalate Issue]:::notification
+
+            %% SLA Monitoring
+            BusinessMonitoring --> TrackSLA[Track SLA Metrics<br/>- Uptime %<br/>- Response Time<br/>- Resolution Time<br/>- Availability]:::process
+
+            TrackSLA --> CalculateSLA[Calculate SLA<br/>- Daily<br/>- Weekly<br/>- Monthly<br/>- Quarterly]:::process
+
+            CalculateSLA --> SLACompliance{SLA Compliant?}:::decision
+            SLACompliance -->|No| SLABreach[SLA Breach<br/>- Document Cause<br/>- Calculate Credits<br/>- Notify Customers]:::error
+            SLACompliance -->|Yes| SLAReport[SLA Report<br/>- Performance Stats<br/>- Trends<br/>- Improvements]:::report
+
+            %% Health Checks
+            AppMonitoring --> HealthChecks[Health Checks<br/>- Database Connection<br/>- API Endpoints<br/>- External Services<br/>- Cache]:::monitoring
+
+            HealthChecks --> HealthStatus{All Healthy?}:::decision
+            HealthStatus -->|No| FailedCheck[Failed Health Check<br/>- Identify Service<br/>- Check Dependencies<br/>- Retry Logic]:::error
+                HealthStatus -->|Yes| HealthDashboard[Health Dashboard<br/>- All Systems Green<br/>- Service Map<br/>- Dependencies]:::interface
+
+            FailedCheck --> AttemptRecovery[Attempt Recovery<br/>- Restart Service<br/>- Clear Cache<br/>- Reset Connection]:::process
+
+            AttemptRecovery --> RecoverySuccess{Recovery Success?}:::decision
+            RecoverySuccess -->|Yes| LogRecovery[Log Recovery<br/>- Action Taken<br/>- Time to Recover<br/>- Root Cause]:::database
+            RecoverySuccess -->|No| EscalateIssue[Escalate Issue<br/>- Page On-Call<br/>- Create Ticket<br/>- War Room]:::error
+
+            %% Alert Management
+            CreateIncident --> AlertRouter[Alert Router<br/>- Check Rules<br/>- Determine Priority<br/>- Select Channel]:::process
+            SLABreach --> AlertRouter
+            EscalateIssue --> AlertRouter
+            ManualIntervention --> AlertRouter
+
+            AlertRouter --> AlertPriority{Alert Priority}:::decision
+            AlertPriority -->|P1 Critical| CriticalAlert[Critical Alert<br/>- PagerDuty<br/>- Phone Call<br/>- SMS<br/>- All Stakeholders]:::error
+            AlertPriority -->|P2 High| HighAlert[High Priority Alert<br/>- Email<br/>- Slack<br/>- Teams<br/>- On-Call Team]:::notification
+            AlertPriority -->|P3 Medium| MediumAlert[Medium Alert<br/>- Email<br/>- Dashboard<br/>- Next Business Day]:::notification
+            AlertPriority -->|P4 Low| LowAlert[Low Priority<br/>- Log Only<br/>- Weekly Report]:::process
+
+            %% Capacity Planning
+            UpdateDashboard --> CapacityAnalysis[Capacity Analysis<br/>- Growth Trends<br/>- Resource Utilization<br/>- Forecast Demand]:::analytics
+            TriggerAutoScale --> CapacityAnalysis
+
+            CapacityAnalysis --> PredictCapacity[Predict Capacity Needs<br/>- Next Week<br/>- Next Month<br/>- Peak Seasons]:::process
+
+            PredictCapacity --> CapacityReport[Capacity Report<br/>- Recommendations<br/>- Cost Projections<br/>- Risk Assessment]:::report
+
+            %% Unified Dashboard
+            HealthDashboard --> UnifiedDashboard[Unified Dashboard<br/>- Real-time Status<br/>- Historical Trends<br/>- Predictions<br/>- Alerts]:::interface
+            LogRecovery --> UnifiedDashboard
+            SLAReport --> UnifiedDashboard
+            CapacityReport --> UnifiedDashboard
+            ContinueMonitoring --> UnifiedDashboard
+
+            %% End States
+            UnifiedDashboard --> End([Monitoring Active]):::startEnd
+            CriticalAlert --> End
+            HighAlert --> End
+            MediumAlert --> End
+            LowAlert --> End
+
+            %% Styling
+            classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+            classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+            classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+            classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+            classDef database fill:#777,stroke:#555,color:#fff
+            classDef analytics fill:#ff7f0e,stroke:#ff6600,color:#fff
+            classDef security fill:#e91e63,stroke:#c2185b,color:#fff
+            classDef monitoring fill:#17a2b8,stroke:#138496,color:#fff
+            classDef interface fill:#6c757d,stroke:#545b62,color:#fff
+            classDef notification fill:#ffc107,stroke:#ff9800,color:#000
+            classDef report fill:#20c997,stroke:#1ba47e,color:#fff`,
+
+
+            uml: `classDiagram
+    class AnalyticsEvent {
+        <<Entity>>
+        +Guid EventId
+        +string EventType
+        +string EntityType
+        +Guid EntityId
+        +Json EventData
+        +DateTime Timestamp
+        +string Source
+        +int Version
+        +PublishEvent()
+        +ValidateSchema()
+    }
+
+    class DataPipeline {
+        <<Service>>
+        +Guid PipelineId
+        +string PipelineName
+        +IngestData()
+        +TransformData()
+        +ValidateData()
+        +RouteToStorage()
+        +HandleBackpressure()
+        +MonitorThroughput()
+    }
+
+    class StreamProcessor {
+        <<Service>>
+        +ProcessStream()
+        +AggregateInWindow()
+        +DetectPatterns()
+        +ApplyFilters()
+        +HandleLateData()
+        +ManageCheckpoints()
+        +ScalePartitions()
+    }
+
+    class AnomalyDetector {
+        <<Service>>
+        +MLModel DetectionModel
+        +DetectAnomalies()
+        +TrainModel()
+        +SetThresholds()
+        +ClassifyAnomaly()
+        +GenerateAlerts()
+        +UpdateBaseline()
+        +ExplainAnomaly()
+    }
+
+    class KPIEngine {
+        <<Service>>
+        +DefineKPI()
+        +CalculateMetrics()
+        +TrackProgress()
+        +SetTargets()
+        +EvaluatePerformance()
+        +TriggerAlerts()
+        +GenerateTrends()
+    }
+
+    class KPIDefinition {
+        <<Entity>>
+        +Guid KPIId
+        +string Name
+        +string Formula
+        +decimal Target
+        +decimal Threshold
+        +TimeGranularity Granularity
+        +string BusinessUnit
+        +Calculate()
+        +IsTargetMet()
+    }
+
+    class Report {
+        <<Entity>>
+        +Guid ReportId
+        +string ReportName
+        +ReportType Type
+        +Json ReportDefinition
+        +string CreatedBy
+        +DateTime CreatedAt
+        +ReportStatus Status
+        +GenerateReport()
+        +ScheduleExecution()
+        +ExportReport()
+    }
+
+    class QueryBuilder {
+        <<Service>>
+        +BuildQuery()
+        +ValidateQuery()
+        +OptimizeQuery()
+        +EstimateExecutionTime()
+        +SetDataSource()
+        +ApplyFilters()
+        +AddAggregations()
+        +ExecuteQuery()
+    }
+
+    class ReportScheduler {
+        <<Service>>
+        +ScheduleReport()
+        +ExecuteScheduledJobs()
+        +ManageRecurrence()
+        +HandleFailures()
+        +DistributeReports()
+        +TrackDelivery()
+        +RetryFailed()
+    }
+
+    class Dashboard {
+        <<Entity>>
+        +Guid DashboardId
+        +string Name
+        +Json Layout
+        +DashboardVisibility Visibility
+        +string Owner
+        +DateTime LastUpdated
+        +AddWidget()
+        +UpdateLayout()
+        +Share()
+        +Clone()
+    }
+
+    class Widget {
+        <<Entity>>
+        +Guid WidgetId
+        +WidgetType Type
+        +Json Configuration
+        +string DataSource
+        +RefreshInterval Interval
+        +Json Filters
+        +RenderWidget()
+        +RefreshData()
+        +ApplyInteraction()
+    }
+
+    class DataWarehouse {
+        <<Infrastructure>>
+        +StoreData()
+        +CreateDataMart()
+        +ManagePartitions()
+        +OptimizeStorage()
+        +ArchiveOldData()
+        +BuildIndexes()
+        +ManageRetention()
+    }
+
+    class CustomerSegmentation {
+        <<Service>>
+        +SegmentCustomers()
+        +IdentifyClusters()
+        +AnalyzeBehavior()
+        +PredictSegmentShift()
+        +GeneratePersonas()
+        +TrackSegmentPerformance()
+        +UpdateSegments()
+    }
+
+    class LTVPredictor {
+        <<Service>>
+        +PredictLifetimeValue()
+        +AnalyzeRevenuePatterns()
+        +CalculateRetention()
+        +ModelCustomerJourney()
+        +IdentifyHighValueSegments()
+        +UpdatePredictions()
+        +ValidateAccuracy()
+    }
+
+    class ChurnAnalyzer {
+        <<Service>>
+        +PredictChurnRisk()
+        +IdentifyChurnSignals()
+        +CalculateChurnProbability()
+        +RecommendInterventions()
+        +TrackPreventionSuccess()
+        +UpdateChurnModel()
+        +GenerateRiskScores()
+    }
+
+    class MarketBasketAnalysis {
+        <<Service>>
+        +FindAssociations()
+        +CalculateSupport()
+        +CalculateConfidence()
+        +GenerateRules()
+        +IdentifyBundles()
+        +RecommendCrossSell()
+        +OptimizePlacement()
+    }
+
+    class PerformanceMonitor {
+        <<Service>>
+        +CollectMetrics()
+        +AggregatePerformanceData()
+        +DetectBottlenecks()
+        +PredictCapacityNeeds()
+        +GenerateHealthScore()
+        +TriggerAutoScaling()
+        +CreatePerformanceReport()
+    }
+
+    class SLATracker {
+        <<Service>>
+        +DefineSLA()
+        +MeasureCompliance()
+        +CalculatePenalties()
+        +GenerateComplianceReport()
+        +PredictSLABreach()
+        +SendAlerts()
+        +TrackHistoricalCompliance()
+    }
+
+    class AlertManager {
+        <<Service>>
+        +ConfigureAlerts()
+        +EvaluateConditions()
+        +RouteAlerts()
+        +EscalateAlerts()
+        +ManageSubscriptions()
+        +TrackAcknowledgment()
+        +GenerateAlertReport()
+    }
+
+    class Alert {
+        <<Entity>>
+        +Guid AlertId
+        +AlertType Type
+        +AlertSeverity Severity
+        +string Condition
+        +string Message
+        +DateTime TriggeredAt
+        +AlertStatus Status
+        +TriggerAlert()
+        +Acknowledge()
+        +Resolve()
+    }
+
+    class DataExporter {
+        <<Service>>
+        +ExportData()
+        +TransformFormat()
+        +CompressData()
+        +EncryptExport()
+        +ScheduleExports()
+        +TrackExportHistory()
+        +ValidateExport()
+    }
+
+    class SecurityManager {
+        <<Service>>
+        +ApplyRowLevelSecurity()
+        +ManageDataAccess()
+        +AuditDataAccess()
+        +EncryptSensitiveData()
+        +MaskPII()
+        +EnforceRetention()
+        +GenerateAccessReport()
+    }
+
+    class CacheManager {
+        <<Infrastructure>>
+        +CacheResults()
+        +InvalidateCache()
+        +OptimizeCacheStrategy()
+        +PreloadPopularData()
+        +ManageCacheSize()
+        +DistributeCache()
+        +MonitorHitRate()
+    }
+
+    class ETLJob {
+        <<Entity>>
+        +Guid JobId
+        +string JobName
+        +ETLJobType Type
+        +Json Configuration
+        +CronSchedule Schedule
+        +JobStatus Status
+        +Execute()
+        +Monitor()
+        +Retry()
+    }
+
+    %% Relationships
+    AnalyticsEvent "*" -- "1" DataPipeline : processed by
+    DataPipeline ..> StreamProcessor : feeds
+    StreamProcessor ..> AnomalyDetector : analyzes with
+    StreamProcessor ..> KPIEngine : updates
+    
+    KPIEngine "1" -- "*" KPIDefinition : manages
+    KPIEngine ..> AlertManager : triggers
+    
+    Report "*" -- "1" QueryBuilder : uses
+    Report "*" -- "1" ReportScheduler : scheduled by
+    ReportScheduler ..> DataExporter : exports via
+    
+    Dashboard "1" -- "*" Widget : contains
+    Widget "*" -- "1" DataWarehouse : queries
+    
+    DataPipeline ..> DataWarehouse : stores in
+    DataWarehouse "*" -- "1" SecurityManager : secured by
+    DataWarehouse "*" -- "1" CacheManager : optimized by
+    
+    CustomerSegmentation ..> DataWarehouse : analyzes
+    LTVPredictor ..> DataWarehouse : analyzes
+    ChurnAnalyzer ..> DataWarehouse : analyzes
+    MarketBasketAnalysis ..> DataWarehouse : analyzes
+    
+    PerformanceMonitor ..> AnalyticsEvent : generates
+    PerformanceMonitor ..> AlertManager : notifies
+    
+    SLATracker ..> KPIEngine : uses
+    SLATracker ..> AlertManager : triggers
+    
+    AlertManager "1" -- "*" Alert : manages
+    
+    DataWarehouse "*" -- "*" ETLJob : populated by
+    
+    SecurityManager ..> Report : secures
+    SecurityManager ..> Dashboard : secures
+    
+    ChurnAnalyzer ..> AlertManager : notifies
+    AnomalyDetector ..> AlertManager : triggers
+
+    %% Styling
+    style AnalyticsEvent fill:#e1f5fe,stroke:#01579b,stroke-width:3px
+    style Report fill:#e1f5fe,stroke:#01579b,stroke-width:3px
+    style Dashboard fill:#e1f5fe,stroke:#01579b,stroke-width:3px
+    style KPIDefinition fill:#e1f5fe,stroke:#01579b,stroke-width:3px
+    style Alert fill:#e1f5fe,stroke:#01579b,stroke-width:3px
+    
+    style DataPipeline fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style StreamProcessor fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style AnomalyDetector fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style KPIEngine fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style QueryBuilder fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style ReportScheduler fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style CustomerSegmentation fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style LTVPredictor fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style ChurnAnalyzer fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style MarketBasketAnalysis fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style PerformanceMonitor fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style SLATracker fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style AlertManager fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style DataExporter fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    
+    style Widget fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+    style ETLJob fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+    
+    style DataWarehouse fill:#ede7f6,stroke:#311b92,stroke-width:2px
+    style CacheManager fill:#ede7f6,stroke:#311b92,stroke-width:2px
+    style SecurityManager fill:#efebe9,stroke:#3e2723,stroke-width:2px`
+        };
+
+        // Function to render a specific diagram
+        async function renderDiagram(diagramId) {
+            const containerId = `${diagramId}-diagram`;
+            const errorId = `${diagramId}-error`;
+            const container = document.getElementById(containerId);
+            const errorContainer = document.getElementById(errorId);
+
+            // Clear previous content
+            container.innerHTML = '';
+            errorContainer.style.display = 'none';
+            errorContainer.innerHTML = '';
+
+            try {
+                // Create a unique ID for this render
+                const graphId = `mermaid-${diagramId}-${Date.now()}`;
+                const graphDefinition = diagrams[diagramId];
+
+                if (!graphDefinition) {
+                    throw new Error(`Diagram definition not found for ${diagramId}`);
+                }
+
+                // Render the diagram
+                const { svg } = await mermaid.render(graphId, graphDefinition);
+                container.innerHTML = svg;
+
+                // Add zoom capability
+                addZoomCapability(containerId);
+
+            } catch (error) {
+                console.error(`Error rendering ${diagramId}:`, error);
+                errorContainer.style.display = 'block';
+                errorContainer.innerHTML = `Error rendering diagram: ${error.message}`;
+            }
+        }
+
+        // Function to add zoom capability to diagrams
+        function addZoomCapability(containerId) {
+            const container = document.getElementById(containerId);
+            let scale = 1;
+
+            container.addEventListener('wheel', (e) => {
+                if (e.ctrlKey) {
+                    e.preventDefault();
+                    scale += e.deltaY > 0 ? -0.1 : 0.1;
+                    scale = Math.min(Math.max(0.5, scale), 2);
+                    const svg = container.querySelector('svg');
+                    if (svg) {
+                        svg.style.transform = `scale(${scale})`;
+                        svg.style.transformOrigin = 'center';
+                    }
+                }
+            });
+        }
+
+        // Function to show a specific diagram
+        async function showDiagram(id) {
+            // Remove active class from all containers and buttons
+            document.querySelectorAll('.diagram-container').forEach(d => {
+                d.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-button').forEach(b => {
+                b.classList.remove('active-button');
+            });
+
+            // Add active class to selected container and button
+            document.getElementById(id).classList.add('active');
+            event.target.classList.add('active-button');
+
+            // Render the selected diagram
+            await renderDiagram(id);
+        }
+
+        // Function to export diagram as image
+        function exportDiagram(diagramId) {
+            const svg = document.querySelector(`#${diagramId}-diagram svg`);
+            if (svg) {
+                const svgData = new XMLSerializer().serializeToString(svg);
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const img = new Image();
+
+                img.onload = function () {
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+                    const pngUrl = canvas.toDataURL('image/png');
+
+                    const downloadLink = document.createElement('a');
+                    downloadLink.href = pngUrl;
+                    downloadLink.download = `${diagramId}-diagram.png`;
+                    document.body.appendChild(downloadLink);
+                    downloadLink.click();
+                    document.body.removeChild(downloadLink);
+                };
+
+                img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
+            }
+        }
+
+        // Initial render of overview diagram
+        window.addEventListener('DOMContentLoaded', async () => {
+            await renderDiagram('overview');
+
+            // Add export buttons dynamically
+            document.querySelectorAll('.diagram-container').forEach(container => {
+                const exportBtn = document.createElement('button');
+                exportBtn.className = 'nav-button';
+                exportBtn.style.marginTop = '10px';
+                exportBtn.textContent = 'Export as Image';
+                exportBtn.onclick = () => exportDiagram(container.id);
+                container.appendChild(exportBtn);
+            });
+
+            // Add implementation code examples
+            addCodeExamples();
+        });
+
+        // Function to add code examples
+        function addCodeExamples() {
+            // Add collapsible code examples for each section
+            const codeExamples = {
+                'overview': `
+// AnalyticsService.cs - Main analytics service
+public class AnalyticsService : IAnalyticsService
+{
+            private readonly IEventCollector _eventCollector;
+            private readonly IMetricsProcessor _metricsProcessor;
+            private readonly IReportGenerator _reportGenerator;
+
+            public async Task CollectEvent(AnalyticsEvent analyticsEvent)
+            {
+                // Add timestamp and context
+                analyticsEvent.Timestamp = DateTime.UtcNow;
+                analyticsEvent.SessionId = GetCurrentSessionId();
+                analyticsEvent.UserId = GetCurrentUserId();
+
+                // Send to event collector
+                await _eventCollector.CollectAsync(analyticsEvent);
+
+                // Process real-time metrics if needed
+                if (analyticsEvent.RequiresRealTimeProcessing)
+                {
+                    await _metricsProcessor.ProcessRealTimeAsync(analyticsEvent);
+                }
+            }
+
+            public async Task<DashboardData> GetDashboardData(DashboardRequest request)
+            {
+                var data = new DashboardData();
+
+                // Parallel load of different metrics
+                var tasks = new List<Task>
+                {
+                    LoadRevenueMetrics(data, request),
+                    LoadBookingMetrics(data, request),
+                    LoadUserMetrics(data, request),
+                    LoadPerformanceMetrics(data, request)
+                };
+
+                await Task.WhenAll(tasks);
+
+                // Apply any post-processing
+                data.CalculateDerivedMetrics();
+
+                return data;
+            }
+}
+
+// Startup.cs - Configure analytics
+public void ConfigureServices(IServiceCollection services)
+{
+            // Application Insights
+            services.AddApplicationInsightsTelemetry(Configuration["ApplicationInsights:InstrumentationKey"]);
+
+            // Custom analytics services
+            services.AddSingleton<IEventCollector, EventHubCollector>();
+            services.AddScoped<IAnalyticsService, AnalyticsService>();
+            services.AddHostedService<MetricsProcessorService>();
+
+            // Configure Serilog
+            Log.Logger = new LoggerConfiguration()
+                .ReadFrom.Configuration(Configuration)
+                .Enrich.FromLogContext()
+                .WriteTo.Console()
+                .WriteTo.ApplicationInsights(TelemetryConfiguration.Active, TelemetryConverter.Traces)
+                .WriteTo.Elasticsearch(new ElasticsearchSinkOptions(new Uri(Configuration["ElasticSearch:Uri"]))
+                {
+                    AutoRegisterTemplate = true,
+                    IndexFormat = "cleansyncpro-{0:yyyy.MM.dd}"
+                })
+                .CreateLogger();
+}`,
+                'realtime': `
+// RealTimeAnalyticsHub.cs - SignalR hub for real-time analytics
+public class RealTimeAnalyticsHub : Hub
+{
+            private readonly IMetricsService _metricsService;
+            private readonly IConnectionManager _connectionManager;
+
+            public override async Task OnConnectedAsync()
+            {
+                // Add to dashboard viewers group
+                await Groups.AddToGroupAsync(Context.ConnectionId, "dashboard-viewers");
+
+                // Send initial data
+                var initialData = await _metricsService.GetCurrentMetrics();
+                await Clients.Caller.SendAsync("InitialData", initialData);
+
+                await base.OnConnectedAsync();
+            }
+
+            public async Task SubscribeToMetric(string metricName, int refreshInterval)
+            {
+                // Validate metric and interval
+                if (!IsValidMetric(metricName) || refreshInterval < 1000)
+                    return;
+
+                // Create subscription
+                var subscription = new MetricSubscription
+                {
+                    ConnectionId = Context.ConnectionId,
+                    MetricName = metricName,
+                    RefreshInterval = refreshInterval
+                };
+
+                await _connectionManager.AddSubscription(subscription);
+            }
+}
+
+// StreamProcessorService.cs - Process real-time events
+public class StreamProcessorService : BackgroundService
+{
+            private readonly IEventHubProcessor _eventHubProcessor;
+            private readonly IHubContext<RealTimeAnalyticsHub> _hubContext;
+
+            protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+            {
+                await _eventHubProcessor.StartProcessingAsync(async (events) =>
+                {
+                    var metrics = new Dictionary<string, object>();
+
+                    foreach (var eventData in events)
+                    {
+                        // Deserialize event
+                        var analyticsEvent = JsonSerializer.Deserialize<AnalyticsEvent>(eventData.Body);
+
+                        // Update metrics based on event type
+                        switch (analyticsEvent.EventType)
+                        {
+                            case "booking.created":
+                                IncrementMetric(metrics, "bookings.count");
+                                AddToMetric(metrics, "bookings.revenue", analyticsEvent.Properties["amount"]);
+                                break;
+
+                            case "payment.completed":
+                                IncrementMetric(metrics, "payments.successful");
+                                                        AddToMetric(metrics, "revenue.total", analyticsEvent.Properties["amount"]);
+                                break;
+
+                            case "user.login":
+                                IncrementMetric(metrics, "users.active");
+                                break;
+                        }
+
+                        // Check for anomalies
+                        await CheckForAnomalies(analyticsEvent);
+                    }
+
+                    // Broadcast updates to dashboard
+                    await _hubContext.Clients.Group("dashboard-viewers")
+                        .SendAsync("MetricsUpdate", metrics);
+                }, stoppingToken);
+            }
+
+            private async Task CheckForAnomalies(AnalyticsEvent analyticsEvent)
+            {
+                // Simple anomaly detection
+                if (analyticsEvent.EventType == "payment.failed")
+                {
+                    var failureRate = await CalculateFailureRate();
+                    if (failureRate > 0.1) // 10% threshold
+                    {
+                        await _hubContext.Clients.Group("dashboard-viewers")
+                            .SendAsync("AnomalyDetected", new
+                            {
+                                Type = "HighPaymentFailureRate",
+                                Rate = failureRate,
+                                Severity = "High"
+                            });
+                    }
+                }
+            }
+}`,
+                'reporting': `
+// ReportGeneratorService.cs - Advanced report generation
+public class ReportGeneratorService : IReportGeneratorService
+{
+            private readonly IReportRepository _reportRepository;
+            private readonly IDataWarehouseService _dataWarehouse;
+            private readonly ITemplateEngine _templateEngine;
+
+            public async Task<Report> GenerateReport(ReportRequest request)
+            {
+                // Load report template
+                var template = await _reportRepository.GetTemplate(request.TemplateId);
+
+                // Build query based on parameters
+                var queryBuilder = new ReportQueryBuilder()
+                    .WithDateRange(request.StartDate, request.EndDate)
+                    .WithFilters(request.Filters)
+                    .WithGrouping(request.GroupBy)
+                    .WithAggregations(request.Aggregations);
+
+                // Execute query with caching
+                var cacheKey = queryBuilder.GetCacheKey();
+                var data = await _cache.GetOrCreateAsync(cacheKey, async entry =>
+                {
+                    entry.SlidingExpiration = TimeSpan.FromMinutes(15);
+                    return await _dataWarehouse.ExecuteQuery(queryBuilder.Build());
+                });
+
+                // Generate report in requested format
+                var report = request.Format switch
+                {
+                    ReportFormat.PDF => await GeneratePDF(template, data),
+                    ReportFormat.Excel => await GenerateExcel(template, data),
+                    ReportFormat.HTML => await GenerateHTML(template, data),
+                    _ => throw new NotSupportedException($"Format {request.Format} not supported")
+                };
+
+                // Store report
+                await _reportRepository.StoreReport(report);
+
+                return report;
+            }
+
+            private async Task<Report> GenerateExcel(ReportTemplate template, DataSet data)
+            {
+                using var workbook = new XLWorkbook();
+
+                // Create summary sheet
+                var summarySheet = workbook.Worksheets.Add("Summary");
+                AddSummaryData(summarySheet, data);
+
+                // Create detail sheets
+                foreach (var table in data.Tables)
+                {
+                    var worksheet = workbook.Worksheets.Add(table.TableName);
+                    worksheet.Cell(1, 1).InsertTable(table);
+
+                    // Apply formatting
+                    worksheet.Columns().AdjustToContents();
+                    worksheet.Row(1).Style.Font.Bold = true;
+                    worksheet.Row(1).Style.Fill.BackgroundColor = XLColor.LightBlue;
+                }
+
+                // Add charts if configured
+                if (template.IncludeCharts)
+                {
+                    AddExcelCharts(workbook, data);
+                }
+
+                // Save to stream
+                using var stream = new MemoryStream();
+                workbook.SaveAs(stream);
+
+                return new Report
+                {
+                    Content = stream.ToArray(),
+                    Format = ReportFormat.Excel,
+                    FileName = $"{template.Name}_{DateTime.Now:yyyyMMdd}.xlsx"
+                };
+            }
+}
+
+// ScheduledReportJob.cs - Handle scheduled reports
+public class ScheduledReportJob : IScheduledReportJob
+{
+            private readonly IReportGeneratorService _reportGenerator;
+            private readonly IEmailService _emailService;
+
+            public async Task Execute(ScheduledReport schedule)
+            {
+                try
+                {
+                    // Generate report
+                    var report = await _reportGenerator.GenerateReport(new ReportRequest
+                    {
+                        TemplateId = schedule.TemplateId,
+                        StartDate = GetReportStartDate(schedule),
+                        EndDate = GetReportEndDate(schedule),
+                        Format = schedule.Format,
+                        Parameters = schedule.Parameters
+                    });
+
+                    // Distribute report
+                    foreach (var recipient in schedule.Recipients)
+                    {
+                        await _emailService.SendEmailAsync(new EmailMessage
+                        {
+                            To = recipient.Email,
+                            Subject = $"{schedule.Name} - {DateTime.Now:yyyy-MM-dd}",
+                            Body = "Please find attached the scheduled report.",
+                            Attachments = new[] { report.ToAttachment() }
+                        });
+                    }
+
+                    // Log successful execution
+                    await LogScheduledReportExecution(schedule, true);
+                }
+                catch (Exception ex)
+                {
+                    await LogScheduledReportExecution(schedule, false, ex);
+                    throw;
+                }
+            }
+}`,
+                'business': `
+// BusinessIntelligenceService.cs - ML-powered BI
+public class BusinessIntelligenceService : IBusinessIntelligenceService
+{
+            private readonly MLContext _mlContext;
+            private readonly IDataPreparationService _dataPrep;
+
+            public async Task<CustomerSegmentation> SegmentCustomers()
+            {
+                // Load and prepare data
+                var customerData = await _dataPrep.PrepareCustomerData();
+
+                // Feature engineering
+                var pipeline = _mlContext.Transforms.Concatenate("Features",
+                        "RecencyDays", "Frequency", "MonetaryValue", "AvgServiceRating",
+                        "TotalBookings", "CancellationRate", "PreferredServiceType")
+                    .Append(_mlContext.Clustering.Trainers.KMeans("Features", numberOfClusters: 4));
+
+                // Train model
+                var model = pipeline.Fit(customerData);
+
+                // Predict clusters
+                var predictions = model.Transform(customerData);
+
+                // Analyze segments
+                var segments = AnalyzeSegments(predictions);
+
+                return new CustomerSegmentation
+                {
+                    Segments = segments,
+                    Model = model,
+                    GeneratedAt = DateTime.UtcNow
+                };
+            }
+
+            public async Task<ChurnPrediction> PredictChurn()
+            {
+                // Load training data
+                var trainingData = await LoadChurnTrainingData();
+
+                // ML.NET AutoML for best model selection
+                var experimentSettings = new BinaryExperimentSettings
+                {
+                    MaxExperimentTimeInSeconds = 300,
+                    OptimizingMetric = BinaryClassificationMetric.AreaUnderRocCurve
+                };
+
+                var experiment = _mlContext.Auto()
+                    .CreateBinaryClassificationExperiment(experimentSettings);
+
+                var result = experiment.Execute(trainingData, "Churned");
+
+                // Get best model
+                var bestModel = result.BestRun.Model;
+
+                // Score all active customers
+                var activeCustomers = await _dataPrep.GetActiveCustomers();
+                var predictions = bestModel.Transform(activeCustomers);
+
+                // Extract high-risk customers
+                var highRiskCustomers = _mlContext.Data
+                    .CreateEnumerable<ChurnPredictionResult>(predictions, false)
+                    .Where(p => p.Probability > 0.7)
+                    .OrderByDescending(p => p.Probability)
+                    .ToList();
+
+                return new ChurnPrediction
+                {
+                    HighRiskCustomers = highRiskCustomers,
+                    ModelMetrics = result.BestRun.ValidationMetrics,
+                    GeneratedAt = DateTime.UtcNow
+                };
+            }
+
+            public async Task<DemandForecast> ForecastDemand(int daysAhead)
+            {
+                // Load historical booking data
+                var historicalData = await LoadHistoricalBookings();
+
+                // Time series analysis using ML.NET
+                var pipeline = _mlContext.Forecasting.ForecastBySsa(
+                    outputColumnName: "ForecastedBookings",
+                    inputColumnName: "TotalBookings",
+                    windowSize: 7,
+                    seriesLength: 30,
+                    trainSize: historicalData.Count(),
+                    horizon: daysAhead);
+
+                var model = pipeline.Fit(historicalData);
+
+                // Generate forecast
+                var forecastEngine = model.CreateTimeSeriesEngine<BookingData, BookingForecast>(_mlContext);
+                var forecast = forecastEngine.Predict();
+
+                return new DemandForecast
+                {
+                    ForecastedDemand = forecast.ForecastedBookings,
+                    ConfidenceIntervals = forecast.ConfidenceIntervals,
+                    RecommendedCapacity = CalculateRequiredCapacity(forecast)
+                };
+            }
+}`,
+                'monitoring': `
+// SystemMonitoringService.cs - Comprehensive monitoring
+public class SystemMonitoringService : ISystemMonitoringService
+{
+            private readonly IHealthCheckService _healthCheckService;
+            private readonly IMetricsCollector _metricsCollector;
+            private readonly IAlertingService _alertingService;
+
+            public async Task<SystemHealth> CheckSystemHealth()
+            {
+                var health = new SystemHealth();
+
+                // Run all health checks in parallel
+                var healthCheckTasks = new Dictionary<string, Task<HealthCheckResult>>
+                {
+                    ["Database"] = CheckDatabaseHealth(),
+                    ["Redis"] = CheckRedisHealth(),
+                    ["PaymentGateway"] = CheckPaymentGatewayHealth(),
+                    ["EmailService"] = CheckEmailServiceHealth(),
+                    ["StorageAccount"] = CheckStorageHealth()
+                };
+
+                await Task.WhenAll(healthCheckTasks.Values);
+
+                // Collect results
+                foreach (var kvp in healthCheckTasks)
+                {
+                    var result = await kvp.Value;
+                    health.Services[kvp.Key] = result;
+
+                    if (result.Status != HealthStatus.Healthy)
+                    {
+                        await HandleUnhealthyService(kvp.Key, result);
+                    }
+                }
+
+                // Calculate overall health
+                health.OverallStatus = CalculateOverallHealth(health.Services);
+                health.Timestamp = DateTime.UtcNow;
+
+                return health;
+            }
+
+            public async Task MonitorPerformance()
+            {
+                // Collect performance metrics
+                var metrics = new PerformanceMetrics
+                {
+                    ResponseTime = await MeasureResponseTime(),
+                    Throughput = await MeasureThroughput(),
+                    ErrorRate = await CalculateErrorRate(),
+                    ResourceUsage = await GetResourceUsage()
+                };
+
+                // Check against SLA thresholds
+                var slaViolations = CheckSLACompliance(metrics);
+
+                if (slaViolations.Any())
+                {
+                    await _alertingService.SendAlert(new Alert
+                    {
+                        Type = AlertType.SLAViolation,
+                        Severity = AlertSeverity.High,
+                        Message = $"SLA violations detected: {string.Join(", ", slaViolations)}",
+                        Metrics = metrics
+                    });
+                }
+
+                // Store metrics for trending
+                await _metricsCollector.StoreMetrics(metrics);
+            }
+}
+
+// Startup.cs - Configure monitoring
+public void ConfigureServices(IServiceCollection services)
+{
+            // Health checks
+            services.AddHealthChecks()
+                .AddSqlServer(Configuration.GetConnectionString("DefaultConnection"))
+                .AddRedis(Configuration.GetConnectionString("Redis"))
+                .AddUrlGroup(new Uri(Configuration["PaymentGateway:HealthEndpoint"]), "Payment Gateway")
+                .AddCheck<CustomHealthCheck>("custom-check");
+
+            // Add health check UI
+            services.AddHealthChecksUI(setup =>
+            {
+                setup.AddHealthCheckEndpoint("CleanSync Pro Health", "/health");
+                setup.SetEvaluationTimeInSeconds(30);
+                setup.SetMinimumSecondsBetweenFailureNotifications(60);
+            }).AddInMemoryStorage();
+}
+
+// Alert escalation configuration
+public class AlertEscalationPolicy
+{
+            public Dictionary<AlertSeverity, EscalationLevel[]> EscalationLevels = new()
+            {
+                [AlertSeverity.Critical] = new[]
+                {
+                    new EscalationLevel { Delay = TimeSpan.Zero, Channels = new[] { "PagerDuty", "SMS", "Phone" } },
+                    new EscalationLevel { Delay = TimeSpan.FromMinutes(5), Channels = new[] { "ManagerPhone" } }
+                },
+                [AlertSeverity.High] = new[]
+                {
+                    new EscalationLevel { Delay = TimeSpan.Zero, Channels = new[] { "Email", "Slack" } },
+                    new EscalationLevel { Delay = TimeSpan.FromMinutes(15), Channels = new[] { "PagerDuty" } }
+                }
+            };
+}`
+            };
+
+            // Add code example sections
+            Object.keys(codeExamples).forEach(key => {
+                const container = document.getElementById(key);
+                if (container) {
+                    const codeSection = document.createElement('div');
+                    codeSection.className = 'implementation-notes';
+                    codeSection.style.marginTop = '20px';
+                    codeSection.innerHTML = `
+                                <h4>Sample Implementation Code (C#/.NET):</h4>
+                                <pre><code>${codeExamples[key].trim()}</code></pre>
+                            `;
+                    container.appendChild(codeSection);
+                }
+            });
+
+            // Add database schema
+            const schemaSection = document.createElement('div');
+            schemaSection.className = 'implementation-notes';
+            schemaSection.innerHTML = `
+                        <h3>Database Schema for Analytics Module</h3>
+                        <pre>
+-- Analytics Data Warehouse Tables (Star Schema)
+
+-- Fact Tables
+CREATE TABLE FactBookings (
+            BookingKey BIGINT IDENTITY PRIMARY KEY,
+            DateKey INT NOT NULL,
+            TimeKey INT NOT NULL,
+            CustomerKey INT NOT NULL,
+            WorkerKey INT NOT NULL,
+            ServiceKey INT NOT NULL,
+            LocationKey INT NOT NULL,
+            BookingAmount DECIMAL(10,2),
+            Duration INT,
+            Status NVARCHAR(50),
+            CreatedDate DATETIME2,
+            INDEX IX_DateKey (DateKey),
+            INDEX IX_CustomerKey (CustomerKey)
+);
+
+CREATE TABLE FactPayments (
+            PaymentKey BIGINT IDENTITY PRIMARY KEY,
+            DateKey INT NOT NULL,
+            CustomerKey INT NOT NULL,
+            BookingKey BIGINT,
+            Amount DECIMAL(10,2),
+            PaymentMethod NVARCHAR(50),
+            Status NVARCHAR(50),
+            ProcessingFee DECIMAL(10,2),
+            CreatedDate DATETIME2
+);
+
+-- Dimension Tables
+CREATE TABLE DimDate (
+            DateKey INT PRIMARY KEY,
+            Date DATE,
+            Year INT,
+            Quarter INT,
+            Month INT,
+            Week INT,
+            DayOfWeek INT,
+            DayName NVARCHAR(20),
+            IsWeekend BIT,
+            IsHoliday BIT
+);
+
+CREATE TABLE DimCustomer (
+            CustomerKey INT IDENTITY PRIMARY KEY,
+            CustomerId NVARCHAR(450),
+            CustomerName NVARCHAR(100),
+            SegmentName NVARCHAR(50),
+            JoinDate DATE,
+            LifetimeValue DECIMAL(10,2),
+            ChurnRisk FLOAT,
+            LastUpdated DATETIME2
+);
+
+CREATE TABLE DimWorker (
+            WorkerKey INT IDENTITY PRIMARY KEY,
+            WorkerId NVARCHAR(450),
+            WorkerName NVARCHAR(100),
+            Tier NVARCHAR(50),
+            Rating DECIMAL(3,2),
+            TotalJobs INT,
+            JoinDate DATE,
+            LastUpdated DATETIME2
+);
+
+-- Real-time Metrics Tables
+CREATE TABLE MetricsRealTime (
+            Id UNIQUEIDENTIFIER PRIMARY KEY,
+            MetricName NVARCHAR(100),
+            MetricValue FLOAT,
+            Timestamp DATETIME2,
+            Tags NVARCHAR(MAX), -- JSON
+            INDEX IX_MetricName_Timestamp (MetricName, Timestamp)
+);
+
+CREATE TABLE SystemHealthChecks (
+            Id UNIQUEIDENTIFIER PRIMARY KEY,
+            ServiceName NVARCHAR(100),
+            Status NVARCHAR(50),
+            ResponseTime INT,
+            ErrorMessage NVARCHAR(MAX),
+            CheckedAt DATETIME2,
+            INDEX IX_CheckedAt (CheckedAt)
+);
+
+-- Reporting Tables
+CREATE TABLE ScheduledReports (
+            Id INT IDENTITY PRIMARY KEY,
+            ReportName NVARCHAR(200),
+            TemplateId INT,
+            Schedule NVARCHAR(100), -- Cron expression
+            Recipients NVARCHAR(MAX), -- JSON array
+            Parameters NVARCHAR(MAX), -- JSON
+            IsActive BIT,
+            LastRun DATETIME2,
+            NextRun DATETIME2
+);
+
+CREATE TABLE ReportExecutionLog (
+            Id BIGINT IDENTITY PRIMARY KEY,
+            ReportId INT,
+            ExecutedAt DATETIME2,
+            Status NVARCHAR(50),
+            Duration INT, -- milliseconds
+            RecordCount INT,
+            ErrorMessage NVARCHAR(MAX),
+            INDEX IX_ReportId_ExecutedAt (ReportId, ExecutedAt)
+);
+                        </pre>
+                    `;
+            document.querySelector('.metrics-section').after(schemaSection);
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey) {
+                switch (e.key) {
+                    case '1': showDiagram('overview'); break;
+                    case '2': showDiagram('realtime'); break;
+                    case '3': showDiagram('reporting'); break;
+                    case '4': showDiagram('business'); break;
+                    case '5': showDiagram('monitoring'); break;
+                    case '6': showDiagram('uml'); break;
+                }
+            }
+        });
+
+        // Add implementation tips
+        const implementationTips = {
+            'overview': [
+                'Start with basic metrics collection using Application Insights',
+                'Use a time-series database for real-time metrics (InfluxDB or TimescaleDB)',
+                'Implement ETL pipelines with Azure Data Factory or custom services',
+                'Consider using a data warehouse for historical analytics',
+                'Cache frequently accessed reports and dashboards'
+            ],
+            'realtime': [
+                'Use SignalR for pushing real-time updates to dashboards',
+                'Implement event sourcing for capturing all system events',
+                'Consider Azure Event Hubs or Kafka for high-volume event streaming',
+                'Use sliding windows for real-time aggregations',
+                'Implement circuit breakers for handling downstream failures'
+            ],
+            'reporting': [
+                'Use report templates for consistent formatting',
+                'Implement report caching with smart invalidation',
+                'Support multiple export formats (PDF, Excel, CSV)',
+                'Add report scheduling with Hangfire or Quartz.NET',
+                'Consider using FastReport or Telerik Reporting for complex reports'
+            ],
+            'business': [
+                'Start with simple RFM (Recency, Frequency, Monetary) analysis',
+                'Use ML.NET for building predictive models',
+                'Implement A/B testing framework for validating predictions',
+                'Store model versions for reproducibility',
+                'Monitor model performance and retrain periodically'
+            ],
+            'monitoring': [
+                'Implement comprehensive health checks for all dependencies',
+                'Use structured logging with correlation IDs',
+                'Set up alerts with proper escalation policies',
+                'Monitor both technical and business KPIs',
+                'Implement SLA tracking and reporting'
+            ]
+        };
+
+        // Add tips to each diagram container
+        Object.keys(implementationTips).forEach(key => {
+            const container = document.getElementById(key);
+            if (container) {
+                const tipsSection = document.createElement('div');
+                tipsSection.className = 'library-section';
+                tipsSection.style.marginTop = '15px';
+                tipsSection.innerHTML = `
+                            <h4>💡 Implementation Tips:</h4>
+                            <ul>
+                                ${implementationTips[key].map(tip => `<li>${tip}</li>`).join('')}
+                            </ul>
+                        `;
+                container.appendChild(tipsSection);
+            }
+        });
+
+        // Add help tooltip
+        const helpTooltip = document.createElement('div');
+        helpTooltip.style.position = 'fixed';
+        helpTooltip.style.bottom = '20px';
+        helpTooltip.style.right = '20px';
+        helpTooltip.style.background = '#333';
+        helpTooltip.style.color = '#fff';
+        helpTooltip.style.padding = '10px';
+        helpTooltip.style.borderRadius = '5px';
+        helpTooltip.style.fontSize = '12px';
+        helpTooltip.innerHTML = 'Tip: Use Ctrl+Scroll to zoom, Ctrl+1-5 for quick navigation';
+        document.body.appendChild(helpTooltip);
+
+        // Hide tooltip after 5 seconds
+        setTimeout(() => {
+            helpTooltip.style.display = 'none';
+        }, 5000);
+
+        // Add KPI definitions
+        const kpiSection = document.createElement('div');
+        kpiSection.className = 'metrics-section';
+        kpiSection.innerHTML = `
+                    <h3>📊 Key Performance Indicators (KPIs) to Implement:</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <h4>Business KPIs:</h4>
+                            <ul>
+                                <li><strong>MRR/ARR:</strong> Monthly/Annual Recurring Revenue</li>
+                                <li><strong>Churn Rate:</strong> % of customers lost per month</li>
+                                <li><strong>LTV:</strong> Customer Lifetime Value</li>
+                                <li><strong>CAC:</strong> Customer Acquisition Cost</li>
+                                <li><strong>NPS:</strong> Net Promoter Score</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Operational KPIs:</h4>
+                            <ul>
+                                <li><strong>Booking Completion Rate:</strong> Successful vs attempted</li>
+                                <li><strong>Average Response Time:</strong> API performance</li>
+                                <li><strong>Worker Utilization:</strong> Active time percentage</li>
+                                <li><strong>Service Quality Score:</strong> Based on ratings</li>
+                                <li><strong>System Uptime:</strong> Availability percentage</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+        schemaSection.after(kpiSection);
+
+        // Add alert configuration example
+        const alertSection = document.createElement('div');
+        alertSection.className = 'implementation-notes';
+        alertSection.innerHTML = `
+                    <h3>Alert Configuration Example:</h3>
+                    <pre>
+// appsettings.json - Alert thresholds
+{
+          "Monitoring": {
+            "Alerts": {
+              "ResponseTime": {
+                "Warning": 1000,  // ms
+                "Critical": 2000
+              },
+              "ErrorRate": {
+                "Warning": 0.05,  // 5%
+                "Critical": 0.10  // 10%
+              },
+              "PaymentFailureRate": {
+                "Warning": 0.03,  // 3%
+                "Critical": 0.05  // 5%
+              },
+              "SystemResources": {
+                "CPU": {
+                  "Warning": 70,  // %
+                  "Critical": 90
+                },
+                "Memory": {
+                  "Warning": 80,  // %
+                  "Critical": 95
+                }
+              }
+            }
+          }
+}
+                    </pre>
+                `;
+        kpiSection.after(alertSection);
+    </script>
+</body>
+</html>

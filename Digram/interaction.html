@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mermaid.js Graph Example</title>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10~/Dashboard/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({
+        startOnLoad: true
+      });
+    </script>
+</head>
+<body>
+    <div class="mermaid">
+        graph TB
+    subgraph "Client Applications"
+        WebApp[Web Application]
+        MobileApp[Mobile App]
+    end
+    
+    subgraph "API Gateway Layer"
+        Gateway[API Gateway<br/>Port: 5000]
+    end
+    
+    subgraph "Microservices Layer"
+        subgraph "Identity Service"
+            IdentityAPI[Identity API<br/>Port: 5001]
+            IdentityDB[(Identity DB)]
+        end
+        
+        subgraph "Worker Service"
+            WorkerAPI[Worker API<br/>Port: 5002]
+            WorkerDB[(Worker DB)]
+        end
+        
+        subgraph "Booking Service"
+            BookingAPI[Booking API<br/>Port: 5003]
+            BookingDB[(Booking DB)]
+        end
+        
+        subgraph "Analytics Service"
+            AnalyticsAPI[Analytics API<br/>Port: 5005]
+            AnalyticsDB[(Analytics DB)]
+        end
+    end
+    
+    subgraph "Infrastructure"
+        EventBus[RabbitMQ<br/>Event Bus]
+        Redis[Redis Cache]
+    end
+    
+    WebApp --> Gateway
+    MobileApp --> Gateway
+    
+    Gateway --> IdentityAPI
+    Gateway --> WorkerAPI
+    Gateway --> BookingAPI
+    Gateway --> AnalyticsAPI
+    
+    IdentityAPI --> IdentityDB
+    WorkerAPI --> WorkerDB
+    BookingAPI --> BookingDB
+    AnalyticsAPI --> AnalyticsDB
+    
+    IdentityAPI -.-> EventBus
+    WorkerAPI -.-> EventBus
+    BookingAPI -.-> EventBus
+    AnalyticsAPI -.-> EventBus
+    
+    WorkerAPI --> IdentityAPI
+    BookingAPI --> WorkerAPI
+    BookingAPI --> IdentityAPI
+    
+    IdentityAPI --> Redis
+    WorkerAPI --> Redis
+    </div>
+</body>
+</html>

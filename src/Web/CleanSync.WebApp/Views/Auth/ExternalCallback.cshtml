@@ -1,0 +1,51 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redirecting...</title>
+</head>
+<body>
+    <p>Logging you in...</p>
+
+    <script>
+        function setCookie(name, value, days = 1) {
+            let expires = "";
+            if (days) {
+                const date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = `${name}=${value || ""}${expires}; path=/; SameSite=Lax`;
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get("token");
+        const role = urlParams.get("role");
+
+        if (!token || !role) {
+            alert("Google sign-in was cancelled or failed.");
+            window.location.href = "/account/login";
+        } else {
+            // Store with correct cookie name to match Program.cs
+            setCookie('accessToken', token, 1);  // ✅ Use 'accessToken' not 'authToken'
+            setCookie('userType', role, 1);
+            sessionStorage.setItem("accessToken", token);
+            sessionStorage.setItem("userType", role);
+
+            // Force a small delay to ensure cookies are set
+            setTimeout(function() {
+                if (role.toLowerCase() === "customer") {
+                    window.location.href = "/customer/dashboard";
+                } else if (role.toLowerCase() === "worker") {
+                    window.location.href = "/worker/dashboard";
+                } else {
+                    window.location.href = "/";
+                }
+            }, 100);
+        }
+    </script>
+</body>
+</html>

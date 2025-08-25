@@ -1,0 +1,29 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+@await Html.PartialAsync("_Head")
+<body>
+
+    @* ---------------- Header ---------------- *@
+    @await Html.PartialAsync("_headerServices")
+
+    @* ---------------- Main Content ---------------- *@
+    <main role="main" class="custom-cursor">
+
+        <div class="custom-cursor__cursor"></div>
+        <div class="custom-cursor__cursor-two"></div>
+        @RenderBody()
+        @await Html.PartialAsync("_Footer")
+    </main>
+
+    @* ---------------- Footer ---------------- *@
+
+
+    @* ---------------- Scripts ---------------- *@
+    @await Html.PartialAsync("_Scripts")
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

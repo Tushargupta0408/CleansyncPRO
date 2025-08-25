@@ -1,0 +1,2139 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment & Subscription System - Complete Flow</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10~/Dashboard/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        h2 {
+            color: #555;
+            border-bottom: 2px solid #FF5722;
+            padding-bottom: 10px;
+        }
+
+        .navigation {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .nav-button {
+            padding: 10px 20px;
+            margin: 5px;
+            background: #FF5722;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+            .nav-button:hover {
+                background: #E64A19;
+            }
+
+            .nav-button.active-button {
+                background: #D84315;
+            }
+
+        .diagram-container {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            min-height: 400px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .connection-legend {
+            background: #fffde7;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid #f9a825;
+        }
+
+        .connection-info {
+            background: #e3f2fd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #2196F3;
+        }
+
+        .implementation-notes {
+            background: #e8f5e9;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #4caf50;
+        }
+
+        .library-section {
+            background: #f3e5f5;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #ab47bc;
+        }
+
+        .security-warning {
+            background: #ffebee;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #ef5350;
+            color: #c62828;
+        }
+
+        .mermaid-container {
+            text-align: center;
+            overflow-x: auto;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .error-message {
+            color: red;
+            display: none;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin: 5px 0;
+        }
+
+        pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+
+        .pci-compliance {
+            background: #fff3cd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #ffc107;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <h1>Payment & Subscription Management System</h1>
+    <p class="subtitle">Enterprise-Grade Financial Processing for CleanSync Pro</p>
+
+    <div class="navigation">
+        <button class="nav-button active-button" onclick="showDiagram('overview')">System Overview</button>
+        <button class="nav-button" onclick="showDiagram('transaction')">Transaction Processing</button>
+        <button class="nav-button" onclick="showDiagram('subscription')">Subscription Management</button>
+        <button class="nav-button" onclick="showDiagram('risk')">Risk & Fraud Detection</button>
+        <button class="nav-button" onclick="showDiagram('reporting')">Financial Reporting</button>
+        <button class="nav-button" onclick="showDiagram('uml')">UML Class Diagram</button>
+    </div>
+
+    <div class="connection-legend">
+        <h3>🔗 Module Integration Points:</h3>
+        <p><strong>💳 Payment Processing</strong> | <strong>🔄 Subscriptions</strong> | <strong>🛡️ Risk Management</strong> | <strong>📊 Reporting</strong> | <strong>🔵 Authentication Flow</strong> | <strong>🟢 Success Path</strong> | <strong>🔴 Security Alert</strong> | <strong>🟣 API Integration</strong></p>
+        <p>This module integrates with: Booking Engine, Worker Management, Identity System, and Analytics</p>
+    </div>
+
+    <div class="pci-compliance">
+        <h3>🔒 PCI Compliance Notice:</h3>
+        <p><strong>Never store sensitive card data!</strong> Use tokenization from payment providers. Always use HTTPS. Implement proper access controls and audit logging.</p>
+    </div>
+
+    <!-- Overview Diagram -->
+    <div id="overview" class="diagram-container active">
+        <h2>Payment & Subscription System Overview</h2>
+        <div class="connection-info">
+            <strong>Core Components:</strong> Payment Processing, Subscription Management, Risk Detection, Financial Reporting
+        </div>
+        <div class="implementation-notes">
+            <strong>Implementation Order for Beginners:</strong>
+            <ol>
+                <li>Integrate Stripe SDK for basic payments</li>
+                <li>Implement payment method storage (tokenization)</li>
+                <li>Add basic subscription creation</li>
+                <li>Implement webhook handlers</li>
+                <li>Add refund functionality</li>
+                <li>Build reporting features</li>
+            </ol>
+        </div>
+        <div class="library-section">
+            <strong>🛠️ Essential Payment Libraries:</strong>
+            <ul>
+                <li><strong>Stripe.NET</strong> - Primary payment processor SDK</li>
+                <li><strong>Braintree.NET</strong> - Alternative payment gateway</li>
+                <li><strong>PayPal SDK</strong> - PayPal integration</li>
+                <li><strong>FluentValidation</strong> - Input validation</li>
+                <li><strong>Hangfire</strong> - Recurring billing jobs</li>
+                <li><strong>Polly</strong> - Retry policies for payment failures</li>
+            </ul>
+        </div>
+        <div class="error-message" id="overview-error"></div>
+        <div id="overview-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- Transaction Processing Diagram -->
+    <div id="transaction" class="diagram-container">
+        <h2>Financial Transaction Processing</h2>
+        <div class="connection-info">
+            <strong>Features:</strong> Split Payments, Authorization Holds, Multi-Currency, Tax Handling
+        </div>
+        <div class="implementation-notes">
+            <strong>Payment Flow Steps:</strong>
+            <ul>
+                <li>Validate payment method (tokenized card)</li>
+                <li>Calculate final amount with taxes</li>
+                <li>Create idempotent payment intent</li>
+                <li>Process payment with retry logic</li>
+                <li>Handle webhooks for async confirmation</li>
+            </ul>
+        </div>
+        <div class="security-warning">
+            <strong>⚠️ Security Requirements:</strong>
+            <ul>
+                <li>Use tokenization - never store raw card numbers</li>
+                <li>Implement 3D Secure for high-risk transactions</li>
+                <li>Log all payment attempts for audit</li>
+                <li>Use idempotency keys to prevent duplicate charges</li>
+            </ul>
+        </div>
+        <div class="error-message" id="transaction-error"></div>
+        <div id="transaction-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- Subscription Management Diagram -->
+    <div id="subscription" class="diagram-container">
+        <h2>Subscription Management System</h2>
+        <div class="connection-info">
+            <strong>Features:</strong> Recurring Billing, Prorated Charges, Usage Metering, Dunning Process
+        </div>
+        <div class="implementation-notes">
+            <strong>Subscription Components:</strong>
+            <ul>
+                <li>Plans table: Define subscription tiers</li>
+                <li>Subscriptions table: Track active subscriptions</li>
+                <li>Usage tracking: Monitor service consumption</li>
+                <li>Invoice generation: Automated monthly billing</li>
+                <li>Dunning emails: Failed payment recovery</li>
+            </ul>
+        </div>
+        <div class="library-section">
+            <strong>🛠️ Subscription Libraries:</strong>
+            <ul>
+                <li><strong>Stripe Billing</strong> - Subscription management</li>
+                <li><strong>Hangfire</strong> - Scheduled billing jobs</li>
+                <li><strong>RazorLight</strong> - Invoice template generation</li>
+                <li><strong>SendGrid</strong> - Billing notifications</li>
+            </ul>
+        </div>
+        <div class="error-message" id="subscription-error"></div>
+        <div id="subscription-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- Risk Management Diagram -->
+    <div id="risk" class="diagram-container">
+        <h2>Risk Management & Fraud Detection</h2>
+        <div class="connection-info">
+            <strong>Features:</strong> Fraud Scoring, Velocity Checks, Dispute Handling, Chargeback Prevention
+        </div>
+        <div class="implementation-notes">
+            <strong>Risk Factors to Monitor:</strong>
+            <ul>
+                <li>Multiple failed payment attempts</li>
+                <li>Unusual transaction amounts</li>
+                <li>Rapid succession of bookings</li>
+                <li>Mismatched billing/service addresses</li>
+                <li>New customer with high-value transactions</li>
+            </ul>
+        </div>
+        <div class="library-section">
+            <strong>🛠️ Risk Management Tools:</strong>
+            <ul>
+                <li><strong>Stripe Radar</strong> - Built-in fraud detection</li>
+                <li><strong>ML.NET</strong> - Custom fraud models</li>
+                <li><strong>MaxMind</strong> - IP geolocation verification</li>
+                <li><strong>Serilog</strong> - Audit trail logging</li>
+            </ul>
+        </div>
+        <div class="error-message" id="risk-error"></div>
+        <div id="risk-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- Financial Reporting Diagram -->
+    <div id="reporting" class="diagram-container">
+        <h2>Financial Reporting & Reconciliation</h2>
+        <div class="connection-info">
+            <strong>Features:</strong> Daily Reconciliation, Tax Reporting, Cash Flow Analysis, Audit Trails
+        </div>
+        <div class="implementation-notes">
+            <strong>Report Types:</strong>
+            <ul>
+                <li>Daily transaction summary</li>
+                <li>Monthly revenue reports</li>
+                <li>Tax jurisdiction breakdowns</li>
+                <li>Worker payout summaries</li>
+                <li>Dispute and refund reports</li>
+            </ul>
+        </div>
+        <div class="library-section">
+            <strong>🛠️ Reporting Libraries:</strong>
+            <ul>
+                <li><strong>ClosedXML</strong> - Excel report generation</li>
+                <li><strong>iTextSharp</strong> - PDF report creation</li>
+                <li><strong>Quartz.NET</strong> - Scheduled report jobs</li>
+                <li><strong>ChartJS</strong> - Financial dashboards</li>
+            </ul>
+        </div>
+        <div class="error-message" id="reporting-error"></div>
+        <div id="reporting-diagram" class="mermaid-container"></div>
+    </div>
+
+    <div id="uml" class="diagram-container">
+        <h2>Payment & Subscription System Overview - UML Class Diagram</h2>
+        <div class="connection-info">
+            <strong>Features:</strong> Daily Reconciliation, Tax Reporting, Cash Flow Analysis, Audit Trails
+        </div>
+        <div class="implementation-notes">
+            <strong>Report Types:</strong>
+            <ul>
+                <li>Daily transaction summary</li>
+                <li>Monthly revenue reports</li>
+                <li>Tax jurisdiction breakdowns</li>
+                <li>Worker payout summaries</li>
+                <li>Dispute and refund reports</li>
+            </ul>
+        </div>
+        <div class="library-section">
+            <strong>🛠️ Reporting Libraries:</strong>
+            <ul>
+                <li><strong>ClosedXML</strong> - Excel report generation</li>
+                <li><strong>iTextSharp</strong> - PDF report creation</li>
+                <li><strong>Quartz.NET</strong> - Scheduled report jobs</li>
+                <li><strong>ChartJS</strong> - Financial dashboards</li>
+            </ul>
+        </div>
+        <div class="error-message" id="uml-error"></div>
+        <div id="uml-diagram" class="mermaid-container"></div>
+
+        <script>
+            // Initialize mermaid
+            mermaid.initialize({
+                startOnLoad: false,
+                theme: 'default',
+                flowchart: {
+                    htmlLabels: true,
+                    curve: 'linear',
+                    rankSpacing: 70,
+                    nodeSpacing: 50,
+                    padding: 20
+                }
+            });
+
+            // Store diagram definitions
+            const diagrams = {
+                overview: `flowchart TB
+                                Start([Payment & Subscription System]):::startEnd
+
+                                %% Main Entry Points
+                                Start --> PaymentRequest[Payment Request]:::process
+                                    Start --> SubscriptionRequest[Subscription Request]:::process
+                                Start --> ReportingRequest[Financial Reports]:::process
+
+                                %% Payment Flow
+                                PaymentRequest --> AuthCheck{Authenticated?}:::decision
+                                AuthCheck -->|No| AuthError[Authentication Required]:::error
+                                AuthCheck -->|Yes| LoadPaymentMethod[Load Payment Methods]:::database
+
+                                LoadPaymentMethod --> SelectMethod{Select Payment Method}:::decision
+                                SelectMethod -->|Card| CardPayment[Process Card Payment]:::process
+                                SelectMethod -->|PayPal| PayPalPayment[PayPal Flow]:::process
+                                SelectMethod -->|Invoice| InvoicePayment[Enterprise Invoice]:::process
+
+                                %% Payment Processing
+                                CardPayment --> ValidateAmount[Validate Amount<br/>- Calculate Tax<br/>- Apply Discounts<br/>- Currency Convert]:::process
+                                ValidateAmount --> RiskCheck[Risk Assessment<br/>- Fraud Score<br/>- Velocity Check<br/>- IP Verification]:::security
+
+                                RiskCheck --> RiskDecision{Risk Level}:::decision
+                                RiskDecision -->|High Risk| RequireVerification[3D Secure<br/>Additional Verification]:::security
+                                RiskDecision -->|Low Risk| ProcessPayment[Process Payment]:::process
+                                RequireVerification --> ProcessPayment
+
+                                ProcessPayment --> PaymentResult{Payment Result}:::decision
+                                PaymentResult -->|Success| PaymentSuccess[Payment Successful<br/>- Update Booking<br/>- Send Receipt<br/>- Trigger Fulfillment]:::success
+                                PaymentResult -->|Failed| PaymentFailed[Payment Failed<br/>- Log Reason<br/>- Retry Option<br/>- Notify Customer]:::error
+
+                                %% Subscription Flow
+                                SubscriptionRequest --> SubType{Subscription Type}:::decision
+                                SubType -->|New| CreateSubscription[Create Subscription<br/>- Select Plan<br/>- Setup Billing<br/>- Trial Period]:::process
+                                SubType -->|Modify| ModifySubscription[Modify Subscription<br/>- Upgrade/Downgrade<br/>- Proration<br/>- Add-ons]:::process
+                                SubType -->|Cancel| CancelSubscription[Cancel Subscription<br/>- Immediate/End of Period<br/>- Refund Calculation]:::process
+
+                                CreateSubscription --> RecurringSetup[Setup Recurring Billing<br/>- Schedule Jobs<br/>- Payment Method<br/>- Billing Cycle]:::database
+
+                                %% Worker Payouts
+                                PaymentSuccess --> WorkerPayout[Calculate Worker Payout<br/>- Commission Split<br/>- Hold Period<br/>- Tax Withholding]:::process
+                                WorkerPayout --> PayoutSchedule[Schedule Payout<br/>- Weekly/Monthly<br/>- Bank Transfer<br/>- Payout Report]:::database
+
+                                %% Reporting
+                                ReportingRequest --> ReportType{Report Type}:::decision
+                                ReportType -->|Reconciliation| DailyReconciliation[Daily Reconciliation<br/>- Match Transactions<br/>- Identify Discrepancies]:::report
+                                ReportType -->|Tax| TaxReporting[Tax Reports<br/>- By Jurisdiction<br/>- Tax Documents<br/>- 1099 Forms]:::report
+                                ReportType -->|Analytics| FinancialAnalytics[Financial Analytics<br/>- Revenue Trends<br/>- Cash Flow<br/>- Forecasting]:::report
+
+                                %% Integration Points
+                                PaymentSuccess --> UpdateBooking[Update Booking Status<br/>→ Booking Engine]:::integration
+                                PaymentSuccess --> NotifyWorker[Notify Worker<br/>→ Worker Management]:::integration
+                                RecurringSetup --> SubscriptionActive[Subscription Active<br/>→ Identity System]:::integration
+
+                                %% End States
+                                UpdateBooking --> End([Process Complete]):::startEnd
+                                PaymentFailed --> End
+                                AuthError --> End
+                                DailyReconciliation --> End
+                                TaxReporting --> End
+                                FinancialAnalytics --> End
+                                CancelSubscription --> End
+
+                                %% Styling
+                                classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+                                classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+                                classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+                                classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+                                classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+                                classDef database fill:#777,stroke:#555,color:#fff
+                                classDef integration fill:#9467bd,stroke:#7b4ea8,color:#fff
+                                classDef security fill:#e91e63,stroke:#c2185b,color:#fff
+                                classDef report fill:#20c997,stroke:#1ba47e,color:#fff`,
+
+                transaction: `flowchart TB
+                                Start([Transaction Processing]):::startEnd
+
+                                %% Transaction Request
+                                Start --> TxnRequest[Transaction Request<br/>- Amount<br/>- Currency<br/>- Payment Method<br/>- Metadata]:::process
+
+                                %% Idempotency Check
+                                TxnRequest --> IdempotencyCheck{Check Idempotency Key}:::decision
+                                IdempotencyCheck -->|Exists| ReturnCached[Return Cached Result<br/>Prevent Duplicate]:::success
+                                IdempotencyCheck -->|New| ValidateRequest[Validate Request]:::process
+
+                                %% Validation
+                                ValidateRequest --> ValidationChecks{Validation Checks}:::decision
+                                ValidationChecks -->|Invalid Amount| AmountError[Invalid Amount Error]:::error
+                                ValidationChecks -->|Invalid Method| MethodError[Payment Method Error]:::error
+                                ValidationChecks -->|Valid| CalculateFees[Calculate Fees & Tax]:::process
+
+                                %% Tax Calculation
+                                CalculateFees --> TaxService[Tax Calculation Service<br/>- Determine Jurisdiction<br/>- Apply Tax Rates<br/>- Handle Exemptions]:::process
+                                TaxService --> GetTaxRates[Fetch Tax Rates<br/>- State Tax<br/>- Local Tax<br/>- Service Tax]:::database
+
+                                GetTaxRates --> ApplyTaxes[Apply Tax Rules<br/>- Calculate Total<br/>- Store Breakdown]:::process
+
+                                %% Multi-Currency
+                                ApplyTaxes --> CurrencyCheck{Multi-Currency?}:::decision
+                                CurrencyCheck -->|Yes| ConvertCurrency[Currency Conversion<br/>- Get Exchange Rate<br/>- Apply Markup<br/>- Log Rate Used]:::process
+                                CurrencyCheck -->|No| UseBaseCurrency[Use Base Currency]:::process
+
+                                ConvertCurrency --> CreateIntent[Create Payment Intent]:::process
+                                UseBaseCurrency --> CreateIntent
+
+                                %% Authorization Hold
+                                CreateIntent --> AuthorizationType{Payment Type}:::decision
+                                AuthorizationType -->|Immediate| ChargeNow[Charge Immediately]:::process
+                                AuthorizationType -->|Hold| AuthorizeHold[Authorization Hold<br/>- 7 Day Validity<br/>- Capture Later]:::process
+
+                                %% Split Payment
+                                ChargeNow --> SplitCheck{Split Payment?}:::decision
+                                AuthorizeHold --> SplitCheck
+                                SplitCheck -->|Yes| CalculateSplit[Calculate Split<br/>- Platform Fee: 20%<br/>- Worker Share: 80%<br/>- Instant/Delayed]:::process
+                                SplitCheck -->|No| SinglePayment[Single Payment]:::process
+
+                                CalculateSplit --> ProcessSplits[Process Split Payments<br/>- Create Transfers<br/>- Set Destinations<br/>- Handle Fees]:::process
+
+                                %% Payment Gateway
+                                SinglePayment --> CallGateway[Call Payment Gateway<br/>- Stripe/PayPal<br/>- Include Metadata<br/>- Set Webhooks]:::api
+                                ProcessSplits --> CallGateway
+
+                                CallGateway --> GatewayResponse{Gateway Response}:::decision
+
+                                %% Success Flow
+                                GatewayResponse -->|Success| PaymentComplete[Payment Complete<br/>- Store Transaction<br/>- Update Status]:::success
+                                PaymentComplete --> StoreTransaction[Store Transaction<br/>- Transaction ID<br/>- Amount Details<br/>- Fee Breakdown<br/>- Timestamp]:::database
+
+                                %% Failure Handling
+                                GatewayResponse -->|Declined| HandleDecline[Handle Decline<br/>- Insufficient Funds<br/>- Card Expired<br/>- Bank Declined]:::error
+                                GatewayResponse -->|Error| HandleError[Handle Error<br/>- Network Issue<br/>- Gateway Down<br/>- Invalid Data]:::error
+
+                                HandleDecline --> RetryLogic{Retry Eligible?}:::decision
+                                HandleError --> RetryLogic
+
+                                RetryLogic -->|Yes| RetryPayment[Retry Payment<br/>- Exponential Backoff<br/>- Max 3 Attempts<br/>- Different Gateway]:::process
+                                RetryLogic -->|No| PaymentFailed[Payment Failed<br/>- Log Failure<br/>- Notify Customer]:::error
+
+                                RetryPayment --> CallGateway
+
+                                %% Webhook Handling
+                                StoreTransaction --> SetupWebhook[Setup Webhook Listener<br/>- Payment Confirmed<br/>- Payment Failed<br/>- Dispute Created]:::process
+
+                                SetupWebhook --> WebhookReceived{Webhook Event}:::decision
+                                WebhookReceived -->|Confirmed| UpdateConfirmed[Update Status: Confirmed]:::success
+                                WebhookReceived -->|Failed| UpdateFailed[Update Status: Failed<br/>Trigger Refund]:::error
+                                WebhookReceived -->|Dispute| HandleDispute[Handle Dispute<br/>- Gather Evidence<br/>- Respond Timeline]:::process
+
+                                %% Receipt Generation
+                                UpdateConfirmed --> GenerateReceipt[Generate Receipt<br/>- PDF Format<br/>- Tax Breakdown<br/>- Payment Details]:::process
+                                GenerateReceipt --> SendReceipt[Send Receipt<br/>- Email Customer<br/>- Store Copy]:::notification
+
+                                %% End States
+                                SendReceipt --> End([Transaction Complete]):::startEnd
+                                PaymentFailed --> End
+                                ReturnCached --> End
+                                AmountError --> End
+                                MethodError --> End
+                                UpdateFailed --> End
+                                HandleDispute --> End
+
+                                %% Styling
+                                classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+                                classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+                                classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+                                classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+                                classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+                                classDef database fill:#777,stroke:#555,color:#fff
+                                classDef api fill:#ff7f0e,stroke:#ff6600,color:#fff
+                                classDef notification fill:#17a2b8,stroke:#138496,color:#fff`,
+
+                subscription: `flowchart TB
+                                Start([Subscription Management]):::startEnd
+
+                                %% Subscription Entry
+                                Start --> SubAction{Subscription Action}:::decision
+                                SubAction -->|Create| NewSubscription[New Subscription]:::process
+                                SubAction -->|Manage| ManageSubscription[Manage Existing]:::process
+                                SubAction -->|Bill| RecurringBilling[Process Billing Cycle]:::process
+
+                                %% New Subscription Flow
+                                NewSubscription --> SelectPlan[Select Plan<br/>- Basic: $29/mo<br/>- Pro: $99/mo<br/>- Enterprise: Custom]:::interface
+                                SelectPlan --> TrialCheck{Eligible for Trial?}:::decision
+                                TrialCheck -->|Yes| StartTrial[Start 14-Day Trial<br/>- No Charge<br/>- Full Features<br/>- Auto Convert]:::success
+                                TrialCheck -->|No| RequirePayment[Require Payment Method]:::process
+
+                                StartTrial --> CreateSubRecord[Create Subscription<br/>- Set Trial End<br/>- Schedule Conversion]:::database
+                                RequirePayment --> CollectPayment[Collect Payment Info<br/>- Validate Card<br/>- Store Token<br/>- Verify with $1]:::process
+
+                                CollectPayment --> CreateSubRecord
+
+                                %% Proration Logic
+                                CreateSubRecord --> CheckProration{Mid-Cycle Start?}:::decision
+                                CheckProration -->|Yes| CalculateProration[Calculate Proration<br/>- Days Remaining<br/>- Partial Charge<br/>- Add to Next Bill]:::process
+                                CheckProration -->|No| FullBilling[Full Billing Cycle]:::process
+
+                                CalculateProration --> ActivateSubscription[Activate Subscription<br/>- Grant Access<br/>- Update User Roles<br/>- Send Welcome Email]:::success
+                                FullBilling --> ActivateSubscription
+
+                                %% Manage Subscription
+                                ManageSubscription --> ManageAction{Management Action}:::decision
+                                ManageAction -->|Upgrade| UpgradePlan[Upgrade Plan<br/>- Calculate Difference<br/>- Immediate Charge<br/>- Prorate Credit]:::process
+                                ManageAction -->|Downgrade| DowngradePlan[Downgrade Plan<br/>- End of Cycle<br/>- Calculate Credit<br/>- Adjust Features]:::process
+                                ManageAction -->|Cancel| CancelFlow[Cancel Subscription]:::process
+                                ManageAction -->|Pause| PauseSubscription[Pause Subscription<br/>- Max 3 Months<br/>- Keep Data<br/>- Resume Option]:::process
+
+                                %% Upgrade/Downgrade
+                                UpgradePlan --> CalculateUpgrade[Calculate Upgrade<br/>- Prorate Current<br/>- Charge Difference<br/>- Update Immediately]:::process
+                                CalculateUpgrade --> ProcessUpgrade[Process Upgrade Payment]:::process
+                                ProcessUpgrade --> UpdatePlan[Update Plan<br/>- New Features<br/>- New Limits<br/>- Notify User]:::database
+
+                                DowngradePlan --> ScheduleDowngrade[Schedule Downgrade<br/>- End of Period<br/>- Calculate Refund<br/>- Feature Warning]:::process
+                                ScheduleDowngrade --> UpdatePlan
+
+                                %% Cancellation
+                                CancelFlow --> CancelReason[Collect Cancel Reason<br/>- Too Expensive<br/>- Not Using<br/>- Missing Features<br/>- Other]:::interface
+                                CancelReason --> CancelTiming{Cancel When?}:::decision
+                                CancelTiming -->|Immediate| ImmediateCancel[Cancel Immediately<br/>- Prorate Refund<br/>- Revoke Access]:::process
+                                CancelTiming -->|End Period| EndPeriodCancel[Cancel End of Period<br/>- Keep Access<br/>- Stop Renewal]:::process
+
+                                ImmediateCancel --> ProcessRefund[Process Refund<br/>- Calculate Amount<br/>- Issue Credit<br/>- Send Confirmation]:::process
+                                EndPeriodCancel --> ScheduleCancel[Schedule Cancellation<br/>- Set End Date<br/>- Stop Auto-Bill]:::database
+
+                                %% Recurring Billing
+                                RecurringBilling --> LoadDueSubs[Load Due Subscriptions<br/>- Today's Date<br/>- Active Status<br/>- Valid Payment]:::database
+                                LoadDueSubs --> ProcessBatch[Process Billing Batch]:::process
+
+                                ProcessBatch --> BillingLoop{For Each Subscription}:::decision
+                                BillingLoop --> CalculateInvoice[Calculate Invoice<br/>- Base Amount<br/>- Usage Charges<br/>- Discounts<br/>- Tax]:::process
+
+                                %% Usage-Based Billing
+                                CalculateInvoice --> CheckUsage{Has Usage Billing?}:::decision
+                                CheckUsage -->|Yes| GetUsageData[Get Usage Data<br/>- API Calls<br/>- Storage Used<br/>- Extra Services]:::database
+                                CheckUsage -->|No| FixedAmount[Fixed Amount Only]:::process
+
+                                GetUsageData --> CalculateUsage[Calculate Usage Charges<br/>- Rate per Unit<br/>- Tier Pricing<br/>- Volume Discounts]:::process
+                                CalculateUsage --> GenerateInvoice[Generate Invoice]:::process
+                                FixedAmount --> GenerateInvoice
+
+                                %% Payment Collection
+                                GenerateInvoice --> AttemptCharge[Attempt Charge<br/>- Use Stored Card<br/>- Apply Credits<br/>- Process Payment]:::process
+                                AttemptCharge --> ChargeResult{Charge Result}:::decision
+
+                                ChargeResult -->|Success| PaymentSuccess[Payment Success<br/>- Mark Paid<br/>- Send Receipt<br/>- Update Metrics]:::success
+                                ChargeResult -->|Failed| PaymentFailed[Payment Failed]:::error
+
+                                %% Dunning Process
+                                PaymentFailed --> DunningStep{Dunning Step}:::decision
+                                DunningStep -->|First Failure| FirstRetry[First Retry<br/>- Wait 3 Days<br/>- Send Email<br/>- In-App Notice]:::process
+                                DunningStep -->|Second Failure| SecondRetry[Second Retry<br/>- Wait 5 Days<br/>- Urgent Email<br/>- SMS Alert]:::process
+                                DunningStep -->|Third Failure| FinalNotice[Final Notice<br/>- 7 Day Warning<br/>- Suspension Notice<br/>- Call Customer]:::process
+                                DunningStep -->|Final Failure| SuspendAccount[Suspend Account<br/>- Revoke Access<br/>- Keep Data 30 Days<br/>- Recovery Option]:::error
+
+                                FirstRetry --> ScheduleRetry[Schedule Retry]:::database
+                                SecondRetry --> ScheduleRetry
+                                FinalNotice --> ScheduleRetry
+
+                                %% Enterprise Billing
+                                SelectPlan --> EnterpriseCheck{Enterprise Plan?}:::decision
+                                EnterpriseCheck -->|Yes| EnterpriseBilling[Enterprise Billing<br/>- Custom Terms<br/>- NET 30/60<br/>- PO Process<br/>- Volume Pricing]:::process
+                                EnterpriseCheck -->|No| SelectPlan
+
+                                EnterpriseBilling --> CreateContract[Create Contract<br/>- Custom SLA<br/>- Billing Terms<br/>- Contact Info]:::database
+                                CreateContract --> IssueInvoice[Issue Invoice<br/>- Send to AP<br/>- Track Payment<br/>- Follow Up]:::process
+
+                                %% End States
+                                ActivateSubscription --> End([Subscription Active]):::startEnd
+                                UpdatePlan --> End
+                                ProcessRefund --> End
+                                ScheduleCancel --> End
+                                PaymentSuccess --> BillingLoop
+                                SuspendAccount --> End
+                                IssueInvoice --> End
+                                ScheduleRetry --> End
+
+                                %% Styling
+                                classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+                                classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+                                classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+                                classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+                                classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+                                classDef database fill:#777,stroke:#555,color:#fff
+                                classDef interface fill:#6c757d,stroke:#545b62,color:#fff`,
+
+                risk: `flowchart TB
+                                Start([Risk Management System]):::startEnd
+
+                                %% Risk Assessment Entry
+                                Start --> RiskTrigger{Risk Trigger}:::decision
+                                RiskTrigger -->|Payment| PaymentRisk[Payment Risk Check]:::process
+                                RiskTrigger -->|Account| AccountRisk[Account Risk Check]:::process
+                                RiskTrigger -->|Pattern| PatternRisk[Pattern Detection]:::process
+                                RiskTrigger -->|Dispute| DisputeManagement[Dispute Handling]:::process
+
+                                %% Payment Risk Assessment
+                                PaymentRisk --> CollectData[Collect Risk Data<br/>- Transaction Amount<br/>- Card Details<br/>- IP Address<br/>- Device Info]:::process
+                                CollectData --> VelocityCheck[Velocity Check<br/>- Cards per Hour<br/>- Amount per Day<br/>- Failed Attempts]:::security
+
+                                VelocityCheck --> VelocityScore{Velocity Score}:::decision
+                                VelocityScore -->|High| HighVelocity[High Velocity Alert<br/>- Block Transaction<br/>- Manual Review]:::error
+                                VelocityScore -->|Normal| ContinueCheck[Continue Checks]:::process
+
+                                %% Fraud Scoring
+                                ContinueCheck --> FraudScoring[Calculate Fraud Score<br/>- ML Model<br/>- Rule Engine<br/>- Third Party API]:::process
+
+                                FraudScoring --> GatherSignals[Gather Risk Signals<br/>- New Customer<br/>- High Amount<br/>- Foreign Card<br/>- VPN/Proxy<br/>- Device Match]:::database
+
+                                GatherSignals --> MLPrediction[ML Fraud Prediction<br/>- Load Model<br/>- Feature Vector<br/>- Predict Score]:::process
+                                MLPrediction --> RuleEngine[Apply Rule Engine<br/>- Business Rules<br/>- Blacklists<br/>- Whitelists]:::process
+
+                                RuleEngine --> CombineScores[Combine Scores<br/>- ML Score: 60%<br/>- Rules: 30%<br/>- History: 10%]:::process
+
+                                CombineScores --> RiskDecision{Risk Level}:::decision
+                                RiskDecision -->|High >70| HighRisk[High Risk Action<br/>- Block Payment<br/>- Alert Team<br/>- Gather Evidence]:::error
+                                RiskDecision -->|Medium 40-70| MediumRisk[Medium Risk Action<br/>- 3D Secure<br/>- Additional Verify<br/>- Lower Limits]:::security
+                                RiskDecision -->|Low <40| LowRisk[Low Risk<br/>- Proceed Normal<br/>- Log Decision]:::success
+
+                                %% Account Risk
+                                AccountRisk --> AccountAnalysis[Account Analysis<br/>- Age of Account<br/>- Payment History<br/>- Dispute Rate<br/>- Usage Pattern]:::process
+                                AccountAnalysis --> BehaviorCheck[Behavior Analysis<br/>- Login Patterns<br/>- Booking Frequency<br/>- Amount Changes]:::process
+
+                                BehaviorCheck --> AnomalyDetection{Anomaly Detected?}:::decision
+                                AnomalyDetection -->|Yes| InvestigateAnomaly[Investigate Anomaly<br/>- Account Takeover?<br/>- Behavior Change?<br/>- New Location?]:::process
+                                AnomalyDetection -->|No| AccountClear[Account Clear]:::success
+
+                                InvestigateAnomaly --> AccountAction{Required Action}:::decision
+                                AccountAction -->|Lock| LockAccount[Lock Account<br/>- Require Verification<br/>- Notify User]:::error
+                                AccountAction -->|Monitor| MonitorAccount[Enhanced Monitoring<br/>- Log Activities<br/>- Lower Thresholds]:::process
+                                AccountAction -->|Clear| AccountClear
+
+                                %% Pattern Detection
+                                PatternRisk --> LoadPatterns[Load Known Patterns<br/>- Card Testing<br/>- Velocity Abuse<br/>- Promo Abuse<br/>- Bot Activity]:::database
+                                LoadPatterns --> AnalyzeActivity[Analyze Recent Activity<br/>- Last 24 Hours<br/>- Similar Patterns<br/>- Correlations]:::process
+
+                                AnalyzeActivity --> PatternMatch{Pattern Match?}:::decision
+                                PatternMatch -->|Card Testing| BlockCardTesting[Block Card Testing<br/>- Rate Limit<br/>- Block IP Range<br/>- Alert Payment Team]:::error
+                                PatternMatch -->|Promo Abuse| BlockPromo[Block Promo Abuse<br/>- Invalidate Codes<br/>- Flag Accounts]:::error
+                                PatternMatch -->|No Match| ContinueMonitor[Continue Monitoring]:::process
+
+                                %% Dispute Management
+                                DisputeManagement --> DisputeReceived[Dispute Received<br/>- From Bank<br/>- From PayPal<br/>- Direct Customer]:::process
+                                DisputeReceived --> GatherEvidence[Gather Evidence<br/>- Transaction Logs<br/>- Service Records<br/>- Communications<br/>- Photos/Proof]:::database
+
+                                GatherEvidence --> AnalyzeDispute[Analyze Dispute<br/>- Valid Service?<br/>- Policy Violation?<br/>- Fraud Claim?]:::process
+
+                                AnalyzeDispute --> DisputeResponse{Response Strategy}:::decision
+                                DisputeResponse -->|Fight| FightDispute[Fight Dispute<br/>- Submit Evidence<br/>- Written Response<br/>- Track Deadline]:::process
+                                DisputeResponse -->|Accept| AcceptDispute[Accept Dispute<br/>- Issue Refund<br/>- Learn Pattern<br/>- Update Rules]:::process
+
+                                FightDispute --> DisputeOutcome{Outcome}:::decision
+                                DisputeOutcome -->|Won| DisputeWon[Dispute Won<br/>- Keep Funds<br/>- Update Score]:::success
+                                DisputeOutcome -->|Lost| DisputeLost[Dispute Lost<br/>- Chargeback Fee<br/>- Update Model<br/>- Block Customer]:::error
+
+                                    %% Chargeback Prevention
+                                HighRisk --> ChargebackPrevention[Chargeback Prevention<br/>- Cancel Transaction<br/>- Contact Customer<br/>- Verify Intent]:::security
+                                MediumRisk --> ProceedWithCaution[Proceed with Caution<br/>- Log Risk Score<br/>- Monitor Closely]:::process
+
+                                ChargebackPrevention --> PreventionResult{Prevention Success?}:::decision
+                                PreventionResult -->|Prevented| SavedTransaction[Transaction Saved<br/>- Avoided Loss<br/>- Happy Customer]:::success
+                                PreventionResult -->|Failed| PotentialLoss[Potential Loss<br/>- Block Future<br/>- Add to Blacklist]:::error
+
+                                %% Risk Monitoring
+                                LowRisk --> UpdateRiskProfile[Update Risk Profile<br/>- Store Scores<br/>- Update History<br/>- Train Model]:::database
+                                ProceedWithCaution --> UpdateRiskProfile
+                                SavedTransaction --> UpdateRiskProfile
+
+                                %% End States
+                                UpdateRiskProfile --> End([Risk Assessment Complete]):::startEnd
+                                HighVelocity --> End
+                                BlockCardTesting --> End
+                                BlockPromo --> End
+                                LockAccount --> End
+                                AccountClear --> End
+                                DisputeWon --> End
+                                DisputeLost --> End
+                                PotentialLoss --> End
+                                AcceptDispute --> End
+                                ContinueMonitor --> End
+                                MonitorAccount --> End
+
+                                %% Styling
+                                classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+                                classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+                                classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+                                classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+                                classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+                                classDef database fill:#777,stroke:#555,color:#fff
+                                classDef security fill:#e91e63,stroke:#c2185b,color:#fff`,
+
+                reporting: `flowchart TB
+                                Start([Financial Reporting System]):::startEnd
+
+                                %% Report Entry
+                                Start --> ReportType{Report Type}:::decision
+                                ReportType -->|Daily| DailyReports[Daily Reports]:::process
+                                ReportType -->|Monthly| MonthlyReports[Monthly Reports]:::process
+                                ReportType -->|Tax| TaxReports[Tax Reporting]:::process
+                                ReportType -->|Audit| AuditReports[Audit Trail]:::process
+
+                                %% Daily Reconciliation
+                                DailyReports --> LoadTransactions[Load Daily Transactions<br/>- Payments Received<br/>- Refunds Issued<br/>- Disputes Filed<br/>- Fees Charged]:::database
+
+                                LoadTransactions --> LoadGatewayData[Load Gateway Data<br/>- Stripe Reports<br/>- PayPal Reports<br/>- Bank Statements]:::api
+
+                                LoadGatewayData --> CompareData[Compare Data<br/>- Match Transactions<br/>- Identify Discrepancies<br/>- Calculate Variances]:::process
+
+                                CompareData --> DiscrepancyCheck{Discrepancies Found?}:::decision
+                                DiscrepancyCheck -->|Yes| InvestigateDiscrepancy[Investigate Discrepancy<br/>- Missing Transactions<br/>- Amount Mismatch<br/>- Duplicate Entries]:::process
+                                DiscrepancyCheck -->|No| ReconciliationComplete[Reconciliation Complete]:::success
+
+                                InvestigateDiscrepancy --> ResolveDiscrepancy[Resolve Discrepancy<br/>- Manual Adjustment<br/>- Contact Gateway<br/>- Update Records]:::process
+                                ResolveDiscrepancy --> ReconciliationComplete
+
+                                ReconciliationComplete --> GenerateDailyReport[Generate Daily Report<br/>- Total Revenue<br/>- Transaction Count<br/>- Average Value<br/>- Gateway Fees]:::report
+
+                                %% Monthly Financial Reports
+                                MonthlyReports --> MonthlyMetrics[Calculate Monthly Metrics<br/>- MRR/ARR<br/>- Churn Rate<br/>- LTV<br/>- CAC]:::process
+
+                                MonthlyMetrics --> SegmentAnalysis[Segment Analysis<br/>- By Service Type<br/>- By Customer Type<br/>- By Region<br/>- By Worker]:::process
+
+                                SegmentAnalysis --> CashFlowAnalysis[Cash Flow Analysis<br/>- Inflows<br/>- Outflows<br/>- Net Position<br/>- Projections]:::process
+
+                                CashFlowAnalysis --> WorkerPayouts[Worker Payout Summary<br/>- Total Payouts<br/>- By Worker Tier<br/>- Commission Rates<br/>- Pending Payouts]:::process
+
+                                WorkerPayouts --> GenerateMonthlyReport[Generate Monthly Report<br/>- Executive Summary<br/>- Detailed Breakdown<br/>- YoY Comparison<br/>- Forecasting]:::report
+
+                                %% Tax Reporting
+                                TaxReports --> TaxPeriod{Tax Period}:::decision
+                                TaxPeriod -->|Quarterly| QuarterlyTax[Quarterly Tax Prep]:::process
+                                TaxPeriod -->|Annual| AnnualTax[Annual Tax Prep]:::process
+
+                                QuarterlyTax --> CollectTaxData[Collect Tax Data<br/>- Sales by State<br/>- Tax Collected<br/>- Exemptions<br/>- Credits]:::database
+                                AnnualTax --> CollectTaxData
+
+                                CollectTaxData --> CalculateTaxLiability[Calculate Tax Liability<br/>- State Sales Tax<br/>- Local Tax<br/>- Service Tax<br/>- VAT if applicable]:::process
+
+                                CalculateTaxLiability --> Generate1099[Generate 1099 Forms<br/>- For Each Worker<br/>- Over $600 Threshold<br/>- Electronic Filing]:::process
+
+                                Generate1099 --> TaxDocuments[Prepare Tax Documents<br/>- Sales Tax Returns<br/>- 1099 Forms<br/>- Supporting Docs<br/>- Audit Trail]:::report
+
+                                %% Audit Trail
+                                AuditReports --> SelectAuditPeriod[Select Audit Period<br/>- Date Range<br/>- Transaction Types<br/>- User Filter]:::interface
+
+                                SelectAuditPeriod --> LoadAuditLogs[Load Audit Logs<br/>- Payment Events<br/>- User Actions<br/>- System Changes<br/>- Access Logs]:::database
+
+                                LoadAuditLogs --> FilterAuditData[Filter Audit Data<br/>- By User<br/>- By Action Type<br/>- By Result<br/>- By Risk Level]:::process
+
+                                FilterAuditData --> ComplianceCheck[Compliance Check<br/>- PCI Requirements<br/>- Data Retention<br/>- Access Controls<br/>- Security Events]:::security
+
+                                ComplianceCheck --> ComplianceResult{Compliant?}:::decision
+                                ComplianceResult -->|Non-Compliant| ComplianceIssue[Compliance Issue<br/>- Document Issue<br/>- Remediation Plan<br/>- Timeline]:::error
+                                ComplianceResult -->|Compliant| GenerateAuditReport[Generate Audit Report<br/>- Full Trail<br/>- Compliance Status<br/>- Recommendations]:::report
+
+                                %% Report Distribution
+                                GenerateDailyReport --> DistributeReport[Distribute Reports]:::process
+                                GenerateMonthlyReport --> DistributeReport
+                                TaxDocuments --> DistributeReport
+                                GenerateAuditReport --> DistributeReport
+                                ComplianceIssue --> DistributeReport
+
+                                DistributeReport --> DistributionMethod{Distribution Method}:::decision
+                                DistributionMethod -->|Email| EmailReport[Email Report<br/>- Scheduled Send<br/>- Secure Attachment<br/>- Read Receipt]:::notification
+                                DistributionMethod -->|Dashboard| DashboardUpdate[Update Dashboard<br/>- Real-time Metrics<br/>- Interactive Charts<br/>- Drill-down]:::interface
+                                DistributionMethod -->|API| APIExport[API Export<br/>- JSON/CSV<br/>- Secure Endpoint<br/>- Rate Limited]:::api
+                                DistributionMethod -->|Archive| ArchiveReport[Archive Report<br/>- Secure Storage<br/>- 7 Year Retention<br/>- Encrypted]:::database
+
+                                %% Analytics Integration
+                                DashboardUpdate --> UpdateAnalytics[Update Analytics<br/>- Revenue Trends<br/>- Growth Metrics<br/>- Predictive Models]:::integration
+
+                                %% End States
+                                EmailReport --> End([Report Complete]):::startEnd
+                                DashboardUpdate --> End
+                                APIExport --> End
+                                ArchiveReport --> End
+                                UpdateAnalytics --> End
+
+                                %% Styling
+                                classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+                                classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+                                classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+                                classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+                                classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+                                classDef database fill:#777,stroke:#555,color:#fff
+                                classDef security fill:#e91e63,stroke:#c2185b,color:#fff
+                                classDef report fill:#20c997,stroke:#1ba47e,color:#fff
+                                classDef notification fill:#17a2b8,stroke:#138496,color:#fff
+                                classDef interface fill:#6c757d,stroke:#545b62,color:#fff
+                                classDef api fill:#ff7f0e,stroke:#ff6600,color:#fff
+                                classDef integration fill:#9467bd,stroke:#7b4ea8,color:#fff`,
+
+                uml: `classDiagram
+                            class Payment {
+                                <<Entity>>
+                                +Guid PaymentId
+                                +Guid CustomerId
+                                +Guid BookingId
+                                +decimal Amount
+                                +string Currency
+                                +PaymentStatus Status
+                                +PaymentMethod Method
+                                +DateTime CreatedAt
+                                +DateTime ProcessedAt
+                                +string IdempotencyKey
+                                +ProcessPayment()
+                                +RefundPayment()
+                                +ValidatePayment()
+                            }
+
+                            class PaymentMethod {
+                                <<Entity>>
+                                +Guid MethodId
+                                +Guid CustomerId
+                                +MethodType Type
+                                +string TokenizedData
+                                +string Last4Digits
+                                +DateTime ExpiryDate
+                                +bool IsDefault
+                                +bool IsVerified
+                                +TokenizeCard()
+                                +VerifyMethod()
+                                +SetAsDefault()
+                            }
+
+                            class PaymentTransaction {
+                                <<Entity>>
+                                +Guid TransactionId
+                                +Guid PaymentId
+                                +TransactionType Type
+                                +decimal Amount
+                                +string GatewayReference
+                                +Json GatewayResponse
+                                +DateTime Timestamp
+                                +string AuthorizationCode
+                                +ExecuteTransaction()
+                                +ReverseTransaction()
+                            }
+
+                            class PaymentGateway {
+                                <<Interface>>
+                                +ProcessPayment()
+                                +RefundPayment()
+                                +AuthorizePayment()
+                                +CapturePayment()
+                                +GetTransactionStatus()
+                                +HandleWebhook()
+                            }
+
+                            class StripeGateway {
+                                <<Concrete>>
+                                +string ApiKey
+                                +string WebhookSecret
+                                +CreateCharge()
+                                +CreatePaymentIntent()
+                                +HandleStripeWebhook()
+                                +VerifyWebhookSignature()
+                            }
+
+                            class PayPalGateway {
+                                <<Concrete>>
+                                +string ClientId
+                                +string ClientSecret
+                                +CreateOrder()
+                                +CaptureOrder()
+                                +HandlePayPalWebhook()
+                            }
+
+                            class Subscription {
+                                <<Entity>>
+                                +Guid SubscriptionId
+                                +Guid CustomerId
+                                +Guid PlanId
+                                +SubscriptionStatus Status
+                                +DateTime StartDate
+                                +DateTime NextBillingDate
+                                +DateTime? EndDate
+                                +int BillingCycleDay
+                                +CreateSubscription()
+                                +UpdateSubscription()
+                                +CancelSubscription()
+                                +ReactivateSubscription()
+                            }
+
+                            class SubscriptionPlan {
+                                <<Entity>>
+                                +Guid PlanId
+                                +string PlanName
+                                +decimal BasePrice
+                                +BillingInterval Interval
+                                +int TrialDays
+                                +Json Features
+                                +bool IsActive
+                                +PlanTier Tier
+                                +GetPlanFeatures()
+                                +CalculatePrice()
+                            }
+
+                            class BillingEngine {
+                                <<Service>>
+                                +ProcessBillingCycle()
+                                +CalculateProratedAmount()
+                                +GenerateInvoice()
+                                +ProcessRecurringPayment()
+                                +HandleFailedPayment()
+                                +ApplyUsageCharges()
+                                +ManageDunningProcess()
+                            }
+
+                            class UsageMetering {
+                                <<Service>>
+                                +Guid MeteringId
+                                +RecordUsage()
+                                +AggregateUsage()
+                                +CalculateUsageCharges()
+                                +GetUsageReport()
+                                +SetUsageLimits()
+                                +CheckQuotaExceeded()
+                            }
+
+                            class Invoice {
+                                <<Entity>>
+                                +Guid InvoiceId
+                                +string InvoiceNumber
+                                +Guid CustomerId
+                                +decimal Subtotal
+                                +decimal TaxAmount
+                                +decimal TotalAmount
+                                +InvoiceStatus Status
+                                +DateTime IssueDate
+                                +DateTime DueDate
+                                +GeneratePDF()
+                                +SendToCustomer()
+                                +MarkAsPaid()
+                            }
+
+                            class TaxCalculator {
+                                <<Service>>
+                                +CalculateTax()
+                                +GetTaxRate()
+                                +DetermineJurisdiction()
+                                +ValidateTaxId()
+                                +GenerateTaxReport()
+                                +HandleExemptions()
+                                +UpdateTaxRules()
+                            }
+
+                            class RiskManagementService {
+                                <<Service>>
+                                +EvaluateTransaction()
+                                +CalculateFraudScore()
+                                +MonitorVelocity()
+                                +FlagSuspiciousActivity()
+                                +InitiateReview()
+                                +UpdateRiskProfile()
+                                +PredictChargeback()
+                            }
+
+                            class FraudDetector {
+                                <<Service>>
+                                +MLModel Model
+                                +AnalyzePattern()
+                                +CheckBlacklist()
+                                +VerifyAddress()
+                                +ValidateCard()
+                                +ScoreTransaction()
+                                +TrainModel()
+                                +GetRiskFactors()
+                            }
+
+                            class Dispute {
+                                <<Entity>>
+                                +Guid DisputeId
+                                +Guid PaymentId
+                                +DisputeReason Reason
+                                +decimal Amount
+                                +DisputeStatus Status
+                                +DateTime FiledDate
+                                +DateTime? ResolvedDate
+                                +string Evidence
+                                +FileDispute()
+                                +SubmitEvidence()
+                                +ResolveDispute()
+                            }
+
+                            class DisputeHandler {
+                                <<Service>>
+                                +ProcessDispute()
+                                +GatherEvidence()
+                                +RespondToChargeback()
+                                +CalculateWinRate()
+                                +AutomateResponse()
+                                +NotifyMerchant()
+                                +UpdateDisputeStatus()
+                            }
+
+                            class ReconciliationEngine {
+                                <<Service>>
+                                +RunDailyReconciliation()
+                                +MatchTransactions()
+                                +IdentifyDiscrepancies()
+                                +GenerateReconciliationReport()
+                                +ProcessSettlements()
+                                +HandleMismatches()
+                                +ExportToAccounting()
+                            }
+
+                            class FinancialReport {
+                                <<Entity>>
+                                +Guid ReportId
+                                +ReportType Type
+                                +DateTime PeriodStart
+                                +DateTime PeriodEnd
+                                +Json ReportData
+                                +string FileUrl
+                                +GenerateReport()
+                                +ScheduleReport()
+                                +ExportReport()
+                            }
+
+                            class CashFlowPredictor {
+                                <<Service>>
+                                +ForecastRevenue()
+                                +PredictChurn()
+                                +AnalyzeTrends()
+                                +GenerateForecast()
+                                +IdentifyRisks()
+                                +OptimizeCashFlow()
+                            }
+
+                            class AuditTrail {
+                                <<Entity>>
+                                +Guid AuditId
+                                +string EntityType
+                                +Guid EntityId
+                                +string Action
+                                +Json OldValues
+                                +Json NewValues
+                                +Guid UserId
+                                +DateTime Timestamp
+                                +LogChange()
+                                +GetAuditHistory()
+                            }
+
+                            class IdempotencyManager {
+                                <<Infrastructure>>
+                                +CheckIdempotencyKey()
+                                +StoreResult()
+                                +GetCachedResult()
+                                +GenerateKey()
+                                +CleanupExpired()
+                                +PreventDuplicates()
+                            }
+
+                            class PCIComplianceService {
+                                <<Infrastructure>>
+                                +TokenizeCardData()
+                                +EncryptSensitiveData()
+                                +ValidateCompliance()
+                                +GenerateComplianceReport()
+                                +ScheduleSecurityScan()
+                                +MaskCardNumbers()
+                            }
+
+                            class EnterpriseBilling {
+                                <<Entity>>
+                                +Guid AccountId
+                                +string CompanyName
+                                +BillingHierarchy Hierarchy
+                                +decimal CreditLimit
+                                +PaymentTerms Terms
+                                +CreateSubAccount()
+                                +ConsolidateBilling()
+                                +ApplyCreditTerms()
+                            }
+
+                            class WebhookProcessor {
+                                <<Service>>
+                                +ProcessWebhook()
+                                +VerifySignature()
+                                +QueueEvent()
+                                +RetryFailedWebhooks()
+                                +LogWebhookActivity()
+                            }
+
+                            %% Relationships
+                            Payment "1" -- "*" PaymentTransaction : contains
+                            Payment "*" -- "1" PaymentMethod : uses
+                            Payment "1" -- "1" Invoice : generates
+
+                            PaymentTransaction "*" -- "1" PaymentGateway : processed by
+                            PaymentGateway <|-- StripeGateway : implements
+                            PaymentGateway <|-- PayPalGateway : implements
+
+                            Subscription "*" -- "1" SubscriptionPlan : based on
+                            Subscription "1" -- "*" Payment : generates
+                            Subscription "*" -- "1" EnterpriseBilling : belongs to
+
+                            BillingEngine ..> Subscription : manages
+                            BillingEngine ..> Invoice : creates
+                            BillingEngine ..> Payment : processes
+                            BillingEngine ..> UsageMetering : consults
+
+                            Invoice "*" -- "1" TaxCalculator : uses
+
+                            Payment "*" -- "1" RiskManagementService : evaluated by
+                            RiskManagementService ..> FraudDetector : uses
+
+                            Payment "1" -- "*" Dispute : may have
+                            Dispute "*" -- "1" DisputeHandler : managed by
+
+                            ReconciliationEngine ..> Payment : reconciles
+                            ReconciliationEngine ..> PaymentTransaction : matches
+                            ReconciliationEngine ..> FinancialReport : generates
+
+                            FinancialReport "*" -- "1" CashFlowPredictor : analyzed by
+
+                            Payment "*" -- "*" AuditTrail : tracked by
+                            Subscription "*" -- "*" AuditTrail : tracked by
+
+                            Payment "*" -- "1" IdempotencyManager : verified by
+                            PaymentMethod "*" -- "1" PCIComplianceService : secured by
+
+                            PaymentGateway ..> WebhookProcessor : notifies
+
+                            %% Styling
+                            style Payment fill:#e1f5fe,stroke:#01579b,stroke-width:3px
+                            style PaymentMethod fill:#e1f5fe,stroke:#01579b,stroke-width:3px
+                            style Subscription fill:#e1f5fe,stroke:#01579b,stroke-width:3px
+                            style Invoice fill:#e1f5fe,stroke:#01579b,stroke-width:3px
+
+                            style BillingEngine fill:#fff3e0,stroke:#e65100,stroke-width:3px
+                            style RiskManagementService fill:#fff3e0,stroke:#e65100,stroke-width:3px
+                            style TaxCalculator fill:#fff3e0,stroke:#e65100,stroke-width:3px
+                            style ReconciliationEngine fill:#fff3e0,stroke:#e65100,stroke-width:3px
+                            style DisputeHandler fill:#fff3e0,stroke:#e65100,stroke-width:3px
+                            style FraudDetector fill:#fff3e0,stroke:#e65100,stroke-width:3px
+                            style CashFlowPredictor fill:#fff3e0,stroke:#e65100,stroke-width:3px
+                            style UsageMetering fill:#fff3e0,stroke:#e65100,stroke-width:3px
+                            style WebhookProcessor fill:#fff3e0,stroke:#e65100,stroke-width:3px
+
+                            style PaymentTransaction fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+                            style SubscriptionPlan fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+                            style Dispute fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+                            style FinancialReport fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+
+                            style PaymentGateway fill:#f5f5f5,stroke:#424242,stroke-width:2px
+                            style StripeGateway fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+                            style PayPalGateway fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+
+                            style IdempotencyManager fill:#ede7f6,stroke:#311b92,stroke-width:2px
+                            style PCIComplianceService fill:#ede7f6,stroke:#311b92,stroke-width:2px
+
+                            style AuditTrail fill:#efebe9,stroke:#3e2723,stroke-width:2px
+                            style EnterpriseBilling fill:#fff8e1,stroke:#f57f17,stroke-width:2px`
+            };
+
+            // Function to render a specific diagram
+            async function renderDiagram(diagramId) {
+                const containerId = `${diagramId}-diagram`;
+                const errorId = `${diagramId}-error`;
+                const container = document.getElementById(containerId);
+                const errorContainer = document.getElementById(errorId);
+
+                // Clear previous content
+                container.innerHTML = '';
+                errorContainer.style.display = 'none';
+                errorContainer.innerHTML = '';
+
+                try {
+                    // Create a unique ID for this render
+                    const graphId = `mermaid-${diagramId}-${Date.now()}`;
+                    const graphDefinition = diagrams[diagramId];
+
+                    if (!graphDefinition) {
+                        throw new Error(`Diagram definition not found for ${diagramId}`);
+                    }
+
+                    // Render the diagram
+                    const { svg } = await mermaid.render(graphId, graphDefinition);
+                    container.innerHTML = svg;
+
+                    // Add zoom capability
+                    addZoomCapability(containerId);
+
+                } catch (error) {
+                    console.error(`Error rendering ${diagramId}:`, error);
+                    errorContainer.style.display = 'block';
+                    errorContainer.innerHTML = `Error rendering diagram: ${error.message}`;
+                }
+            }
+
+            // Function to add zoom capability to diagrams
+            function addZoomCapability(containerId) {
+                const container = document.getElementById(containerId);
+                let scale = 1;
+
+                container.addEventListener('wheel', (e) => {
+                    if (e.ctrlKey) {
+                        e.preventDefault();
+                        scale += e.deltaY > 0 ? -0.1 : 0.1;
+                        scale = Math.min(Math.max(0.5, scale), 2);
+                        const svg = container.querySelector('svg');
+                        if (svg) {
+                            svg.style.transform = `scale(${scale})`;
+                            svg.style.transformOrigin = 'center';
+                        }
+                    }
+                });
+            }
+
+            // Function to show a specific diagram
+            async function showDiagram(id) {
+                // Remove active class from all containers and buttons
+                document.querySelectorAll('.diagram-container').forEach(d => {
+                    d.classList.remove('active');
+                });
+                document.querySelectorAll('.nav-button').forEach(b => {
+                    b.classList.remove('active-button');
+                });
+
+                // Add active class to selected container and button
+                document.getElementById(id).classList.add('active');
+                event.target.classList.add('active-button');
+
+                // Render the selected diagram
+                await renderDiagram(id);
+            }
+
+            // Function to export diagram as image
+            function exportDiagram(diagramId) {
+                const svg = document.querySelector(`#${diagramId}-diagram svg`);
+                if (svg) {
+                    const svgData = new XMLSerializer().serializeToString(svg);
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    const img = new Image();
+
+                    img.onload = function () {
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+                        ctx.drawImage(img, 0, 0);
+                        const pngUrl = canvas.toDataURL('image/png');
+
+                        const downloadLink = document.createElement('a');
+                        downloadLink.href = pngUrl;
+                        downloadLink.download = `${diagramId}-diagram.png`;
+                        document.body.appendChild(downloadLink);
+                        downloadLink.click();
+                        document.body.removeChild(downloadLink);
+                    };
+
+                    img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
+                }
+            }
+
+            // Initial render of overview diagram
+            window.addEventListener('DOMContentLoaded', async () => {
+                await renderDiagram('overview');
+
+                // Add export buttons dynamically
+                document.querySelectorAll('.diagram-container').forEach(container => {
+                    const exportBtn = document.createElement('button');
+                    exportBtn.className = 'nav-button';
+                    exportBtn.style.marginTop = '10px';
+                    exportBtn.textContent = 'Export as Image';
+                    exportBtn.onclick = () => exportDiagram(container.id);
+                    container.appendChild(exportBtn);
+                });
+
+                // Add implementation code examples
+                addCodeExamples();
+            });
+
+            // Function to add code examples
+            function addCodeExamples() {
+                // Add collapsible code examples for each section
+                const codeExamples = {
+                    'overview': `
+// PaymentService.cs - Main payment service implementation
+public class PaymentService : IPaymentService
+{
+                                private readonly StripeConfiguration _stripeConfig;
+                                private readonly IPaymentRepository _paymentRepo;
+                                private readonly ILogger<PaymentService> _logger;
+
+                                public async Task<PaymentResult> ProcessPayment(PaymentRequest request)
+                                {
+                                    // Implement idempotency
+                                    var idempotencyKey = request.IdempotencyKey ?? Guid.NewGuid().ToString();
+                                    var existingResult = await _paymentRepo.GetByIdempotencyKey(idempotencyKey);
+                                    if (existingResult != null)
+                                        return existingResult;
+
+                                    try
+                                    {
+                                        // Calculate final amount with tax
+                                        var taxCalculation = await CalculateTax(request);
+                                        var totalAmount = request.Amount + taxCalculation.TaxAmount;
+
+                                        // Create payment intent with Stripe
+                                        var service = new PaymentIntentService();
+                                        var options = new PaymentIntentCreateOptions
+                                        {
+                                            Amount = (long)(totalAmount * 100), // Convert to cents
+                                            Currency = request.Currency ?? "usd",
+                                            PaymentMethod = request.PaymentMethodId,
+                                            Confirm = true,
+                                            Metadata = new Dictionary<string, string>
+                                            {
+                                                { "booking_id", request.BookingId },
+                                                { "customer_id", request.CustomerId }
+                                            },
+                                            // Enable split payments
+                                            TransferGroup = $"booking_{request.BookingId}",
+                                            OnBehalfOf = request.WorkerStripeAccountId
+                                        };
+
+                                        var paymentIntent = await service.CreateAsync(options);
+
+                                        // Store transaction
+                                        var transaction = await _paymentRepo.CreateTransaction(new Transaction
+                                        {
+                                            Id = Guid.NewGuid(),
+                                            PaymentIntentId = paymentIntent.Id,
+                                            Amount = totalAmount,
+                                            Status = paymentIntent.Status,
+                                            IdempotencyKey = idempotencyKey,
+                                            CreatedAt = DateTime.UtcNow
+                                        });
+
+                                        return new PaymentResult { Success = true, TransactionId = transaction.Id };
+                                    }
+                                    catch (StripeException ex)
+                                    {
+                                        _logger.LogError(ex, "Stripe payment failed");
+                                        return new PaymentResult { Success = false, Error = ex.StripeError.Message };
+                                    }
+                                }
+}`,
+                    'transaction': `
+// TransactionProcessor.cs - Handle complex payment scenarios
+public class TransactionProcessor : ITransactionProcessor
+{
+                                private readonly IDistributedCache _cache;
+                                private readonly IPaymentGateway _gateway;
+
+                                public async Task<TransactionResult> ProcessSplitPayment(SplitPaymentRequest request)
+                                {
+                                    // Implement distributed lock for concurrency
+                                    var lockKey = $"payment_lock_{request.BookingId}";
+                                    using (var distributedLock = await _cache.AcquireLockAsync(lockKey, TimeSpan.FromSeconds(30)))
+                                    {
+                                        if (distributedLock == null)
+                                            throw new ConcurrentPaymentException("Another payment in progress");
+
+                                        var transaction = new TransactionBuilder()
+                                            .WithAmount(request.TotalAmount)
+                                            .WithCurrency(request.Currency)
+                                            .WithIdempotencyKey(request.IdempotencyKey)
+                                            .Build();
+
+                                        // Calculate splits
+                                        var platformFee = request.TotalAmount * 0.20m; // 20% platform fee
+                                        var workerAmount = request.TotalAmount * 0.80m; // 80% to worker
+
+                                        try
+                                        {
+                                            // Process main charge
+                                            var charge = await _gateway.CreateCharge(new ChargeRequest
+                                            {
+                                                Amount = request.TotalAmount,
+                                                Source = request.PaymentMethodId,
+                                                Description = $"Booking #{request.BookingId}"
+                                            });
+
+                                            // Create transfer to worker (delayed by 2 days for security)
+                                            var transfer = await _gateway.CreateTransfer(new TransferRequest
+                                            {
+                                                Amount = workerAmount,
+                                                Destination = request.WorkerAccountId,
+                                                SourceTransaction = charge.Id,
+                                                DelayDays = 2,
+                                                Description = $"Payment for booking #{request.BookingId}"
+                                            });
+
+                                            // Store split details
+                                            await StoreSplitDetails(transaction.Id, charge.Id, transfer.Id, platformFee, workerAmount);
+
+                                            return new TransactionResult
+                                            {
+                                                Success = true,
+                                                TransactionId = transaction.Id,
+                                                ChargeId = charge.Id,
+                                                TransferId = transfer.Id
+                                            };
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            // Implement retry with Polly
+                                            var retryPolicy = Policy
+                                                .Handle<TransientException>()
+                                                .WaitAndRetryAsync(
+                                                    3,
+                                                    retryAttempt => TimeSpan.FromSeconds(Math.Pow(2, retryAttempt)),
+                                                    onRetry: (exception, timeSpan, retry, ctx) =>
+                                                    {
+                                                        _logger.LogWarning($"Retry {retry} after {timeSpan}s");
+                                                    });
+
+                                            return await retryPolicy.ExecuteAsync(async () =>
+                                                await ProcessSplitPayment(request));
+                                        }
+                                    }
+                                }
+}`,
+                    'subscription': `
+// SubscriptionService.cs - Subscription management with proration
+public class SubscriptionService : ISubscriptionService
+{
+                                private readonly ISubscriptionRepository _subRepo;
+                                private readonly IPaymentService _paymentService;
+                                private readonly IBackgroundJobClient _jobClient;
+
+                                public async Task<Subscription> CreateSubscription(CreateSubscriptionRequest request)
+                                {
+                                    // Check if eligible for trial
+                                    var customer = await _customerRepo.GetById(request.CustomerId);
+                                    var eligibleForTrial = !customer.HasHadTrial && request.Plan.TrialDays > 0;
+
+                                    var subscription = new Subscription
+                                    {
+                                        Id = Guid.NewGuid(),
+                                        CustomerId = request.CustomerId,
+                                        PlanId = request.PlanId,
+                                        Status = eligibleForTrial ? SubscriptionStatus.Trialing : SubscriptionStatus.Active,
+                                        CurrentPeriodStart = DateTime.UtcNow,
+                                        CurrentPeriodEnd = DateTime.UtcNow.AddMonths(1),
+                                        TrialEnd = eligibleForTrial ? DateTime.UtcNow.AddDays(request.Plan.TrialDays) : null
+                                    };
+
+                                    // Calculate proration for mid-cycle start
+                                    if (!eligibleForTrial && DateTime.UtcNow.Day != 1)
+                                    {
+                                        var daysInMonth = DateTime.DaysInMonth(DateTime.UtcNow.Year, DateTime.UtcNow.Month);
+                                        var daysRemaining = daysInMonth - DateTime.UtcNow.Day + 1;
+                                        var proratedAmount = (request.Plan.Amount / daysInMonth) * daysRemaining;
+
+                                        // Charge prorated amount immediately
+                                        var paymentResult = await _paymentService.ProcessPayment(new PaymentRequest
+                                        {
+                                            Amount = proratedAmount,
+                                            CustomerId = request.CustomerId,
+                                            Description = $"Prorated charge for {request.Plan.Name}"
+                                        });
+
+                                        if (!paymentResult.Success)
+                                            throw new PaymentFailedException(paymentResult.Error);
+                                    }
+
+                                    // Save subscription
+                                    await _subRepo.Create(subscription);
+
+                                    // Schedule recurring billing job
+                                    _jobClient.Schedule<IRecurringBillingJob>(
+                                        job => job.ProcessSubscriptionBilling(subscription.Id),
+                                        subscription.CurrentPeriodEnd);
+
+                                    // Handle trial end if applicable
+                                    if (eligibleForTrial)
+                                    {
+                                        _jobClient.Schedule<ITrialEndJob>(
+                                            job => job.ConvertTrialToActive(subscription.Id),
+                                            subscription.TrialEnd.Value);
+                                    }
+
+                                    return subscription;
+                                }
+
+                                public async Task<ProrationResult> CalculateProration(ProrationRequest request)
+                                {
+                                    var subscription = await _subRepo.GetById(request.SubscriptionId);
+                                    var oldPlan = await _planRepo.GetById(subscription.PlanId);
+                                    var newPlan = await _planRepo.GetById(request.NewPlanId);
+
+                                    // Calculate time remaining in current period
+                                    var now = DateTime.UtcNow;
+                                    var periodEnd = subscription.CurrentPeriodEnd;
+                                    var totalDays = (subscription.CurrentPeriodEnd - subscription.CurrentPeriodStart).Days;
+                                    var remainingDays = (periodEnd - now).Days;
+
+                                    // Calculate credits and charges
+                                    var oldPlanCredit = (oldPlan.Amount / totalDays) * remainingDays;
+                                    var newPlanCharge = (newPlan.Amount / totalDays) * remainingDays;
+                                    var netAmount = newPlanCharge - oldPlanCredit;
+
+                                    return new ProrationResult
+                                    {
+                                        OldPlanCredit = oldPlanCredit,
+                                        NewPlanCharge = newPlanCharge,
+                                        NetAmount = netAmount,
+                                        EffectiveDate = request.Immediate ? now : periodEnd
+                                    };
+                                }
+}`,
+                    'risk': `
+// FraudDetectionService.cs - ML-based fraud detection
+public class FraudDetectionService : IFraudDetectionService
+{
+                                private readonly MLContext _mlContext;
+                                private readonly ITransformer _model;
+                                private readonly IVelocityChecker _velocityChecker;
+
+                                public async Task<FraudScore> CalculateFraudScore(TransactionData transaction)
+                                {
+                                    var riskSignals = new RiskSignals();
+
+                                    // 1. Velocity checks
+                                    var velocityResult = await _velocityChecker.CheckVelocity(new VelocityRequest
+                                    {
+                                        CustomerId = transaction.CustomerId,
+                                        CardFingerprint = transaction.CardFingerprint,
+                                        IpAddress = transaction.IpAddress
+                                    });
+
+                                    if (velocityResult.ExceedsThreshold)
+                                    {
+                                        riskSignals.VelocityScore = 0.9f;
+                                        riskSignals.VelocityFlags = velocityResult.Flags;
+                                    }
+
+                                    // 2. ML fraud prediction
+                                    var fraudInput = new FraudInput
+                                    {
+                                        Amount = transaction.Amount,
+                                        IsNewCustomer = transaction.CustomerAge < 7, // days
+                                        CardCountryMismatch = transaction.CardCountry != transaction.IpCountry,
+                                        HighRiskCountry = IsHighRiskCountry(transaction.CardCountry),
+                                        TimeOfDay = transaction.Timestamp.Hour,
+                                        DayOfWeek = (float)transaction.Timestamp.DayOfWeek,
+                                        AmountDeviation = CalculateAmountDeviation(transaction)
+                                    };
+
+                                    var prediction = _mlContext.Model.CreatePredictionEngine<FraudInput, FraudPrediction>(_model)
+                                        .Predict(fraudInput);
+
+                                    // 3. Rule-based checks
+                                    var ruleScore = 0.0f;
+
+                                    // Check blacklists
+                                    if (await IsBlacklisted(transaction.CardFingerprint, transaction.Email, transaction.IpAddress))
+                                        ruleScore = 1.0f;
+
+                                    // Check for suspicious patterns
+                                    if (transaction.Amount > 1000 && transaction.IsNewCustomer)
+                                        ruleScore = Math.Max(ruleScore, 0.7f);
+
+                                    if (transaction.FailedAttempts > 2)
+                                        ruleScore = Math.Max(ruleScore, 0.8f);
+
+                                    // 4. Combine scores
+                                    var finalScore = (prediction.Score * 0.6f) + (ruleScore * 0.3f) + (velocityResult.Score * 0.1f);
+
+                                    return new FraudScore
+                                    {
+                                        Score = finalScore,
+                                        RiskLevel = GetRiskLevel(finalScore),
+                                        Reasons = GetRiskReasons(riskSignals),
+                                                    RequiresManualReview = finalScore > 0.7f,
+                                        Recommendation = GetRecommendation(finalScore)
+                                    };
+                                }
+
+                                private FraudRecommendation GetRecommendation(float score)
+                                {
+                                    if (score > 0.8f) return FraudRecommendation.Block;
+                                    if (score > 0.6f) return FraudRecommendation.RequireAdditionalVerification;
+                                    if (score > 0.4f) return FraudRecommendation.MonitorClosely;
+                                    return FraudRecommendation.Approve;
+                                }
+}
+
+// DisputeHandler.cs - Automated dispute management
+public class DisputeHandler : IDisputeHandler
+{
+                                private readonly IDisputeRepository _disputeRepo;
+                                private readonly IEvidenceCollector _evidenceCollector;
+
+                                public async Task<DisputeResponse> HandleDispute(DisputeNotification notification)
+                                {
+                                    // Create dispute record
+                                    var dispute = new Dispute
+                                    {
+                                        Id = Guid.NewGuid(),
+                                        TransactionId = notification.TransactionId,
+                                        Amount = notification.Amount,
+                                        Reason = notification.Reason,
+                                        DueDate = notification.ResponseDueDate,
+                                        Status = DisputeStatus.NeedsResponse
+                                    };
+
+                                    await _disputeRepo.Create(dispute);
+
+                                    // Automatically gather evidence
+                                    var evidence = await _evidenceCollector.CollectEvidence(notification.TransactionId);
+
+                                    // Determine response strategy
+                                    var strategy = DetermineStrategy(dispute, evidence);
+
+                                    if (strategy == DisputeStrategy.Accept)
+                                    {
+                                        // Accept dispute if low chance of winning
+                                        await AcceptDispute(dispute);
+                                        return new DisputeResponse { Accepted = true };
+                                    }
+
+                                    // Fight dispute with evidence
+                                    var response = await SubmitDisputeResponse(dispute, evidence);
+
+                                    // Set reminder for outcome
+                                    _jobClient.Schedule<IDisputeOutcomeJob>(
+                                        job => job.CheckDisputeOutcome(dispute.Id),
+                                        dispute.DueDate.AddDays(15));
+
+                                    return response;
+                                }
+}`,
+                    'reporting': `
+// FinancialReportingService.cs - Comprehensive financial reporting
+public class FinancialReportingService : IFinancialReportingService
+{
+                                private readonly ITransactionRepository _transactionRepo;
+                                private readonly IReportGenerator _reportGenerator;
+                                private readonly IDistributedCache _cache;
+
+                                public async Task<ReconciliationResult> PerformDailyReconciliation(DateTime date)
+                                {
+                                    var reconciliation = new ReconciliationResult { Date = date };
+
+                                    // 1. Load internal transactions
+                                    var internalTransactions = await _transactionRepo.GetByDate(date);
+                                    var internalTotal = internalTransactions.Sum(t => t.Amount);
+
+                                    // 2. Load gateway reports
+                                    var stripeReport = await LoadStripeReport(date);
+                                    var paypalReport = await LoadPayPalReport(date);
+
+                                    var gatewayTotal = stripeReport.Total + paypalReport.Total;
+
+                                    // 3. Compare and identify discrepancies
+                                    var variance = internalTotal - gatewayTotal;
+
+                                    if (Math.Abs(variance) > 0.01m) // Allow 1 cent variance
+                                    {
+                                        // Investigate discrepancies
+                                        var missing = await FindMissingTransactions(internalTransactions, stripeReport, paypalReport);
+                                        var duplicates = await FindDuplicateTransactions(internalTransactions);
+
+                                        reconciliation.Discrepancies.AddRange(missing);
+                                        reconciliation.Discrepancies.AddRange(duplicates);
+
+                                        // Auto-resolve if possible
+                                        foreach (var discrepancy in reconciliation.Discrepancies)
+                                        {
+                                            if (await TryAutoResolve(discrepancy))
+                                            {
+                                                discrepancy.Status = DiscrepancyStatus.Resolved;
+                                                discrepancy.ResolvedAt = DateTime.UtcNow;
+                                            }
+                                        }
+                                    }
+
+                                    // 4. Generate reconciliation report
+                                    var report = await _reportGenerator.GenerateReconciliationReport(reconciliation);
+
+                                    // 5. Cache results for dashboard
+                                    await _cache.SetAsync($"reconciliation_{date:yyyy-MM-dd}",
+                                        JsonSerializer.Serialize(reconciliation),
+                                        TimeSpan.FromDays(30));
+
+                                    return reconciliation;
+                                }
+
+                                public async Task<MonthlyFinancialReport> GenerateMonthlyReport(int year, int month)
+                                {
+                                    var startDate = new DateTime(year, month, 1);
+                                    var endDate = startDate.AddMonths(1).AddDays(-1);
+
+                                    var report = new MonthlyFinancialReport
+                                    {
+                                        Period = $"{year}-{month:00}",
+                                        StartDate = startDate,
+                                        EndDate = endDate
+                                    };
+
+                                    // Calculate key metrics
+                                    report.Revenue = await CalculateRevenue(startDate, endDate);
+                                    report.MRR = await CalculateMRR(endDate);
+                                    report.ChurnRate = await CalculateChurnRate(startDate, endDate);
+                                    report.AverageTransactionValue = await CalculateATV(startDate, endDate);
+
+                                    // Segment analysis
+                                    report.RevenueByService = await GetRevenueByService(startDate, endDate);
+                                    report.RevenueByRegion = await GetRevenueByRegion(startDate, endDate);
+
+                                    // Worker payouts
+                                    report.WorkerPayouts = await CalculateWorkerPayouts(startDate, endDate);
+
+                                    // Cash flow projection
+                                    report.CashFlowProjection = await ProjectCashFlow(endDate, 3); // 3 month projection
+
+                                    // Generate visualizations
+                                    report.Charts = new
+                                    {
+                                        RevenueChart = GenerateRevenueChart(report.DailyRevenue),
+                                        ServiceBreakdown = GeneratePieChart(report.RevenueByService),
+                                        GrowthTrend = GenerateGrowthChart(report.MonthlyGrowth)
+                                    };
+
+                                    return report;
+                                }
+
+                                public async Task<TaxReport> GenerateTaxReport(TaxReportRequest request)
+                                {
+                                    var report = new TaxReport
+                                    {
+                                        Period = request.Period,
+                                        Type = request.ReportType
+                                    };
+
+                                    // Load transactions for period
+                                    var transactions = await _transactionRepo.GetByDateRange(request.StartDate, request.EndDate);
+
+                                    // Group by tax jurisdiction
+                                    var taxByJurisdiction = transactions
+                                        .GroupBy(t => t.TaxJurisdiction)
+                                        .Select(g => new TaxJurisdictionSummary
+                                        {
+                                            Jurisdiction = g.Key,
+                                            TaxableAmount = g.Sum(t => t.TaxableAmount),
+                                            TaxCollected = g.Sum(t => t.TaxAmount),
+                                            TransactionCount = g.Count()
+                                        })
+                                        .ToList();
+
+                                    report.JurisdictionSummaries = taxByJurisdiction;
+
+                                    // Generate 1099s for workers
+                                    if (request.Generate1099s)
+                                    {
+                                        var workers = await _workerRepo.GetAll();
+                                        var forms1099 = new List<Form1099>();
+
+                                        foreach (var worker in workers)
+                                        {
+                                            var workerPayouts = await _payoutRepo.GetByWorker(worker.Id, request.Year);
+                                            var totalPayout = workerPayouts.Sum(p => p.Amount);
+
+                                            if (totalPayout >= 600) // IRS threshold
+                                            {
+                                                var form1099 = Generate1099Form(worker, totalPayout, request.Year);
+                                                forms1099.Add(form1099);
+
+                                                // File electronically with IRS
+                                                if (request.FileWithIRS)
+                                                {
+                                                    await FileForm1099WithIRS(form1099);
+                                                }
+                                            }
+                                        }
+
+                                        report.Forms1099 = forms1099;
+                                    }
+
+                                    return report;
+                                }
+}`
+                };
+
+                // Add code example sections
+                Object.keys(codeExamples).forEach(key => {
+                    const container = document.getElementById(key);
+                    if (container) {
+                        const codeSection = document.createElement('div');
+                        codeSection.className = 'implementation-notes';
+                        codeSection.style.marginTop = '20px';
+                        codeSection.innerHTML = `
+                                                    <h4>Sample Implementation Code (C#/.NET):</h4>
+                                                    <pre><code>${codeExamples[key].trim()}</code></pre>
+                                                `;
+                        container.appendChild(codeSection);
+                    }
+                });
+
+                // Add database schema
+                const schemaSection = document.createElement('div');
+                schemaSection.className = 'implementation-notes';
+                schemaSection.innerHTML = `
+                                            <h3>Database Schema for Payment Module</h3>
+                                            <pre>
+-- Core Payment Tables
+CREATE TABLE Transactions (
+                                Id UNIQUEIDENTIFIER PRIMARY KEY,
+                                PaymentIntentId NVARCHAR(255),
+                                Amount DECIMAL(10,2),
+                                Currency NVARCHAR(3),
+                                Status NVARCHAR(50),
+                                CustomerId NVARCHAR(450),
+                                BookingId UNIQUEIDENTIFIER,
+                                IdempotencyKey NVARCHAR(255) UNIQUE,
+                                CreatedAt DATETIME2,
+                                UpdatedAt DATETIME2,
+                                INDEX IX_IdempotencyKey (IdempotencyKey),
+                                INDEX IX_CreatedAt (CreatedAt)
+);
+
+CREATE TABLE Subscriptions (
+                                Id UNIQUEIDENTIFIER PRIMARY KEY,
+                                CustomerId NVARCHAR(450),
+                                PlanId INT,
+                                Status NVARCHAR(50),
+                                CurrentPeriodStart DATETIME2,
+                                CurrentPeriodEnd DATETIME2,
+                                TrialEnd DATETIME2 NULL,
+                                CancelledAt DATETIME2 NULL,
+                                CreatedAt DATETIME2,
+                                INDEX IX_Status_CurrentPeriodEnd (Status, CurrentPeriodEnd)
+);
+
+CREATE TABLE PaymentMethods (
+                                Id UNIQUEIDENTIFIER PRIMARY KEY,
+                                CustomerId NVARCHAR(450),
+                                Type NVARCHAR(50), -- card, bank_account, paypal
+                                Last4 NVARCHAR(4),
+                                ExpiryMonth INT,
+                                ExpiryYear INT,
+                                IsDefault BIT,
+                                StripePaymentMethodId NVARCHAR(255),
+                                CreatedAt DATETIME2
+);
+
+CREATE TABLE Payouts (
+                                Id UNIQUEIDENTIFIER PRIMARY KEY,
+                                WorkerId NVARCHAR(450),
+                                Amount DECIMAL(10,2),
+                                Status NVARCHAR(50),
+                                Method NVARCHAR(50), -- bank_transfer, debit_card
+                                ScheduledFor DATETIME2,
+                                ProcessedAt DATETIME2 NULL,
+                                StripeTransferId NVARCHAR(255),
+                                CreatedAt DATETIME2
+);
+
+CREATE TABLE Disputes (
+                                Id UNIQUEIDENTIFIER PRIMARY KEY,
+                                TransactionId UNIQUEIDENTIFIER,
+                                Amount DECIMAL(10,2),
+                                Reason NVARCHAR(100),
+                                Status NVARCHAR(50),
+                                Evidence NVARCHAR(MAX), -- JSON
+                                DueDate DATETIME2,
+                                Outcome NVARCHAR(50) NULL,
+                                CreatedAt DATETIME2,
+                                ResolvedAt DATETIME2 NULL
+);
+
+CREATE TABLE TaxRates (
+                                Id INT PRIMARY KEY IDENTITY,
+                                Jurisdiction NVARCHAR(100),
+                                State NVARCHAR(2),
+                                ZipCode NVARCHAR(10),
+                                TaxRate DECIMAL(5,4),
+                                EffectiveDate DATE,
+                                ExpiryDate DATE NULL,
+                                INDEX IX_Jurisdiction_EffectiveDate (Jurisdiction, EffectiveDate)
+);
+                                            </pre>
+                                        `;
+                document.querySelector('.connection-legend').after(schemaSection);
+
+                // Add Stripe webhook setup guide
+                const webhookGuide = document.createElement('div');
+                webhookGuide.className = 'implementation-notes';
+                webhookGuide.innerHTML = `
+                                            <h3>Stripe Webhook Implementation Guide</h3>
+                                            <pre>
+// WebhookController.cs - Handle Stripe webhooks
+[ApiController]
+[Route("api/webhooks")]
+public class WebhookController : ControllerBase
+{
+                                private readonly IConfiguration _config;
+                                private readonly IEventProcessor _eventProcessor;
+
+                                [HttpPost("stripe")]
+                                public async Task<IActionResult> HandleStripeWebhook()
+                                {
+                                    var json = await new StreamReader(HttpContext.Request.Body).ReadToEndAsync();
+
+                                    try
+                                    {
+                                        var stripeEvent = EventUtility.ConstructEvent(
+                                            json,
+                                            Request.Headers["Stripe-Signature"],
+                                            _config["Stripe:WebhookSecret"]
+                                        );
+
+                                        switch (stripeEvent.Type)
+                                        {
+                                            case "payment_intent.succeeded":
+                                                await _eventProcessor.HandlePaymentSuccess(stripeEvent.Data.Object);
+                                                break;
+                                            case "payment_intent.failed":
+                                                await _eventProcessor.HandlePaymentFailure(stripeEvent.Data.Object);
+                                                break;
+                                            case "charge.dispute.created":
+                                                await _eventProcessor.HandleNewDispute(stripeEvent.Data.Object);
+                                                break;
+                                            case "invoice.payment_succeeded":
+                                                await _eventProcessor.HandleSubscriptionPayment(stripeEvent.Data.Object);
+                                                break;
+                                                            case "customer.subscription.deleted":
+                                                await _eventProcessor.HandleSubscriptionCancelled(stripeEvent.Data.Object);
+                                                break;
+                                            default:
+                                                _logger.LogInformation($"Unhandled event type: {stripeEvent.Type}");
+                                                break;
+                                        }
+
+                                        return Ok();
+                                    }
+                                    catch (StripeException e)
+                                    {
+                                        _logger.LogError(e, "Webhook signature verification failed");
+                                        return BadRequest();
+                                    }
+                                }
+}
+                                            </pre>
+                                        `;
+                schemaSection.after(webhookGuide);
+            }
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey || e.metaKey) {
+                    switch (e.key) {
+                        case '1': showDiagram('overview'); break;
+                        case '2': showDiagram('transaction'); break;
+                        case '3': showDiagram('subscription'); break;
+                        case '4': showDiagram('risk'); break;
+                        case '5': showDiagram('reporting'); break;
+                        case '6': showDiagram('uml'); break;
+                    }
+                }
+            });
+
+            // Add implementation tips
+            const implementationTips = {
+                'overview': [
+                    'Start with Stripe for payment processing - it has the best documentation',
+                    'Use Stripe Connect for marketplace split payments',
+                    'Implement webhook handlers early for async payment confirmations',
+                    'Always use idempotency keys to prevent duplicate charges',
+                    'Store all payment data encrypted at rest'
+                ],
+                'transaction': [
+                    'Never store credit card numbers - use tokenization',
+                    'Implement retry logic with exponential backoff',
+                    'Use decimal type for all monetary calculations',
+                    'Log every payment attempt for audit purposes',
+                    'Consider using Stripe Radar for built-in fraud detection'
+                ],
+                'subscription': [
+                    'Use Stripe Billing for subscription management',
+                    'Implement proper proration for plan changes',
+                    'Set up dunning emails for failed payments',
+                    'Consider offering trials to increase conversions',
+                    'Use webhooks to handle subscription lifecycle events'
+                ],
+                'risk': [
+                    'Start with basic velocity checks before ML models',
+                    'Monitor for card testing patterns',
+                    'Implement 3D Secure for high-risk transactions',
+                    'Keep a blacklist of known fraudulent indicators',
+                    'Train ML models on your actual fraud data'
+                ],
+                'reporting': [
+                    'Automate daily reconciliation with scheduled jobs',
+                    'Use read replicas for reporting queries',
+                    'Cache frequently accessed reports',
+                    'Implement data retention policies for compliance',
+                    'Generate tax documents well before deadlines'
+                ]
+            };
+
+            // Add tips to each diagram container
+            Object.keys(implementationTips).forEach(key => {
+                const container = document.getElementById(key);
+                if (container) {
+                    const tipsSection = document.createElement('div');
+                    tipsSection.className = 'library-section';
+                    tipsSection.style.marginTop = '15px';
+                    tipsSection.innerHTML = `
+                                                <h4>💡 Implementation Tips:</h4>
+                                                <ul>
+                                                    ${implementationTips[key].map(tip => `<li>${tip}</li>`).join('')}
+                                                </ul>
+                                            `;
+                    container.appendChild(tipsSection);
+                }
+            });
+
+            // Add help tooltip
+            const helpTooltip = document.createElement('div');
+            helpTooltip.style.position = 'fixed';
+            helpTooltip.style.bottom = '20px';
+            helpTooltip.style.right = '20px';
+            helpTooltip.style.background = '#333';
+            helpTooltip.style.color = '#fff';
+            helpTooltip.style.padding = '10px';
+            helpTooltip.style.borderRadius = '5px';
+            helpTooltip.style.fontSize = '12px';
+            helpTooltip.innerHTML = 'Tip: Use Ctrl+Scroll to zoom, Ctrl+1-5 for quick navigation';
+            document.body.appendChild(helpTooltip);
+
+            // Hide tooltip after 5 seconds
+            setTimeout(() => {
+                helpTooltip.style.display = 'none';
+            }, 5000);
+
+            // Add PCI compliance checklist
+            const pciChecklist = document.createElement('div');
+            pciChecklist.className = 'pci-compliance';
+            pciChecklist.innerHTML = `
+                                        <h3>PCI Compliance Checklist:</h3>
+                                        <ul>
+                                            <li>✅ Use tokenization - never store card numbers</li>
+                                            <li>✅ Implement HTTPS for all payment pages</li>
+                                            <li>✅ Use validated payment libraries (Stripe, PayPal SDK)</li>
+                                            <li>✅ Implement proper access controls</li>
+                                            <li>✅ Log and monitor all payment activities</li>
+                                            <li>✅ Regular security scans and updates</li>
+                                            <li>✅ Encrypt sensitive data at rest and in transit</li>
+                                            <li>✅ Implement network segmentation</li>
+                                            <li>✅ Maintain incident response procedures</li>
+                                            <li>✅ Train staff on security best practices</li>
+                                        </ul>
+                                    `;
+            document.querySelector('.pci-compliance').after(pciChecklist);
+
+            // Add common payment scenarios
+            const scenariosSection = document.createElement('div');
+            scenariosSection.className = 'implementation-notes';
+            scenariosSection.innerHTML = `
+                                        <h3>Common Payment Scenarios to Handle:</h3>
+                                        <ol>
+                                            <li><strong>Failed Payment Recovery:</strong> Implement smart retry logic with different payment methods</li>
+                                            <li><strong>Refund Processing:</strong> Handle partial refunds, full refunds, and refund to different payment methods</li>
+                                            <li><strong>Currency Conversion:</strong> Use real-time exchange rates and add markup for international payments</li>
+                                            <li><strong>Payment Method Updates:</strong> Handle expiring cards and update payment methods seamlessly</li>
+                                            <li><strong>Subscription Migrations:</strong> Move customers between plans with proper proration</li>
+                                            <li><strong>Group Payments:</strong> Handle split payments between multiple customers</li>
+                                            <li><strong>Offline Payments:</strong> Support check/wire transfers for enterprise customers</li>
+                                            <li><strong>Payment Plans:</strong> Allow customers to pay in installments</li>
+                                        </ol>
+                                    `;
+            pciChecklist.after(scenariosSection);
+        </script>
+</body>
+</html>

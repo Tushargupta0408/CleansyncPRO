@@ -1,0 +1,1193 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanSyncPro - Microservices Architecture Guide</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --accent-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --dark-bg: #1e293b;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --code-bg: #f1f5f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--light-bg);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: var(--card-bg);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+            nav ul {
+                list-style: none;
+                display: flex;
+                gap: 2rem;
+                flex-wrap: wrap;
+            }
+
+            nav a {
+                color: var(--text-primary);
+                text-decoration: none;
+                font-weight: 500;
+                padding: 0.5rem 1rem;
+                border-radius: 0.375rem;
+                transition: all 0.3s;
+            }
+
+                nav a:hover {
+                    background-color: var(--code-bg);
+                    color: var(--primary-color);
+                }
+
+        section {
+            margin: 3rem 0;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+            color: var(--text-primary);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .folder-structure {
+            background-color: var(--code-bg);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            font-family: 'Consolas', 'Monaco', monospace;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+        }
+
+        .folder {
+            line-height: 1.8;
+        }
+
+        .folder-icon {
+            color: var(--warning-color);
+            margin-right: 0.5rem;
+        }
+
+        .file-icon {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+            .service-card:hover {
+                border-color: var(--primary-color);
+                transform: translateY(-4px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            }
+
+            .service-card h4 {
+                color: var(--primary-color);
+                margin-bottom: 1rem;
+                font-size: 1.25rem;
+            }
+
+        .package-list {
+            background-color: var(--code-bg);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+            .package-list li {
+                margin: 0.5rem 0;
+                padding-left: 1.5rem;
+            }
+
+        .code-block {
+            background-color: var(--dark-bg);
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        .flow-diagram {
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .flow-step {
+            background-color: var(--code-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 1rem auto;
+            max-width: 600px;
+            position: relative;
+        }
+
+            .flow-step::after {
+                content: '↓';
+                position: absolute;
+                bottom: -30px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-size: 1.5rem;
+                color: var(--primary-color);
+            }
+
+            .flow-step:last-child::after {
+                display: none;
+            }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin: 0.25rem;
+        }
+
+        .badge-primary {
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+        }
+
+        .badge-secondary {
+            background-color: rgba(124, 58, 237, 0.1);
+            color: var(--secondary-color);
+        }
+
+        .badge-success {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--accent-color);
+        }
+
+        .badge-warning {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--warning-color);
+        }
+
+        .badge-danger {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--danger-color);
+        }
+
+        .communication-diagram {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+            padding: 2rem;
+            background-color: var(--code-bg);
+            border-radius: 0.75rem;
+        }
+
+        .comm-node {
+            background-color: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 0.5rem;
+            padding: 1rem 2rem;
+            text-align: center;
+            min-width: 150px;
+            position: relative;
+        }
+
+        .comm-arrow {
+            position: absolute;
+            top: 50%;
+            right: -40px;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--code-bg);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            vertical-align: middle;
+            margin-right: 0.5rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+            .tab:hover {
+                color: var(--primary-color);
+            }
+
+            .tab.active {
+                color: var(--primary-color);
+                border-bottom-color: var(--primary-color);
+            }
+
+        .tab-content {
+            display: none;
+        }
+
+            .tab-content.active {
+                display: block;
+            }
+
+        .highlight {
+            background-color: rgba(37, 99, 235, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🚀 CleanSyncPro Microservices Architecture</h1>
+            <p class="subtitle">Complete guide for developers on structure, databases, packages, and communication patterns</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#structure">📁 Structure</a></li>
+                <li><a href="#databases">🗄️ Databases</a></li>
+                <li><a href="#packages">📦 Packages</a></li>
+                <li><a href="#communication">🔄 Communication</a></li>
+                <li><a href="#building-blocks">🧱 Building Blocks</a></li>
+                <li><a href="#request-flow">📊 Request Flow</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Folder Structure Section -->
+        <section id="structure">
+            <h2>📁 Project Structure Overview</h2>
+
+            <div class="card">
+                <h3>Complete Folder Structure</h3>
+                <div class="folder-structure">
+<pre>CleanSyncPro/
+├── 📁 src/
+│   ├── 📁 ApiGateway/
+│   │   └── 📁 CleanSync.Gateway/
+│   │       ├── 📄 Program.cs
+│   │       ├── 📄 ocelot.json
+│   │       └── 📁 Middleware/
+│   ├── 📁 Services/
+│   │   ├── 📁 Identity/
+│   │   │   ├── 📁 CleanSync.Identity.API/
+│   │   │   │   ├── 📁 Controllers/
+│   │   │   │   ├── 📄 Program.cs
+│   │   │   │   └── 📄 Startup.cs
+│   │   │   ├── 📁 CleanSync.Identity.Application/
+│   │   │   ├── 📁 CleanSync.Identity.Domain/
+│   │   │   └── 📁 CleanSync.Identity.Infrastructure/
+│   │   │       ├── 📁 Data/
+│   │   │       ├── 📁 Repositories/
+│   │   │       └── 📁 External/
+│   │   ├── 📁 Worker/
+│   │   ├── 📁 Booking/
+│   │   ├── 📁 Payment/
+│   │   └── 📁 Analytics/
+│   │       └── (All similar structure as Identity)
+│   ├── 📁 BuildingBlocks/
+│   │   ├── 📁 CleanSync.Common/
+│   │   └── 📁 CleanSync.EventBus/
+├── 📁 RabbitMQ/
+│   └── 📁 CleanSync.Logging/
+├── 📁 Web/
+│   └── 📁 CleanSync.WebApp/
+├── 📁 tests/
+│   ├── 📁 UnitTests/
+│   ├── 📁 IntegrationTests/
+│   └── 📁 FunctionalTests/
+├── 📄 docker-compose.yml
+├── 📄 CleanSyncPro.sln
+└── 📄 README.md</pre>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="service-card">
+                    <h4>🌐 API Gateway</h4>
+                    <p><strong>Purpose:</strong> Single entry point for all client requests</p>
+                    <ul>
+                        <li>Routes requests to appropriate microservices</li>
+                        <li>Handles authentication and authorization</li>
+                        <li>Implements rate limiting and load balancing</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h4>🔧 Services</h4>
+                    <p><strong>Purpose:</strong> Core business logic microservices</p>
+                    <ul>
+                        <li>Each service is independently deployable</li>
+                        <li>Follows Clean Architecture principles</li>
+                        <li>Has its own database (Database per Service pattern)</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h4>🧱 BuildingBlocks</h4>
+                    <p><strong>Purpose:</strong> Shared libraries and common functionality</p>
+                    <ul>
+                        <li>Common interfaces and base classes</li>
+                        <li>Event bus abstractions</li>
+                        <li>Shared utilities and extensions</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Database Configuration Section -->
+        <section id="databases">
+            <h2>🗄️ Database Configuration</h2>
+
+            <div class="card">
+                <h3>Database Setup for Each Service</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Database Name</th>
+                            <th>Connection String Key</th>
+                            <th>DbContext Location</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge badge-primary">Identity</span></td>
+                            <td>CleanSync_Identity</td>
+                            <td>IdentityConnection</td>
+                            <td>Infrastructure/Data/IdentityDbContext.cs</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-secondary">Worker</span></td>
+                            <td>CleanSync_Worker</td>
+                            <td>WorkerConnection</td>
+                            <td>Infrastructure/Data/WorkerDbContext.cs</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-success">Booking</span></td>
+                            <td>CleanSync_Booking</td>
+                            <td>BookingConnection</td>
+                            <td>Infrastructure/Data/BookingDbContext.cs</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-warning">Payment</span></td>
+                            <td>CleanSync_Payment</td>
+                            <td>PaymentConnection</td>
+                            <td>Infrastructure/Data/PaymentDbContext.cs</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-danger">Analytics</span></td>
+                            <td>CleanSync_Analytics</td>
+                            <td>AnalyticsConnection</td>
+                            <td>Infrastructure/Data/AnalyticsDbContext.cs</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Migration Commands</h4>
+                <div class="code-block">
+                    # Navigate to Infrastructure project
+                    cd src/Services/Identity/CleanSync.Identity.Infrastructure
+
+                    # Add migration
+                    dotnet ef migrations add InitialCreate -s ../CleanSync.Identity.API
+
+                    # Update database
+                    dotnet ef database update -s ../CleanSync.Identity.API
+
+                    # For other services, repeat with respective paths
+                </div>
+
+                <h4>Example DbContext Configuration</h4>
+                <div class="code-block">
+                    // In Infrastructure/Data/IdentityDbContext.cs
+                    public class IdentityDbContext : DbContext
+                    {
+                    public IdentityDbContext(DbContextOptions&lt;IdentityDbContext&gt; options)
+                    : base(options) { }
+
+                    public DbSet&lt;User&gt; Users { get; set; }
+                    public DbSet&lt;Role&gt; Roles { get; set; }
+                    public DbSet&lt;UserRole&gt; UserRoles { get; set; }
+
+                    protected override void OnModelCreating(ModelBuilder modelBuilder)
+                    {
+                    base.OnModelCreating(modelBuilder);
+                    modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+                    }
+                    }
+
+                    // In API/Startup.cs or Program.cs
+                    services.AddDbContext&lt;IdentityDbContext&gt;(options =&gt;
+                    options.UseSqlServer(Configuration.GetConnectionString("IdentityConnection")));
+                </div>
+            </div>
+        </section>
+
+        <!-- Packages Section -->
+        <section id="packages">
+            <h2>📦 Package Distribution by Layer</h2>
+
+            <div class="grid">
+                <div class="service-card">
+                    <h4>🎯 API Layer</h4>
+                    <div class="package-list">
+                        <ul>
+                            <li><code>Microsoft.AspNetCore.App</code></li>
+                            <li><code>Swashbuckle.AspNetCore</code></li>
+                            <li><code>Microsoft.AspNetCore.Authentication.JwtBearer</code></li>
+                            <li><code>Serilog.AspNetCore</code></li>
+                            <li><code>Microsoft.AspNetCore.Mvc.Versioning</code></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h4>📋 Application Layer</h4>
+                    <div class="package-list">
+                        <ul>
+                            <li><code>MediatR</code></li>
+                            <li><code>AutoMapper</code></li>
+                            <li><code>FluentValidation</code></li>
+                            <li><code>Microsoft.Extensions.Logging.Abstractions</code></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h4>💼 Domain Layer</h4>
+                    <div class="package-list">
+                        <ul>
+                            <li>No external packages (keep it clean!)</li>
+                            <li>Only .NET standard libraries</li>
+                            <li>Domain entities and interfaces</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h4>🏗️ Infrastructure Layer</h4>
+                    <div class="package-list">
+                        <ul>
+                            <li><code>Microsoft.EntityFrameworkCore.SqlServer</code></li>
+                            <li><code>Microsoft.EntityFrameworkCore.Tools</code></li>
+                            <li><code>Dapper</code> (for complex queries)</li>
+                            <li><code>StackExchange.Redis</code></li>
+                            <li><code>RabbitMQ.Client</code></li>
+                            <li><code>Polly</code> (resilience)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Package Installation Example</h3>
+                <div class="code-block">
+                    # API Project
+                    cd src/Services/Identity/CleanSync.Identity.API
+                    dotnet add package Swashbuckle.AspNetCore
+                    dotnet add package Microsoft.AspNetCore.Authentication.JwtBearer
+                    dotnet add package Serilog.AspNetCore
+
+                    # Application Project
+                    cd ../CleanSync.Identity.Application
+                    dotnet add package MediatR
+                    dotnet add package AutoMapper.Extensions.Microsoft.DependencyInjection
+                    dotnet add package FluentValidation.DependencyInjectionExtensions
+
+                    # Infrastructure Project
+                    cd ../CleanSync.Identity.Infrastructure
+                    dotnet add package Microsoft.EntityFrameworkCore.SqlServer
+                    dotnet add package Microsoft.EntityFrameworkCore.Tools
+                    dotnet add package StackExchange.Redis
+                </div>
+            </div>
+        </section>
+
+        <!-- Communication Section -->
+        <section id="communication">
+            <h2>🔄 Service Communication Patterns</h2>
+
+            <div class="card">
+                <h3>Communication Methods</h3>
+
+                <div class="tabs">
+                    <div class="tab active" onclick="showTab('sync-comm')">Synchronous</div>
+                    <div class="tab" onclick="showTab('async-comm')">Asynchronous</div>
+                    <div class="tab" onclick="showTab('data-sync')">Data Synchronization</div>
+                </div>
+
+                <div id="sync-comm" class="tab-content active">
+                    <h4>HTTP/REST Communication</h4>
+                    <p>Used for real-time queries and immediate responses</p>
+
+                    <div class="code-block">
+                        // In Application Layer - HTTP Client Service
+                        public interface IBookingServiceClient
+                        {
+                        Task&lt;BookingDto&gt; GetBookingAsync(Guid bookingId);
+                        }
+
+                        // In Infrastructure Layer - Implementation
+                        public class BookingServiceClient : IBookingServiceClient
+                        {
+                        private readonly HttpClient _httpClient;
+
+                        public BookingServiceClient(HttpClient httpClient)
+                        {
+                        _httpClient = httpClient;
+                        _httpClient.BaseAddress = new Uri("http://booking-service/");
+                        }
+
+                        public async Task&lt;BookingDto&gt; GetBookingAsync(Guid bookingId)
+                        {
+                        var response = await _httpClient.GetAsync($"api/bookings/{bookingId}");
+                        response.EnsureSuccessStatusCode();
+                        return await response.Content.ReadFromJsonAsync&lt;BookingDto&gt;();
+                        }
+                        }
+
+                        // In Startup.cs - Registration
+                        services.AddHttpClient&lt;IBookingServiceClient, BookingServiceClient&gt;()
+                        .AddPolicyHandler(GetRetryPolicy())
+                        .AddPolicyHandler(GetCircuitBreakerPolicy());
+                    </div>
+                </div>
+
+                <div id="async-comm" class="tab-content">
+                    <h4>Event-Driven Communication (RabbitMQ)</h4>
+                    <p>Used for decoupled, eventual consistency scenarios</p>
+
+                    <div class="code-block">
+                        // Event Definition in BuildingBlocks
+                        public class BookingCreatedEvent : IntegrationEvent
+                        {
+                        public Guid BookingId { get; set; }
+                        public Guid CustomerId { get; set; }
+                        public DateTime BookingDate { get; set; }
+                        public decimal TotalAmount { get; set; }
+                        }
+
+                        // Publishing an Event (Booking Service)
+                        public class CreateBookingCommandHandler : IRequestHandler&lt;CreateBookingCommand, BookingDto&gt;
+                        {
+                        private readonly IEventBus _eventBus;
+
+                        public async Task&lt;BookingDto&gt; Handle(CreateBookingCommand request, CancellationToken cancellationToken)
+                        {
+                        // Create booking logic...
+
+                        var @event = new BookingCreatedEvent
+                        {
+                        BookingId = booking.Id,
+                        CustomerId = booking.CustomerId,
+                        BookingDate = booking.BookingDate,
+                        TotalAmount = booking.TotalAmount
+                        };
+
+                        await _eventBus.PublishAsync(@event);
+
+                        return bookingDto;
+                        }
+                        }
+
+                        // Subscribing to Event (Analytics Service)
+                        public class BookingCreatedEventHandler : IIntegrationEventHandler&lt;BookingCreatedEvent&gt;
+                        {
+                        private readonly IAnalyticsRepository _repository;
+
+                        public async Task Handle(BookingCreatedEvent @event)
+                        {
+                        // Update analytics data
+                        await _repository.IncrementBookingCountAsync(@event.CustomerId);
+                        await _repository.UpdateRevenueAsync(@event.TotalAmount);
+                        }
+                        }
+                    </div>
+                </div>
+
+                <div id="data-sync" class="tab-content">
+                    <h4>Data Synchronization Strategies</h4>
+
+                    <div class="communication-diagram">
+                        <div class="comm-node">
+                            <strong>Identity Service</strong>
+                            <p>Master of User Data</p>
+                            <span class="comm-arrow">→</span>
+                        </div>
+                        <div class="comm-node">
+                            <strong>Event Bus</strong>
+                            <p>UserUpdatedEvent</p>
+                            <span class="comm-arrow">→</span>
+                        </div>
+                        <div class="comm-node">
+                            <strong>Other Services</strong>
+                            <p>Update Local Cache</p>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        // Sharing User Data Example
+                        // When user updates profile in Identity Service:
+                        public class UpdateUserCommandHandler : IRequestHandler&lt;UpdateUserCommand&gt;
+                        {
+                        public async Task Handle(UpdateUserCommand request, CancellationToken cancellationToken)
+                        {
+                        // Update user in database
+
+                        // Publish event for other services
+                        await _eventBus.PublishAsync(new UserUpdatedEvent
+                        {
+                        UserId = user.Id,
+                        Email = user.Email,
+                        Name = user.Name,
+                        PhoneNumber = user.PhoneNumber
+                        });
+                        }
+                        }
+
+                        // Analytics Service maintains a read-only copy
+                        public class UserUpdatedEventHandler : IIntegrationEventHandler&lt;UserUpdatedEvent&gt;
+                        {
+                        public async Task Handle(UserUpdatedEvent @event)
+                        {
+                        var userSummary = await _repository.GetUserSummaryAsync(@event.UserId);
+                        if (userSummary != null)
+                        {
+                        userSummary.Email = @event.Email;
+                        userSummary.Name = @event.Name;
+                        await _repository.UpdateUserSummaryAsync(userSummary);
+                        }
+                        else
+                        {
+                        await _repository.CreateUserSummaryAsync(new UserSummary
+                        {
+                        UserId = @event.UserId,
+                        Email = @event.Email,
+                        Name = @event.Name
+                        });
+                        }
+                        }
+                        }
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Building Blocks Section -->
+        <section id="building-blocks">
+            <h2>🧱 Building Blocks Organization</h2>
+
+            <div class="card">
+                <h3>Shared Components Structure</h3>
+
+                <div class="folder-structure">
+<pre>📁 BuildingBlocks/
+├── 📁 CleanSync.Common/
+│   ├── 📁 Abstractions/
+│   │   ├── IRepository.cs
+│   │   ├── IUnitOfWork.cs
+│   │   └── IEventBus.cs
+│   ├── 📁 Extensions/
+│   │   ├── StringExtensions.cs
+│   │   ├── DateTimeExtensions.cs
+│   │   └── EnumerableExtensions.cs
+│   ├── 📁 Exceptions/
+│   │   ├── DomainException.cs
+│   │   ├── NotFoundException.cs
+│   │   └── ValidationException.cs
+│   └── 📁 Utilities/
+│       ├── DateTimeProvider.cs
+│       └── GuidGenerator.cs
+├── 📁 CleanSync.EventBus/
+│   ├── 📁 Abstractions/
+│   │   ├── IEventBus.cs
+│   │   ├── IIntegrationEvent.cs
+│   │   └── IEventHandler.cs
+│   ├── 📁 Events/
+│   │   └── IntegrationEvent.cs
+│   └── 📁 RabbitMQ/
+│       ├── RabbitMQEventBus.cs
+│       └── RabbitMQConnection.cs
+└── 📁 CleanSync.Logging/
+    ├── LoggingExtensions.cs
+    └── CorrelationIdMiddleware.cs</pre>
+                </div>
+
+                <h4>Best Practices for Building Blocks</h4>
+                <div class="grid">
+                    <div class="service-card">
+                        <h4>✅ Do's</h4>
+                        <ul>
+                            <li>Keep interfaces generic and reusable</li>
+                            <li>Avoid business logic - only infrastructure concerns</li>
+                            <li>Use abstractions for external dependencies</li>
+                            <li>Document all public APIs</li>
+                            <li>Version carefully - many services depend on these</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card">
+                        <h4>❌ Don'ts</h4>
+                        <ul>
+                            <li>Don't reference domain entities</li>
+                            <li>Avoid service-specific implementations</li>
+                            <li>Don't create circular dependencies</li>
+                            <li>Avoid frequent breaking changes</li>
+                            <li>Don't over-engineer - keep it simple</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h4>Example: Generic Repository Interface</h4>
+                <div class="code-block">
+                    // In CleanSync.Common/Abstractions/IRepository.cs
+                    public interface IRepository&lt;T&gt; where T : class, IAggregateRoot
+                    {
+                    IUnitOfWork UnitOfWork { get; }
+
+                    Task&lt;T&gt; GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
+                    Task&lt;IEnumerable&lt;T&gt;&gt; GetAllAsync(CancellationToken cancellationToken = default);
+                    Task&lt;IEnumerable&lt;T&gt;&gt; GetAsync(Expression&lt;Func&lt;T, bool&gt;&gt; predicate, CancellationToken cancellationToken = default);
+
+                    Task AddAsync(T entity, CancellationToken cancellationToken = default);
+                    void Update(T entity);
+                    void Remove(T entity);
+                    }
+
+                    // In CleanSync.Common/Abstractions/IUnitOfWork.cs
+                    public interface IUnitOfWork : IDisposable
+                    {
+                    Task&lt;int&gt; SaveChangesAsync(CancellationToken cancellationToken = default);
+                    Task&lt;bool&gt; SaveEntitiesAsync(CancellationToken cancellationToken = default);
+                    }
+                </div>
+            </div>
+        </section>
+
+        <!-- Request Flow Section -->
+        <section id="request-flow">
+            <h2>📊 Typical Request Flows</h2>
+
+            <div class="card">
+                <h3>User Login Flow</h3>
+                <div class="flow-diagram">
+                    <div class="flow-step">
+                        <strong>1. Client Application</strong>
+                        <p>User enters credentials and submits login form</p>
+                        <code>POST /api/v1/identity/login</code>
+                    </div>
+
+                    <div class="flow-step">
+                        <strong>2. API Gateway</strong>
+                        <p>Routes request to Identity Service</p>
+                        <span class="badge badge-primary">No Auth Required</span>
+                    </div>
+
+                    <div class="flow-step">
+                        <strong>3. Identity Service - API Layer</strong>
+                        <p>Receives request in LoginController</p>
+                        <code>Validates request model</code>
+                    </div>
+
+                    <div class="flow-step">
+                        <strong>4. Identity Service - Application Layer</strong>
+                        <p>LoginCommandHandler processes the request</p>
+                        <code>Validates credentials against database</code>
+                    </div>
+
+                    <div class="flow-step">
+                        <strong>5. Identity Service - Infrastructure Layer</strong>
+                        <p>UserRepository queries the database</p>
+                        <code>Generates JWT token if valid</code>
+                    </div>
+
+                    <div class="flow-step">
+                        <strong>6. Response</strong>
+                        <p>Returns JWT token and user info to client</p>
+                        <span class="badge badge-success">200 OK</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Booking Creation Flow</h3>
+                <div class="flow-diagram">
+                    <div class="flow-step">
+                        <strong>1. Client Application</strong>
+                        <p>User selects service and time slot</p>
+                        <code>POST /api/v1/bookings</code>
+                    </div>
+
+                    <div class="flow-step">
+                        <strong>2. API Gateway</strong>
+                        <p>Validates JWT token and routes to Booking Service</p>
+                        <span class="badge badge-warning">Auth Required</span>
+                    </div>
+
+                    <div class="flow-step">
+                        <strong>3. Booking Service</strong>
+                        <p>Creates booking and assigns worker</p>
+                        <code>Publishes BookingCreatedEvent</code>
+                    </div>
+
+                    <div class="flow-step">
+                        <strong>4. Event Bus (RabbitMQ)</strong>
+                        <p>Distributes event to subscribers</p>
+                        <span class="badge badge-secondary">Async</span>
+                    </div>
+
+                    <div class="flow-step">
+                        <strong>5. Multiple Services React</strong>
+                        <p><strong>Worker Service:</strong> Updates worker schedule</p>
+                        <p><strong>Payment Service:</strong> Prepares invoice</p>
+                        <p><strong>Analytics Service:</strong> Updates metrics</p>
+                    </div>
+
+                    <div class="flow-step">
+                        <strong>6. Response to Client</strong>
+                        <p>Booking confirmation returned immediately</p>
+                        <span class="badge badge-success">201 Created</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Cross-Service Data Query Example</h3>
+                <div class="code-block">
+                    // When Analytics Service needs booking details with user info:
+
+                    // 1. Analytics Service makes HTTP call to Booking Service
+                    var booking = await _bookingServiceClient.GetBookingAsync(bookingId);
+
+                    // 2. Analytics Service makes HTTP call to Identity Service
+                    var user = await _identityServiceClient.GetUserAsync(booking.UserId);
+
+                    // 3. Combine data for analytics report
+                    var bookingAnalytics = new BookingAnalytics
+                    {
+                    BookingId = booking.Id,
+                    UserName = user.Name,
+                    UserEmail = user.Email,
+                    ServiceType = booking.ServiceType,
+                    Amount = booking.TotalAmount,
+                    BookingDate = booking.BookingDate
+                    };
+
+                    // Note: For frequently accessed data, consider:
+                    // - Caching in Redis
+                    // - Maintaining read-only copies via events
+                    // - Using API Gateway aggregation
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary Section -->
+        <section id="summary">
+            <h2>📝 Quick Reference</h2>
+
+            <div class="card">
+                <h3>Development Checklist</h3>
+
+                <div class="grid">
+                    <div class="service-card">
+                        <h4>🚀 Starting a New Service</h4>
+                        <ol>
+                            <li>Create folder structure under <code>src/Services/{ServiceName}/</code></li>
+                            <li>Add 4 projects: API, Application, Domain, Infrastructure</li>
+                            <li>Install packages in appropriate layers</li>
+                            <li>Configure DbContext in Infrastructure</li>
+                            <li>Add connection string to appsettings.json</li>
+                            <li>Set up dependency injection in API project</li>
+                            <li>Create initial migration</li>
+                            <li>Add service to docker-compose.yml</li>
+                        </ol>
+                    </div>
+
+                    <div class="service-card">
+                        <h4>🔗 Integrating Services</h4>
+                        <ol>
+                            <li>Define integration events in BuildingBlocks</li>
+                            <li>Implement event handlers in consuming services</li>
+                            <li>Create HTTP clients for sync communication</li>
+                            <li>Add Polly policies for resilience</li>
+                            <li>Configure service discovery (if using)</li>
+                            <li>Update API Gateway routes</li>
+                            <li>Add health checks</li>
+                            <li>Update documentation</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Common Commands</h3>
+                <div class="code-block">
+                    # Create new service projects
+                    dotnet new webapi -n CleanSync.{Service}.API
+                    dotnet new classlib -n CleanSync.{Service}.Application
+                    dotnet new classlib -n CleanSync.{Service}.Domain
+                    dotnet new classlib -n CleanSync.{Service}.Infrastructure
+
+                    # Add project references
+                    dotnet add CleanSync.{Service}.API reference CleanSync.{Service}.Application
+                    dotnet add CleanSync.{Service}.Application reference CleanSync.{Service}.Domain
+                    dotnet add CleanSync.{Service}.Infrastructure reference CleanSync.{Service}.Domain
+                    dotnet add CleanSync.{Service}.API reference CleanSync.{Service}.Infrastructure
+
+                    # Add to solution
+                    dotnet sln add src/Services/{Service}/CleanSync.{Service}.API/CleanSync.{Service}.API.csproj
+                    dotnet sln add src/Services/{Service}/CleanSync.{Service}.Application/CleanSync.{Service}.Application.csproj
+                    dotnet sln add src/Services/{Service}/CleanSync.{Service}.Domain/CleanSync.{Service}.Domain.csproj
+                    dotnet sln add src/Services/{Service}/CleanSync.{Service}.Infrastructure/CleanSync.{Service}.Infrastructure.csproj
+
+                    # Run all services with Docker
+                    docker-compose up -d
+
+                    # View logs for a specific service
+                    docker-compose logs -f identity-service
+
+                    # Rebuild a specific service
+                    docker-compose up -d --build booking-service
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="background-color: var(--dark-bg); color: white; padding: 2rem 0; margin-top: 4rem;">
+        <div class="container">
+            <p style="text-align: center;">
+                🚀 CleanSyncPro Microservices Architecture Guide |
+                Built with Clean Architecture principles |
+                Last updated: <span id="lastUpdated"></span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        function showTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Set last updated date
+        document.getElementById('lastUpdated').textContent = new Date().toLocaleDateString();
+
+        // Add copy functionality to code blocks
+        document.querySelectorAll('.code-block').forEach(block => {
+            block.style.position = 'relative';
+
+            const copyButton = document.createElement('button');
+            copyButton.textContent = '📋 Copy';
+            copyButton.style.cssText = `
+                    position: absolute;
+                    top: 10px;
+                    right: 10px;
+                    padding: 5px 10px;
+                    background-color: var(--primary-color);
+                    color: white;
+                    border: none;
+                    border-radius: 4px;
+                    cursor: pointer;
+                    font-size: 12px;
+                `;
+
+            copyButton.addEventListener('click', () => {
+                const text = block.textContent.replace('📋 Copy', '').trim();
+                navigator.clipboard.writeText(text).then(() => {
+                    copyButton.textContent = '✅ Copied!';
+                    setTimeout(() => {
+                        copyButton.textContent = '📋 Copy';
+                    }, 2000);
+                });
+            });
+
+            block.appendChild(copyButton);
+        });
+
+        // Add interactive hover effects
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function () {
+                this.style.transform = 'translateY(-4px)';
+            });
+
+            card.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Print functionality
+        function printGuide() {
+            window.print();
+        }
+
+        // Add print button
+        const printButton = document.createElement('button');
+        printButton.textContent = '🖨️ Print Guide';
+        printButton.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                padding: 10px 20px;
+                background-color: var(--secondary-color);
+                color: white;
+                border: none;
+                border-radius: 50px;
+                cursor: pointer;
+                font-size: 14px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            `;
+        printButton.addEventListener('click', printGuide);
+        document.body.appendChild(printButton);
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,347 @@
+﻿@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_LayoutServices.cshtml";
+}
+
+@model CleanSync.WebApp.Models.Dtos.LoginDto
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success text-center">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<style>
+    body {
+        background-color: #f0f8ff;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .login-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 2rem;
+    }
+
+    .login-card {
+        background-color: #ffffff;
+        padding: 2rem 2.5rem;
+        border-radius: 12px;
+        width: 100%;
+        max-width: 450px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+        .login-card h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #003366;
+            font-weight: 600;
+        }
+
+    .form-group label {
+        font-weight: 500;
+    }
+
+    .form-control {
+        padding: 0.65rem;
+        font-size: 0.95rem;
+        border-radius: 6px;
+    }
+
+    .btn-primary {
+        background-color: #003366;
+        border: none;
+        font-size: 1rem;
+        padding: 0.65rem;
+        border-radius: 6px;
+    }
+
+        .btn-primary:hover {
+            background-color: #0055aa;
+        }
+
+    .btn-success {
+        background-color: #28a745;
+        border: none;
+        font-size: 1rem;
+        padding: 0.65rem;
+        border-radius: 6px;
+    }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+    .login-footer {
+        text-align: center;
+        margin-top: 1.25rem;
+        font-size: 0.95rem;
+    }
+
+        .login-footer a {
+            color: #003366;
+            text-decoration: none;
+        }
+
+            .login-footer a:hover {
+                text-decoration: underline;
+            }
+
+    .text-danger {
+        font-size: 0.9rem;
+    }
+
+    #otpSection {
+        margin-top: 1.5rem;
+    }
+
+    #login-error,
+    #otp-error {
+        font-weight: 500;
+    }
+</style>
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <h2>Welcome Back</h2>
+
+        <form id="loginForm">
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="form-control" id="email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <label asp-for="Password"></label>
+                <input asp-for="Password" type="password" class="form-control" id="password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <p class="text-danger mt-2 text-center" id="login-error"></p>
+
+            <button type="submit" class="btn btn-primary w-100 mt-3">Login</button>
+            <button type="button" id="googleLoginBtncustomer" class="btn btn-outline-danger mt-3">
+                <i class="fab fa-google me-2"></i> Login as Customer
+            </button>
+            <button type="button" id="googleLoginBtnworker" class="btn btn-outline-danger mt-3">
+                <i class="fab fa-google me-2"></i> Login as Worker
+            </button>
+
+
+
+            <div class="form-group d-none" id="otpSection">
+                <label for="otp" class="mt-4">Enter OTP</label>
+                <input type="text" class="form-control" id="otp" placeholder="Enter OTP" />
+                <p class="text-danger mt-2 text-center" id="otp-error"></p>
+                <button type="button" class="btn btn-success mt-3 w-100" id="verifyOtpBtn">Verify OTP</button>
+            </div>
+
+            <div class="login-footer">
+                Don't have an account? <a href="/Account/Register">Register here</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // 🔹 Cookie Helper Functions
+        function setCookie(name, value, days = 1, sameSite = 'Lax') {
+            let expires = "";
+            if (days) {
+                const date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = `${name}=${value || ""}${expires}; path=/; SameSite=${sameSite}`;
+            console.log(`🍪 Cookie set: ${name}`);
+        }
+
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for (let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+            }
+            return null;
+        }
+
+        // 🔹 Handle Google login buttons
+        $('#googleLoginBtncustomer').click(function () {
+            window.location.href = 'https://localhost:5001/api/Auth/google-login?provider=Google&userType=Customer';
+        });
+
+        $('#googleLoginBtnworker').click(function () {
+            window.location.href = 'https://localhost:5001/api/Auth/google-login?provider=Google&userType=Worker';
+        });
+
+        // 🔹 Check for JWT in query string after redirect from Google
+        $(document).ready(function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const token = urlParams.get("accessToken");
+            const role = urlParams.get("userType");
+
+            if (token && role) {
+                console.log("🔹 Received token from Google login redirect");
+
+                // 🔹 FIXED: Store in cookies instead of sessionStorage
+                setCookie('accessToken', token, 1);
+                setCookie('userType', role, 1);
+
+                // Clean up URL
+                const cleanUrl = window.location.origin + window.location.pathname;
+                window.history.replaceState({}, document.title, cleanUrl);
+
+                // Redirect based on role
+                if (role === "Customer") {
+                    window.location.href = "/Customer/Dashboard";
+                } else if (role === "Worker") {
+                    window.location.href = "/Worker/Dashboard";
+                } else if (role === "Admin") {
+                    window.location.href = "/Admin/dashboard";
+                }
+                else {
+                    window.location.href = "/Dashboard";
+                }
+            }
+        });
+
+        // 🔹 Email/Password login
+        let email = ''; // Store email globally for OTP verification
+
+                $('#loginForm').submit(function (e) {
+            e.preventDefault();
+
+            $('#login-error').text('').removeClass('text-success text-danger');
+            $('#otp-error').text('');
+            $('#otpSection').addClass('d-none');
+            $('#otp').val('');
+
+            email = $('#email').val().trim();
+            const password = $('#password').val().trim();
+
+            if (!email || !password) {
+                $('#login-error')
+                    .text('Please enter both email and password.')
+                    .removeClass('text-success')
+                    .addClass('text-danger');
+                return;
+            }
+
+            $.ajax({
+                type: 'POST',
+                url: '/Account/Login',
+                contentType: 'application/json',
+                data: JSON.stringify({ email: email, password: password }),
+                        success: function (response) {
+            console.log("✅ Login successful:", response);
+
+            const role = (response.userType || "").trim().toLowerCase();
+
+            if (role === "admin") {
+                // Admin: direct login
+                setCookie('accessToken', response.accessToken, 1);
+                setCookie('userType', "Admin", 1);
+
+                // Hide OTP section and remove message
+                $('#otpSection').addClass('d-none');
+                $('#login-error').text('');
+
+                // Redirect to Admin dashboard
+                window.location.href = "/Admin/dashboard";
+            } else {
+                // Customer/Worker: show OTP section
+                $('#otpSection').removeClass('d-none');
+                $('#login-error')
+                    .text(response.message || 'An OTP has been sent to your email.')
+                    .removeClass('text-danger')
+                    .addClass('text-success');
+            }
+        },
+                error: function (xhr) {
+                    const errMsg = xhr.responseJSON?.message || "Invalid email or password.";
+                    $('#login-error')
+                        .text(errMsg)
+                        .removeClass('text-success')
+                        .addClass('text-danger');
+                    $('#otpSection').addClass('d-none');
+                    console.warn("❌ Login failed:", xhr);
+                }
+            });
+        });
+
+
+         // 🔹 OTP verification - FIXED with correct cookie name
+        $('#verifyOtpBtn').click(function () {
+            const otp = $('#otp').val().trim();
+            $('#otp-error').text('');
+
+            if (!otp) {
+                $('#otp-error').text('Please enter the OTP sent to your email.');
+                return;
+            }
+
+            $.ajax({
+                type: 'POST',
+                url: '/Account/VerifyOtp',
+                contentType: 'application/json',
+                data: JSON.stringify({ email: email, OtpCode: otp }),
+                success: function (response) {
+                    console.log("✅ OTP verified. Response:", response);
+
+                    const token = response.accessToken;
+                    const role = response.userType ? response.userType.trim() : "";
+
+                    if (!token || !role) {
+                        $('#otp-error').text('Authentication failed - invalid response.');
+                        return;
+                    }
+
+                    // Store with correct cookie name to match Program.cs
+                    setCookie('accessToken', token, 1);  // ✅ Use 'accessToken' not 'authToken'
+                    setCookie('userType', role, 1);
+                    sessionStorage.setItem("accessToken", token);
+                    sessionStorage.setItem("userType", role);
+
+                    console.log("🍪 Auth stored - Role:", role);
+
+                    // Force a small delay to ensure cookies are set
+                    setTimeout(function() {
+                        if (role.toLowerCase() === "customer") {
+                            console.log("✅ Redirecting to Customer Dashboard");
+                            window.location.href = '/customer/dashboard';
+                        } else if (role.toLowerCase() === "worker") {
+                            console.log("✅ Redirecting to Worker Dashboard");
+                            window.location.href = '/worker/dashboard';
+                        } else {
+                            console.log("❌ Unknown role:", role);
+                            window.location.href = '/';
+                        }
+                    }, 100);
+                },
+                error: function (xhr) {
+                    const errMsg = xhr.responseJSON?.message || "OTP verification failed.";
+                    $('#otp-error').text(errMsg);
+                    console.error("❌ OTP verification failed:", xhr);
+                }
+            });
+        });
+    </script>
+}
+
+
+
+}
+
+}

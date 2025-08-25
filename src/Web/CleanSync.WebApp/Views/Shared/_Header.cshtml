@@ -1,0 +1,183 @@
+<header class="main-header-one">
+<!--Start Main Header One Top-->
+<div class="main-header-one__top">
+<div class="container">
+<div class="main-header-one__top-inner">
+<ul class="header-style1__contact">
+<li>
+
+    <div class="icon" style="gap: 8px;">
+        <i class="icon-clock-1"></i>
+        <span style="color: white;">8:00 am - 5:00 pm - Sat - Sun</span>
+        
+    </div>
+
+
+</li>
+
+<li>
+    <div class="icon" style="8px;">
+        <i class="icon-phone-call"></i>
+        <span  style="color: white;">+91 9876543221</span>
+    </div>
+
+</li>
+
+<li>
+    <div class="icon" style="gap: 8px;">
+        <i class="icon-placeholder"></i>
+        <span style="color: white;">Mumbai - 400093, Maharashtra</span>
+    </div>
+<div class="text">
+
+</div>
+</li>
+</ul>
+
+<div class="main-header-one__top-right">
+<div class="main-header__language-switcher">
+<div class="icon">
+<span class="icon-internet"></span>
+</div>
+
+<div class="language-switcher clearfix">
+<form action="#" class="clearfix">
+<div class="select-box clearfix">
+<select class="selectmenu wide">
+<option selected="selected">English</option>
+@*<option>France</option>
+<option>Germany</option>
+<option>Bangladesh</option>*@
+</select>
+</div>
+</form>
+</div>
+</div>
+@*<div class="header-style1__social-links">
+<a href="#"><i class="icon-facebook-app-symbol"></i></a>
+<a href="#"><i class="icon-twitter-1"></i></a>
+<a href="#"><i class="icon-linkedin-big-logo"></i></a>
+<a href="#"><i class="icon-instagram"></i></a>
+</div>*@
+</div>
+</div>
+</div>
+</div>
+<!--End Main Header One Top-->
+<!--Start Main Header One Bottom-->
+<div class="main-header-one__bottom">
+<nav class="main-menu">
+<div class="main-menu__wrapper">
+<div class="container">
+<div class="main-menu__wrapper-inner">
+<div class="main-header-one__bottom-left">
+<div class="logo-one">
+<a href="index.html"><img src="~/assets/images/resources/log_11.png" alt=""></a>
+</div>
+</div>
+
+<div class="main-header-one__bottom-middle">
+<div class="main-menu__main-menu-box">
+<a href="#" class="mobile-nav__toggler"><i class="fa fa-bars"></i></a>
+<ul class="main-menu__list">
+    <li class="dropdown megamenu"><a href="@Url.Action("Index", "Home")">Home</a></li>
+
+    <li class="dropdown">
+        <a href="@Url.Action("About", "Home")">About</a>
+        <ul class="shadow-box">
+            @*<li><a href="about-1.html">About 01</a></li>*@
+            @*<li><a href="about-2.html">About 02</a></li>
+                <li><a href="history.html">Our History</a></li>*@
+        </ul>
+    </li>
+
+    <li class="dropdown">
+        <a href="#">Services+</a>
+        <ul class="shadow-box">
+            <li class="dropdown">
+            </li>
+            <li><a asp-controller="Home" asp-action="HouseCleaning">House Cleaning</a></li>
+
+            <li><a asp-controller="Home" asp-action="OfficeCleaning">Office Cleaning</a></li>
+
+            <li><a asp-controller="Home" asp-action="CommercialCleaning">Commercial Cleaning</a></li>
+            <li><a asp-controller="Home" asp-action="ResidentialCleaning">Residential Cleaning</a></li>
+            <li><a asp-controller="Home" asp-action="Window">Window Cleaning</a></li>
+            <li><a asp-controller="Home" asp-action="CarpetCleaning">Carpet Cleaning</a></li>
+            <li><a asp-controller="Home" asp-action="Floor">Floor Cleaning</a></li>
+            <li><a asp-controller="Home" asp-action="Car">Car Cleaning</a></li>
+
+
+        </ul>
+    </li>
+
+
+    <li class="dropdown">
+        <a href="#">Pricing+</a>
+        <ul class="shadow-box">
+
+            <li><a href="@Url.Action("Pricing", "Home")">Pricing</a></li>
+            <li><a href="@Url.Action("PricingCalculator", "Home")">Pricing Calculator</a></li>
+
+        </ul>
+       
+    </li>
+    
+
+<li class="dropdown">
+<a href="@Url.Action("Contact", "Home")">Contact</a>
+<ul class="shadow-box">
+@*<li><a href="contact-1.html">Contact 01</a></li>*@
+@*<li><a href="contact-2.html">Contact 02</a></li>*@
+</ul>
+</li>
+</ul>
+</div>
+</div>
+
+<div class="main-header-one__bottom-right">
+<div class="header-search-box">
+<a href="#"
+class="main-menu__search open-search icon-search-interface-symbol"></a>
+</div>
+
+@*<div class="main-header__shop">
+<div class="icon-box">
+<a href="#">
+<i class="icon-shopping-bag"></i>
+</a>
+<div class="count">
+<span>0</span>
+</div>
+</div>
+</div>*@
+
+<div class="main-header__btn">
+<a asp-controller="Account" asp-action="login" class="thm-btn">
+Login
+<i class="icon-next"></i>
+<span class="hover-btn hover-bx"></span>
+<span class="hover-btn hover-bx2"></span>
+<span class="hover-btn hover-bx3"></span>
+<span class="hover-btn hover-bx4"></span>
+</a>
+</div>
+<div class="main-header__btn">
+<a asp-controller="Account" asp-action="Register" class="thm-btn">
+
+Sign Up
+<i class="icon-next"></i>
+<span class="hover-btn hover-bx"></span>
+<span class="hover-btn hover-bx2"></span>
+<span class="hover-btn hover-bx3"></span>
+<span class="hover-btn hover-bx4"></span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</nav>
+</div>
+<!--End Main Header One Bottom-->
+</header>

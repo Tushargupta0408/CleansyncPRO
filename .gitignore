@@ -1,0 +1,98 @@
+# --------------------------------------------------
+# Visual Studio / IDE Files
+# --------------------------------------------------
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.json.user
+*.resharper
+*.vssscc
+*.vspscc
+
+# --------------------------------------------------
+# Build results / Binaries
+# --------------------------------------------------
+[Bb]in/
+[Oo]bj/
+TestResults/
+*.log
+
+# --------------------------------------------------
+# NuGet / Package Management
+# --------------------------------------------------
+*.nupkg
+*.snupkg
+*.cache
+*.obj
+project.assets.json
+project.nuget.cache
+*.csproj.nuget.*
+
+# --------------------------------------------------
+# Compiler Generated Files / Build Artifacts
+# --------------------------------------------------
+*AssemblyInfo.cs
+*AssemblyInfoInputs.cache
+*GeneratedMSBuildEditorConfig.editorconfig
+
+# --------------------------------------------------
+# Debugger / Symbol Files
+# --------------------------------------------------
+*.pdb
+*.mdb
+
+# --------------------------------------------------
+# ASP.NET / Web Specific
+# --------------------------------------------------
+*.dbmdl
+*.dbml
+
+# Optional: ignore transformed config files (keep base only)
+# web.config.Debug
+# web.config.Release
+# web.*.config
+
+# --------------------------------------------------
+# Entity Framework Core Migrations
+# Uncomment if you DO NOT want to track migrations
+# Migrations/
+
+# --------------------------------------------------
+# User Secrets / Local Dev Settings
+# --------------------------------------------------
+secrets.json
+
+# --------------------------------------------------
+# OS-specific / Misc
+# --------------------------------------------------
+.DS_Store
+Thumbs.db
+
+# --------------------------------------------------
+# Environment Files
+# --------------------------------------------------
+.env
+.env.*
+
+# --------------------------------------------------
+# Logs / Temp Files
+# --------------------------------------------------
+logs/
+temp/
+tmp/
+
+# --------------------------------------------------
+# AppSettings (Optional: track only production/staging)
+# Uncomment if you don�t want to include them
+src/Services/Identity/CleanSync.Identity.API/obj/
+
+
+# --------------------------------------------------
+# Application Settings (contains secrets, don't commit)
+# --------------------------------------------------
+appsettings.json
+appsettings.Development.json
+appsettings.*.json

@@ -1,0 +1,1398 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Identity & Access Management System - Complete Flow</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10~/Dashboard/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        h2 {
+            color: #555;
+            border-bottom: 2px solid #2196f3;
+            padding-bottom: 10px;
+        }
+
+        .navigation {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .nav-button {
+            padding: 10px 20px;
+            margin: 5px;
+            background: #2196f3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+            .nav-button:hover {
+                background: #1976d2;
+            }
+
+            .nav-button.active-button {
+                background: #1565c0;
+            }
+
+        .diagram-container {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            min-height: 400px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .connection-legend {
+            background: #fffde7;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid #f9a825;
+        }
+
+        .connection-info {
+            background: #e3f2fd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #2196f3;
+        }
+
+        .implementation-notes {
+            background: #e8f5e9;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #4caf50;
+        }
+
+        .mermaid-container {
+            text-align: center;
+            overflow-x: auto;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .error-message {
+            color: red;
+            display: none;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin: 5px 0;
+        }
+
+        .security-warning {
+            background: #ffebee;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #ef5350;
+            color: #c62828;
+        }
+    </style>
+</head>
+<body>
+    <h1>Identity & Access Management System</h1>
+    <p class="subtitle">
+        Secure Authentication & Authorization for CleanSync Pro
+    </p>
+
+    <div class="navigation">
+        <button class="nav-button active-button"
+                onclick="showDiagram('overview')">
+            System Overview
+        </button>
+        <button class="nav-button" onclick="showDiagram('authentication')">
+            Authentication Flow
+        </button>
+        <button class="nav-button" onclick="showDiagram('mfa')">
+            Multi-Factor Auth
+        </button>
+        <button class="nav-button" onclick="showDiagram('rbac')">
+            Role-Based Access
+        </button>
+        <button class="nav-button" onclick="showDiagram('session')">
+            Session Security
+        </button>
+        <button class="nav-button" onclick="showDiagram('uml')">
+            UML Class Diagram
+        </button>
+    </div>
+
+    <div class="connection-legend">
+        <h3>🔗 Module Integration Points:</h3>
+        <p>
+            <strong>🔵 Authentication Flow</strong> |
+            <strong>🟢 Success Path</strong> | <strong>🔴 Security Alert</strong> |
+            <strong>🟣 API Integration</strong>
+        </p>
+        <p>
+            This module provides authentication services to: Worker Management,
+            Booking Engine, Payment System, and Analytics
+        </p>
+    </div>
+
+    <!-- Overview Diagram -->
+    <div id="overview" class="diagram-container active">
+        <h2>Identity & Access Management Overview</h2>
+        <div class="connection-info">
+            <strong>Core Components:</strong> User Registration, Authentication,
+            Authorization, Session Management, Security Monitoring
+        </div>
+        <div class="implementation-notes">
+            <strong>Implementation Order for Beginners:</strong>
+            <ol>
+                <li>Set up ASP.NET Identity with basic registration/login</li>
+                <li>Implement JWT token generation and validation</li>
+                <li>Add role-based authorization policies</li>
+                <li>Implement 2FA with email/SMS</li>
+                <li>Add session management and security features</li>
+            </ol>
+        </div>
+        <div class="error-message" id="overview-error"></div>
+        <div id="overview-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- Authentication Flow Diagram -->
+    <div id="authentication" class="diagram-container">
+        <h2>User Authentication Flow</h2>
+        <div class="connection-info">
+            <strong>Process:</strong> Registration → Email Verification → Login →
+            JWT Token Generation<br />
+            <strong>Security Features:</strong> Password complexity, Account
+            lockout, Email verification
+        </div>
+        <div class="implementation-notes">
+            <strong>Technical Implementation:</strong>
+            <ul>
+                <li>Use ASP.NET Identity UserManager for user creation</li>
+                <li>Configure password requirements in Startup.cs</li>
+                <li>Implement email service with SendGrid or SMTP</li>
+                <li>Generate JWT tokens with System.IdentityModel.Tokens.Jwt</li>
+            </ul>
+        </div>
+        <div class="security-warning">
+            <strong>⚠️ Security Note:</strong> Always hash passwords with
+            bcrypt/scrypt, never store plain text. Use HTTPS for all authentication
+            endpoints.
+        </div>
+        <div class="error-message" id="authentication-error"></div>
+        <div id="authentication-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- MFA Diagram -->
+    <div id="mfa" class="diagram-container">
+        <h2>Multi-Factor Authentication System</h2>
+        <div class="connection-info">
+            <strong>MFA Options:</strong> SMS OTP, Email OTP, Authenticator App
+            (TOTP), Backup Codes<br />
+            <strong>Advanced Features:</strong> Device fingerprinting, Trusted
+            devices, Rate limiting
+        </div>
+        <div class="implementation-notes">
+            <strong>Implementation Guide:</strong>
+            <ul>
+                <li>SMS OTP: Use Twilio API with 6-digit codes (5 min expiry)</li>
+                <li>
+                    TOTP: Implement with OtpSharp library for Google Authenticator
+                </li>
+                <li>Store backup codes encrypted with AES-256</li>
+                <li>Implement rate limiting with AspNetCoreRateLimit package</li>
+            </ul>
+        </div>
+        <div class="error-message" id="mfa-error"></div>
+        <div id="mfa-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- RBAC Diagram -->
+    <div id="rbac" class="diagram-container">
+        <h2>Role-Based Access Control (RBAC)</h2>
+        <div class="connection-info">
+            <strong>Role Hierarchy:</strong> Admin → Supervisor → Worker →
+            Customer<br />
+            <strong>Dynamic Features:</strong> Permission-based policies, Role
+            inheritance, Audit trails
+        </div>
+        <div class="implementation-notes">
+            <strong>ASP.NET Implementation:</strong>
+            <ul>
+                <li>Define roles in database: AspNetRoles table</li>
+                <li>Create custom authorization policies in Startup.cs</li>
+                <li>Use [Authorize(Roles = "Admin")] attribute on controllers</li>
+                <li>Implement IAuthorizationHandler for complex permissions</li>
+            </ul>
+        </div>
+        <div class="error-message" id="rbac-error"></div>
+        <div id="rbac-diagram" class="mermaid-container"></div>
+    </div>
+
+    <!-- Session Security Diagram -->
+    <div id="session" class="diagram-container">
+        <h2>Session Security Management</h2>
+        <div class="connection-info">
+            <strong>Security Features:</strong> JWT refresh tokens, Concurrent
+            session limits, Suspicious activity detection<br />
+            <strong>Monitoring:</strong> Login history, Device tracking, Geolocation
+            checks
+        </div>
+        <div class="implementation-notes">
+            <strong>JWT Token Management:</strong>
+            <ul>
+                <li>Access token: 15 min expiry, contains user claims</li>
+                <li>Refresh token: 7 days expiry, stored in secure cookie</li>
+                <li>Implement token rotation on each refresh</li>
+                <li>Store active sessions in Redis for quick validation</li>
+            </ul>
+        </div>
+        <div class="security-warning">
+            <strong>⚠️ Security Best Practice:</strong> Always validate tokens on
+            each request, implement token blacklisting for logout, and use secure
+            HttpOnly cookies for refresh tokens.
+        </div>
+        <div class="error-message" id="session-error"></div>
+        <div id="session-diagram" class="mermaid-container"></div>
+    </div>
+    <!-- UML Class Diagram -->
+    <div id="uml" class="diagram-container">
+        <h2>Identity & Access Management - UML Class Diagram</h2>
+        <div class="connection-info">
+            <strong>Design Pattern:</strong> Repository Pattern, Service Layer, JWT
+            Bearer Authentication<br />
+            <strong>Framework:</strong> ASP.NET Core Identity with custom extensions
+        </div>
+        <div class="implementation-notes">
+            <strong>Class Categories:</strong>
+            <ul>
+                <li>
+                    <strong>Identity Classes:</strong> Core user and role management
+                    entities
+                </li>
+                <li>
+                    <strong>Authentication Services:</strong> Handle login,
+                    registration, and token management
+                </li>
+                <li>
+                    <strong>MFA Services:</strong> Multi-factor authentication
+                    implementation
+                </li>
+                <li>
+                    <strong>Authorization Services:</strong> Role-based access control
+                    and policies
+                </li>
+                <li>
+                    <strong>Session Management:</strong> Active session tracking and
+                    security
+                </li>
+                <li>
+                    <strong>Audit & Monitoring:</strong> Security event logging and
+                    tracking
+                </li>
+            </ul>
+        </div>
+        <div class="error-message" id="uml-error"></div>
+        <div id="uml-diagram" class="mermaid-container"></div>
+    </div>
+
+    <script>
+        // Initialize mermaid
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: "default",
+            flowchart: {
+                htmlLabels: true,
+                curve: "linear",
+                rankSpacing: 70,
+                nodeSpacing: 50,
+                padding: 20,
+            },
+        });
+
+        // Store diagram definitions
+        const diagrams = {
+            overview: `flowchart TB
+                Start([Identity & Access Management]):::startEnd
+
+                %% Main Components
+                Start --> UserReg[User Registration]:::process
+                Start --> UserAuth[User Authentication]:::process
+                Start --> UserAuthz[User Authorization]:::process
+                Start --> SessionMgmt[Session Management]:::process
+
+                %% Registration Flow
+                UserReg --> RegProcess{Registration Type}:::decision
+                RegProcess -->|Customer| CustomerReg[Customer Registration<br/>- Email/Password<br/>- Profile Info]:::process
+                RegProcess -->|Worker| WorkerReg[Worker Registration<br/>- Extended Profile<br/>- Document Upload]:::process
+                RegProcess -->|Admin| AdminReg[Admin Registration<br/>- Manual Process<br/>- Super Admin Approval]:::process
+
+                %% Verification
+                CustomerReg --> EmailVerify[Email Verification]:::process
+                WorkerReg --> EmailVerify
+                AdminReg --> ManualVerify[Manual Verification]:::process
+
+                %% Authentication Entry
+                UserAuth --> LoginMethod{Login Method}:::decision
+                LoginMethod -->|Standard| StandardLogin[Username/Password]:::process
+                LoginMethod -->|Social| SocialLogin[OAuth2 Providers<br/>- Google<br/>- Microsoft]:::process
+                LoginMethod -->|SSO| SSOLogin[Single Sign-On]:::process
+
+                %% MFA Check
+                StandardLogin --> MFACheck{MFA Enabled?}:::decision
+                MFACheck -->|Yes| MFAProcess[Multi-Factor Auth]:::security
+                MFACheck -->|No| GenerateToken[Generate JWT Token]:::process
+                MFAProcess --> GenerateToken
+
+                %% Authorization
+                UserAuthz --> RoleCheck[Check User Role]:::process
+                RoleCheck --> PermissionCheck[Verify Permissions]:::process
+                PermissionCheck --> AccessDecision{Access Decision}:::decision
+                AccessDecision -->|Granted| AllowAccess[Allow Access]:::success
+                AccessDecision -->|Denied| DenyAccess[Deny Access]:::error
+
+                %% Session Management
+                SessionMgmt --> SessionCreate[Create Session]:::process
+                SessionCreate --> SessionMonitor[Monitor Activity]:::process
+                SessionMonitor --> SuspiciousCheck{Suspicious Activity?}:::decision
+                SuspiciousCheck -->|Yes| SecurityAlert[Security Alert<br/>- Lock Account<br/>- Notify User]:::error
+                SuspiciousCheck -->|No| SessionRefresh[Refresh Token]:::process
+
+                    %% Integration Points
+                GenerateToken --> TokenAPI[Token Service API]:::api
+                AllowAccess --> ModuleAccess[Grant Module Access<br/>- Worker Management<br/>- Booking Engine<br/>- Payment System]:::integration
+                SessionRefresh --> UpdateToken[Update Token Store]:::database
+
+                %% End States
+                EmailVerify --> End([User Activated]):::startEnd
+                ManualVerify --> End
+                TokenAPI --> End
+                ModuleAccess --> End
+                DenyAccess --> End
+                SecurityAlert --> End
+
+                %% Styling
+                classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+                classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+                classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+                classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+                classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+                classDef database fill:#777,stroke:#555,color:#fff
+                classDef integration fill:#9467bd,stroke:#7b4ea8,color:#fff
+                classDef api fill:#ff7f0e,stroke:#ff6600,color:#fff
+                classDef security fill:#e91e63,stroke:#c2185b,color:#fff`,
+
+            authentication: `flowchart TB
+                Start([User Authentication]):::startEnd
+
+                %% Registration Process
+                Start --> RegOrLogin{New User?}:::decision
+                RegOrLogin -->|Yes| Registration[User Registration]:::process
+                RegOrLogin -->|No| LoginPage[Login Page]:::interface
+
+                %% Registration Flow
+                Registration --> EnterDetails[Enter Details<br/>- Email<br/>- Password<br/>- Name<br/>- Phone]:::process
+                EnterDetails --> ValidateInput{Validate Input}:::decision
+                ValidateInput -->|Invalid| ShowErrors[Show Validation Errors<br/>- Email format<br/>- Password strength<br/>- Required fields]:::error
+                ValidateInput -->|Valid| CheckExisting{Email Exists?}:::decision
+                ShowErrors --> EnterDetails
+
+                CheckExisting -->|Yes| EmailTaken[Email Already Registered]:::error
+                CheckExisting -->|No| HashPassword[Hash Password<br/>BCrypt Algorithm<br/>Salt Rounds: 12]:::security
+                EmailTaken --> EnterDetails
+
+                HashPassword --> CreateUser[Create User Record<br/>- Store in Database<br/>- Generate UserID<br/>- Set Status: Pending]:::database
+                CreateUser --> SendVerification[Send Verification Email<br/>- Generate Token<br/>- 24hr Expiry<br/>- Secure Link]:::process
+
+                %% Email Verification
+                SendVerification --> AwaitVerification[Await Email Verification]:::process
+                AwaitVerification --> ClickLink{User Clicks Link}:::decision
+                ClickLink -->|Valid Token| ActivateAccount[Activate Account<br/>Status: Active]:::success
+                ClickLink -->|Expired Token| ResendOption[Show Resend Option]:::error
+                ResendOption --> SendVerification
+
+                %% Login Flow
+                LoginPage --> EnterCredentials[Enter Credentials<br/>- Email/Username<br/>- Password]:::process
+                EnterCredentials --> ValidateLogin{Validate Credentials}:::decision
+                ValidateLogin -->|Invalid| LoginError[Invalid Credentials<br/>Increment Failed Attempts]:::error
+
+                LoginError --> CheckLockout{Account Locked?}:::decision
+                CheckLockout -->|Yes| ShowLockout[Account Locked<br/>Show Unlock Time]:::error
+                CheckLockout -->|No| EnterCredentials
+
+                ValidateLogin -->|Valid| CheckStatus{Account Status}:::decision
+                CheckStatus -->|Inactive| ShowInactive[Account Not Verified]:::error
+                CheckStatus -->|Locked| ShowLocked[Account Locked]:::error
+                CheckStatus -->|Active| CheckMFA{MFA Required?}:::decision
+
+                %% Token Generation
+                CheckMFA -->|No| GenerateTokens[Generate Tokens<br/>- Access Token: 15min<br/>- Refresh Token: 7days<br/>- Include Claims]:::process
+                CheckMFA -->|Yes| InitiateMFA[Initiate MFA Process]:::security
+                InitiateMFA --> VerifyMFA{MFA Verified?}:::decision
+                VerifyMFA -->|Yes| GenerateTokens
+                VerifyMFA -->|No| MFAFailed[MFA Failed]:::error
+
+                GenerateTokens --> StoreRefresh[Store Refresh Token<br/>- Secure Cookie<br/>- HttpOnly Flag<br/>- SameSite: Strict]:::database
+                StoreRefresh --> LoginSuccess[Login Successful<br/>Redirect to Dashboard]:::success
+
+                %% Password Reset
+                ShowInactive --> ResendVerify[Resend Verification]:::process
+                ShowLocked --> PasswordReset[Password Reset Option]:::process
+                PasswordReset --> ResetFlow[Password Reset Flow<br/>- Send Reset Email<br/>- Secure Token<br/>- 1hr Expiry]:::process
+
+                %% End States
+                ActivateAccount --> End([User Authenticated]):::startEnd
+                LoginSuccess --> End
+                ShowLockout --> End
+                MFAFailed --> End
+                ResetFlow --> End
+                ResendVerify --> SendVerification
+
+                %% Styling
+                classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+                classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+                classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+                classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+                classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+                classDef database fill:#777,stroke:#555,color:#fff
+                classDef security fill:#e91e63,stroke:#c2185b,color:#fff
+                classDef interface fill:#6c757d,stroke:#545b62,color:#fff`,
+
+            mfa: `flowchart TB
+                Start([Multi-Factor Authentication]):::startEnd
+
+                %% MFA Entry
+                Start --> CheckMFAStatus{Check MFA Status}:::decision
+                CheckMFAStatus -->|Not Setup| SetupMFA[Setup MFA Options]:::process
+                CheckMFAStatus -->|Enabled| RequireMFA[Require MFA Verification]:::security
+
+                %% MFA Setup Flow
+                SetupMFA --> SelectMethod{Select MFA Method}:::decision
+                SelectMethod -->|SMS| SetupSMS[Setup SMS Authentication<br/>- Enter Phone Number<br/>- Verify Phone]:::process
+                SelectMethod -->|Email| SetupEmail[Setup Email Authentication<br/>- Confirm Email<br/>- Test Code]:::process
+                SelectMethod -->|TOTP| SetupTOTP[Setup Authenticator App<br/>- Generate Secret<br/>- Display QR Code]:::process
+
+                %% SMS Setup
+                SetupSMS --> ValidatePhone{Valid Phone?}:::decision
+                ValidatePhone -->|Invalid| PhoneError[Invalid Phone Format]:::error
+                ValidatePhone -->|Valid| SendSMSTest[Send Test SMS<br/>- 6-digit code<br/>- 5min expiry]:::process
+                PhoneError --> SetupSMS
+
+                SendSMSTest --> EnterSMSCode[Enter SMS Code]:::process
+                EnterSMSCode --> VerifySMSCode{Verify Code}:::decision
+                VerifySMSCode -->|Invalid| SMSError[Invalid Code]:::error
+                VerifySMSCode -->|Valid| SMSEnabled[SMS MFA Enabled]:::success
+                SMSError --> EnterSMSCode
+
+                %% Email Setup
+                SetupEmail --> SendEmailTest[Send Test Email<br/>- 6-digit code<br/>- 5min expiry]:::process
+                SendEmailTest --> EnterEmailCode[Enter Email Code]:::process
+                EnterEmailCode --> VerifyEmailCode{Verify Code}:::decision
+                VerifyEmailCode -->|Invalid| EmailError[Invalid Code]:::error
+                VerifyEmailCode -->|Valid| EmailEnabled[Email MFA Enabled]:::success
+                EmailError --> EnterEmailCode
+
+                %% TOTP Setup
+                SetupTOTP --> GenerateSecret[Generate TOTP Secret<br/>- Base32 Encoded<br/>- Store Encrypted]:::security
+                GenerateSecret --> DisplayQR[Display QR Code<br/>- Google Authenticator<br/>- Microsoft Authenticator<br/>- Authy]:::interface
+                DisplayQR --> EnterTOTPCode[Enter Code from App]:::process
+                EnterTOTPCode --> VerifyTOTPCode{Verify TOTP Code}:::decision
+                VerifyTOTPCode -->|Invalid| TOTPError[Invalid Code<br/>Check Time Sync]:::error
+                VerifyTOTPCode -->|Valid| TOTPEnabled[TOTP MFA Enabled]:::success
+                TOTPError --> EnterTOTPCode
+
+                %% Generate Backup Codes
+                SMSEnabled --> GenerateBackup[Generate Backup Codes<br/>- 10 codes<br/>- 8 characters each<br/>- One-time use]:::process
+                EmailEnabled --> GenerateBackup
+                TOTPEnabled --> GenerateBackup
+                GenerateBackup --> StoreBackup[Store Encrypted Codes<br/>- AES-256 Encryption<br/>- Secure Display Once]:::database
+
+                %% MFA Verification Flow
+                RequireMFA --> SelectVerifyMethod{Select Verification Method}:::decision
+                SelectVerifyMethod -->|SMS| SendSMSCode[Send SMS Code<br/>Rate Limited: 3/hour]:::process
+                SelectVerifyMethod -->|Email| SendEmailCode[Send Email Code<br/>Rate Limited: 5/hour]:::process
+                SelectVerifyMethod -->|TOTP| RequestTOTP[Request TOTP Code]:::process
+                SelectVerifyMethod -->|Backup| RequestBackup[Request Backup Code]:::process
+
+                %% Verification Process
+                SendSMSCode --> EnterCode[Enter Verification Code]:::process
+                SendEmailCode --> EnterCode
+                RequestTOTP --> EnterCode
+                RequestBackup --> EnterBackupCode[Enter Backup Code]:::process
+
+                EnterCode --> VerifyCode{Verify Code}:::decision
+                EnterBackupCode --> VerifyBackupCode{Verify Backup Code}:::decision
+
+                VerifyCode -->|Invalid| CheckAttempts{Check Attempts}:::decision
+                CheckAttempts -->|< 3| RetryCode[Retry Code Entry]:::error
+                CheckAttempts -->|>= 3| LockMFA[Lock MFA<br/>30 min timeout]:::error
+                RetryCode --> EnterCode
+
+                VerifyCode -->|Valid| MFASuccess[MFA Verification Success]:::success
+                VerifyBackupCode -->|Valid| MarkUsed[Mark Code as Used]:::database
+                VerifyBackupCode -->|Invalid| BackupError[Invalid Backup Code]:::error
+                MarkUsed --> MFASuccess
+
+                %% Device Trust
+                MFASuccess --> TrustDevice{Trust This Device?}:::decision
+                TrustDevice -->|Yes| SaveDevice[Save Device Fingerprint<br/>- Browser Info<br/>- IP Range<br/>- 30 day expiry]:::database
+                TrustDevice -->|No| ProceedLogin[Proceed to Login]:::success
+                SaveDevice --> ProceedLogin
+
+                %% End States
+                StoreBackup --> End([MFA Setup Complete]):::startEnd
+                ProceedLogin --> End
+                LockMFA --> End
+                BackupError --> EnterBackupCode
+
+                %% Styling
+                classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+                classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+                classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+                classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+                classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+                classDef database fill:#777,stroke:#555,color:#fff
+                classDef security fill:#e91e63,stroke:#c2185b,color:#fff
+                classDef interface fill:#6c757d,stroke:#545b62,color:#fff`,
+
+            rbac: `flowchart TB
+                Start([Role-Based Access Control]):::startEnd
+
+                %% RBAC Entry
+                Start --> UserRequest[User Request<br/>- API Call<br/>- Page Access<br/>- Action Request]:::process
+                UserRequest --> AuthCheck{Authenticated?}:::decision
+                AuthCheck -->|No| Unauthorized[401 Unauthorized]:::error
+                    AuthCheck -->|Yes| ExtractClaims[Extract JWT Claims<br/>- UserID<br/>- Roles<br/>- Permissions]:::process
+
+                %% Role Hierarchy
+                ExtractClaims --> CheckRole{Check User Role}:::decision
+                CheckRole -->|Admin| AdminAccess[Admin Permissions<br/>- Full System Access<br/>- User Management<br/>- System Config]:::success
+                CheckRole -->|Supervisor| SupervisorAccess[Supervisor Permissions<br/>- Worker Management<br/>- Report Access<br/>- Limited Config]:::success
+                CheckRole -->|Worker| WorkerAccess[Worker Permissions<br/>- Own Profile<br/>- Job Management<br/>- Schedule Access]:::process
+                CheckRole -->|Customer| CustomerAccess[Customer Permissions<br/>- Booking Access<br/>- Payment History<br/>- Profile Management]:::process
+
+                %% Permission Check
+                AdminAccess --> ResourceCheck[Check Resource Access]:::process
+                SupervisorAccess --> ResourceCheck
+                WorkerAccess --> ResourceCheck
+                CustomerAccess --> ResourceCheck
+
+                ResourceCheck --> PermissionEval{Evaluate Permissions}:::decision
+                PermissionEval -->|Has Permission| CheckPolicy[Check Additional Policies]:::process
+                PermissionEval -->|No Permission| DenyAccess[403 Forbidden]:::error
+
+                %% Policy Evaluation
+                CheckPolicy --> PolicyTypes{Policy Type}:::decision
+                PolicyTypes -->|Time-Based| TimePolicy[Check Time Restrictions<br/>- Working Hours<br/>- Timezone Check]:::process
+                PolicyTypes -->|Location-Based| LocationPolicy[Check Location<br/>- IP Range<br/>- Geofencing]:::process
+                PolicyTypes -->|Resource-Based| ResourcePolicy[Check Resource Owner<br/>- Own Data Only<br/>- Department Access]:::process
+                PolicyTypes -->|Custom| CustomPolicy[Custom Business Rules<br/>- Tenure Check<br/>- Performance Based]:::process
+
+                %% Policy Results
+                TimePolicy --> PolicyResult{Policy Satisfied?}:::decision
+                LocationPolicy --> PolicyResult
+                ResourcePolicy --> PolicyResult
+                CustomPolicy --> PolicyResult
+
+                PolicyResult -->|Yes| GrantAccess[Grant Access<br/>Log Access Event]:::success
+                PolicyResult -->|No| PolicyDeny[Policy Violation<br/>Log Denial Reason]:::error
+
+                %% Dynamic Role Assignment
+                CheckRole -->|Dynamic Check| DynamicRole[Check Dynamic Roles<br/>- Performance Tier<br/>- Temporary Elevation<br/>- Project Based]:::process
+                DynamicRole --> CalculateEffective[Calculate Effective Permissions<br/>- Base Role<br/>- Additional Grants<br/>- Temporary Permissions]:::process
+                CalculateEffective --> ResourceCheck
+
+                %% Admin Features
+                AdminAccess --> AdminFeatures{Admin Action}:::decision
+                AdminFeatures -->|Impersonate| Impersonate[Impersonate User<br/>- Audit Trail<br/>- Time Limited<br/>- Notification]:::security
+                AdminFeatures -->|Manage Roles| ManageRoles[Role Management<br/>- Create/Edit Roles<br/>- Assign Permissions<br/>- Set Hierarchy]:::process
+                AdminFeatures -->|Audit| ViewAudit[View Audit Logs<br/>- Access History<br/>- Permission Changes<br/>- Security Events]:::interface
+
+                %% Audit Trail
+                GrantAccess --> LogAccess[Log Access Event<br/>- Timestamp<br/>- User/Role<br/>- Resource<br/>- Action]:::database
+                PolicyDeny --> LogDenial[Log Denial Event<br/>- Reason<br/>- Policy Failed<br/>- Context]:::database
+                Impersonate --> LogImpersonate[Log Impersonation<br/>- Admin User<br/>- Target User<br/>- Duration]:::database
+
+                %% Permission Management
+                ManageRoles --> RoleAction{Role Action}:::decision
+                RoleAction -->|Create| CreateRole[Create New Role<br/>- Define Permissions<br/>- Set Hierarchy<br/>- Add Policies]:::process
+                RoleAction -->|Edit| EditRole[Edit Existing Role<br/>- Update Permissions<br/>- Change Policies]:::process
+                RoleAction -->|Delete| DeleteRole[Delete Role<br/>- Check Dependencies<br/>- Reassign Users]:::process
+
+                CreateRole --> ValidateRole{Validate Role}:::decision
+                EditRole --> ValidateRole
+                ValidateRole -->|Invalid| RoleError[Invalid Role Configuration]:::error
+                ValidateRole -->|Valid| SaveRole[Save Role Configuration]:::database
+
+                %% End States
+                LogAccess --> End([Access Granted]):::startEnd
+                LogDenial --> End
+                LogImpersonate --> End
+                SaveRole --> End
+                Unauthorized --> End
+                DenyAccess --> End
+                RoleError --> ManageRoles
+                DeleteRole --> SaveRole
+                ViewAudit --> End
+
+                %% Styling
+                classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+                classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+                classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+                classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+                classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+                classDef database fill:#777,stroke:#555,color:#fff
+                classDef security fill:#e91e63,stroke:#c2185b,color:#fff
+                classDef interface fill:#6c757d,stroke:#545b62,color:#fff`,
+
+            session: `flowchart TB
+                Start([Session Security Management]):::startEnd
+
+                %% Session Creation
+                Start --> LoginSuccess[User Login Successful]:::process
+                LoginSuccess --> CreateSession[Create New Session<br/>- Generate SessionID<br/>- Store Device Info<br/>- Set Expiry]:::process
+
+                CreateSession --> CheckConcurrent{Check Concurrent Sessions}:::decision
+                CheckConcurrent -->|Limit Exceeded| SessionLimit[Session Limit Reached]:::error
+                SessionLimit --> HandleLimit{Handle Limit}:::decision
+                HandleLimit -->|Terminate Oldest| TerminateOld[Terminate Oldest Session<br/>Notify User]:::process
+                HandleLimit -->|Block New| BlockNew[Block New Session]:::error
+
+                CheckConcurrent -->|Within Limit| StoreSession[Store Session Data<br/>- Redis Cache<br/>- Database Backup<br/>- Encrypted Storage]:::database
+                TerminateOld --> StoreSession
+
+                %% Token Management
+                StoreSession --> IssueTokens[Issue JWT Tokens<br/>- Access: 15min<br/>- Refresh: 7days<br/>- Sliding Expiry]:::security
+                IssueTokens --> SetCookies[Set Secure Cookies<br/>- HttpOnly: true<br/>- Secure: true<br/>- SameSite: Strict]:::process
+
+                %% Session Monitoring
+                SetCookies --> MonitorSession[Monitor Session Activity]:::process
+                MonitorSession --> ActivityCheck{Check Activity}:::decision
+
+                ActivityCheck -->|Normal| UpdateActivity[Update Last Activity<br/>- Timestamp<br/>- Action Type<br/>- IP Address]:::database
+                ActivityCheck -->|Suspicious| SuspiciousDetected[Suspicious Activity Detected]:::error
+
+                %% Suspicious Activity Types
+                SuspiciousDetected --> AnalyzeActivity{Analyze Activity Type}:::decision
+                AnalyzeActivity -->|Location Change| LocationAlert[Rapid Location Change<br/>- Different Country<br/>- VPN Detection]:::security
+                AnalyzeActivity -->|Velocity| VelocityAlert[High Request Rate<br/>- API Abuse<br/>- Potential Bot]:::security
+                AnalyzeActivity -->|Pattern| PatternAlert[Unusual Pattern<br/>- Access Times<br/>- Resource Access]:::security
+
+                %% Security Response
+                LocationAlert --> SecurityAction{Security Action}:::decision
+                VelocityAlert --> SecurityAction
+                PatternAlert --> SecurityAction
+
+                SecurityAction -->|Challenge| RequireReauth[Require Re-authentication<br/>- Password<br/>- MFA]:::process
+                SecurityAction -->|Lock| LockSession[Lock Session<br/>- Temporary Block<br/>- Admin Review]:::error
+                SecurityAction -->|Terminate| TerminateSession[Terminate Session<br/>- Revoke Tokens<br/>- Clear Cache]:::error
+
+                %% Token Refresh Flow
+                UpdateActivity --> TokenExpiry{Token Expiring?}:::decision
+                TokenExpiry -->|Yes| RefreshRequest[Refresh Token Request]:::process
+                TokenExpiry -->|No| ContinueSession[Continue Session]:::success
+
+                RefreshRequest --> ValidateRefresh{Validate Refresh Token}:::decision
+                ValidateRefresh -->|Invalid| InvalidRefresh[Invalid Refresh Token<br/>- Expired<br/>- Revoked<br/>- Tampered]:::error
+                ValidateRefresh -->|Valid| CheckBlacklist{Check Token Blacklist}:::decision
+
+                CheckBlacklist -->|Blacklisted| TokenRevoked[Token Revoked]:::error
+                CheckBlacklist -->|Valid| RotateTokens[Rotate Tokens<br/>- New Access Token<br/>- New Refresh Token<br/>- Invalidate Old]:::security
+
+                RotateTokens --> UpdateSession[Update Session Info<br/>- New Token IDs<br/>- Rotation Count<br/>- Last Refresh]:::database
+
+                %% Session Termination
+                ContinueSession --> IdleCheck{Check Idle Time}:::decision
+                IdleCheck -->|Idle Timeout| IdleTerminate[Terminate Idle Session<br/>- 30min idle<br/>- Clear Tokens]:::process
+                IdleCheck -->|Active| MonitorSession
+
+                %% Logout Flow
+                MonitorSession --> LogoutRequest{Logout Request?}:::decision
+                LogoutRequest -->|Yes| ProcessLogout[Process Logout<br/>- Revoke Tokens<br/>- Clear Session<br/>- Audit Log]:::process
+                LogoutRequest -->|No| MonitorSession
+
+                ProcessLogout --> BlacklistTokens[Add Tokens to Blacklist<br/>- Access Token<br/>- Refresh Token<br/>- Until Expiry]:::database
+                BlacklistTokens --> ClearSession[Clear Session Data<br/>- Redis Cache<br/>- Database<br/>- Client Cookies]:::process
+
+                %% Device Management
+                RequireReauth --> ReauthSuccess{Re-auth Success?}:::decision
+                ReauthSuccess -->|Yes| TrustDevice{Trust Device?}:::decision
+                ReauthSuccess -->|No| TerminateSession
+
+                TrustDevice -->|Yes| SaveTrustedDevice[Save Trusted Device<br/>- Device Fingerprint<br/>- 30 day trust<br/>- User Consent]:::database
+                TrustDevice -->|No| ContinueSession
+                SaveTrustedDevice --> ContinueSession
+
+                %% Audit and Logging
+                TerminateSession --> LogTermination[Log Session Termination<br/>- Reason<br/>- Security Event<br/>- User Notification]:::database
+                ClearSession --> LogLogout[Log Logout Event<br/>- Timestamp<br/>- IP Address<br/>- Session Duration]:::database
+                LockSession --> LogSecurity[Log Security Event<br/>- Threat Type<br/>- Response Action<br/>- Evidence]:::database
+
+                %% End States
+                LogTermination --> End([Session Ended]):::startEnd
+                LogLogout --> End
+                LogSecurity --> End
+                BlockNew --> End
+                InvalidRefresh --> End
+                TokenRevoked --> End
+                IdleTerminate --> End
+                UpdateSession --> ContinueSession
+
+                %% Styling
+                classDef startEnd fill:#4a90e2,stroke:#2c5aa0,color:#fff
+                classDef process fill:#5cb85c,stroke:#4cae4c,color:#fff
+                classDef decision fill:#f0ad4e,stroke:#eea236,color:#fff
+                classDef error fill:#d9534f,stroke:#d43f3a,color:#fff
+                classDef success fill:#5bc0de,stroke:#46b8da,color:#fff
+                classDef database fill:#777,stroke:#555,color:#fff
+                classDef security fill:#e91e63,stroke:#c2185b,color:#fff`,
+            uml: `classDiagram
+    class User {
+        <<Entity>>
+        +Guid UserId
+        +string Email
+        +string PhoneNumber
+        +string PasswordHash
+        +DateTime CreatedAt
+        +DateTime LastLoginAt
+        +bool IsEmailVerified
+        +bool IsPhoneVerified
+        +bool IsLocked
+        +int FailedLoginAttempts
+        +Login()
+        +Register()
+        +UpdateProfile()
+        +ChangePassword()
+    }
+
+    class Role {
+        <<Entity>>
+        +Guid RoleId
+        +string RoleName
+        +string Description
+        +int HierarchyLevel
+        +DateTime CreatedAt
+        +AssignPermissions()
+        +GetPermissions()
+    }
+
+    class Permission {
+        <<Entity>>
+        +Guid PermissionId
+        +string PermissionName
+        +string Resource
+        +string Action
+        +bool IsActive
+        +CheckAccess()
+    }
+
+    class AuthenticationService {
+        <<Service>>
+        +GenerateJWT()
+        +ValidateCredentials()
+        +RefreshToken()
+        +RevokeToken()
+        +InitiateMFA()
+        +ValidateMFA()
+        +GenerateBackupCodes()
+    }
+
+    class MFAProvider {
+        <<Abstract>>
+        +SendOTP()
+        +VerifyOTP()
+        +GetProviderType()
+    }
+
+    class SMSProvider {
+        <<Concrete>>
+        +string PhoneNumber
+        +SendSMS()
+        +ValidateSMSCode()
+        +CheckRateLimit()
+    }
+
+    class EmailProvider {
+        <<Concrete>>
+        +string EmailAddress
+        +SendEmail()
+        +ValidateEmailCode()
+        +CheckRateLimit()
+    }
+
+    class TOTPProvider {
+        <<Concrete>>
+        +string SecretKey
+        +GenerateQRCode()
+        +ValidateTOTP()
+        +GetTimeWindow()
+    }
+
+    class SessionManager {
+        <<Service>>
+        +Guid SessionId
+        +DateTime ExpiresAt
+        +string DeviceFingerprint
+        +string IPAddress
+        +CreateSession()
+        +ValidateSession()
+        +TerminateSession()
+        +CheckConcurrentSessions()
+        +DetectSuspiciousActivity()
+    }
+
+    class SecurityService {
+        <<Service>>
+        +CheckPasswordHistory()
+        +ValidatePasswordStrength()
+        +CheckBreachedPasswords()
+        +GenerateSecurityQuestions()
+        +InitiateLockdown()
+        +PerformVelocityCheck()
+    }
+
+    class AuditLog {
+        <<Entity>>
+        +Guid LogId
+        +Guid UserId
+        +string Action
+        +string IPAddress
+        +DateTime Timestamp
+        +string UserAgent
+        +Json Details
+        +LogActivity()
+        +GetUserHistory()
+    }
+
+    class RefreshToken {
+        <<Entity>>
+        +Guid TokenId
+        +string Token
+        +DateTime ExpiresAt
+        +bool IsRevoked
+        +string DeviceId
+        +RotateToken()
+        +RevokeToken()
+    }
+
+    class UserRole {
+        <<Junction>>
+        +Guid UserId
+        +Guid RoleId
+        +DateTime AssignedAt
+        +Guid AssignedBy
+        +bool IsActive
+    }
+
+    class RolePermission {
+        <<Junction>>
+        +Guid RoleId
+        +Guid PermissionId
+        +DateTime GrantedAt
+        +string PolicyAttributes
+    }
+
+    class PasswordHistory {
+        <<Entity>>
+        +Guid HistoryId
+        +Guid UserId
+        +string PasswordHash
+        +DateTime CreatedAt
+        +CheckReuse()
+    }
+
+    class TrustedDevice {
+        <<Entity>>
+        +Guid DeviceId
+        +Guid UserId
+        +string DeviceFingerprint
+        +string DeviceName
+        +DateTime TrustedAt
+        +DateTime LastUsedAt
+        +VerifyDevice()
+        +RemoveTrust()
+    }
+
+    User "1" -- "*" UserRole : has
+    Role "1" -- "*" UserRole : assigned to
+    Role "1" -- "*" RolePermission : contains
+    Permission "1" -- "*" RolePermission : granted to
+    User "1" -- "*" RefreshToken : owns
+    User "1" -- "*" AuditLog : generates
+    User "1" -- "*" PasswordHistory : maintains
+    User "1" -- "*" TrustedDevice : registers
+    User "1" -- "*" SessionManager : creates
+    
+    AuthenticationService ..> User : authenticates
+    AuthenticationService ..> MFAProvider : uses
+    AuthenticationService ..> SessionManager : manages
+    AuthenticationService ..> RefreshToken : generates
+    
+    MFAProvider <|-- SMSProvider : implements
+    MFAProvider <|-- EmailProvider : implements
+    MFAProvider <|-- TOTPProvider : implements
+    
+    SecurityService ..> PasswordHistory : validates
+    SecurityService ..> User : protects
+    SecurityService ..> AuditLog : logs to
+    
+    SessionManager ..> TrustedDevice : verifies
+    SessionManager ..> AuditLog : logs to
+
+    style User fill:#e1f5fe,stroke:#01579b,stroke-width:3px
+    style Role fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+    style Permission fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+    style UserRole fill:#fff8e1,stroke:#f57f17,stroke-width:2px
+    style RolePermission fill:#fff8e1,stroke:#f57f17,stroke-width:2px
+    
+    style AuthenticationService fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style SessionManager fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style SecurityService fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    
+    style MFAProvider fill:#f5f5f5,stroke:#424242,stroke-wi dth:2px
+    style SMSProvider fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+    style EmailProvider fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+    style TOTPProvider fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+    
+    style RefreshToken fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+    style AuditLog fill:#efebe9,stroke:#3e2723,stroke-width:2px
+    style PasswordHistory fill:#e0f2f1,stroke:#004d40,stroke-width:2px
+    style TrustedDevice fill:#ede7f6,stroke:#311b92,stroke-width:2px`
+
+           
+
+
+
+
+
+        };
+
+        // Function to render a specific diagram
+        async function renderDiagram(diagramId) {
+            const containerId = `${diagramId}-diagram`;
+            const errorId = `${diagramId}-error`;
+            const container = document.getElementById(containerId);
+            const errorContainer = document.getElementById(errorId);
+
+            // Clear previous content
+            container.innerHTML = "";
+            errorContainer.style.display = "none";
+            errorContainer.innerHTML = "";
+
+            try {
+                // Create a unique ID for this render
+                const graphId = `mermaid-${diagramId}-${Date.now()}`;
+                const graphDefinition = diagrams[diagramId];
+
+                if (!graphDefinition) {
+                    throw new Error(`Diagram definition not found for ${diagramId}`);
+                }
+
+                // Render the diagram
+                const { svg } = await mermaid.render(graphId, graphDefinition);
+                container.innerHTML = svg;
+
+                // Add zoom capability
+                addZoomCapability(containerId);
+            } catch (error) {
+                console.error(`Error rendering ${diagramId}:`, error);
+                errorContainer.style.display = "block";
+                errorContainer.innerHTML = `Error rendering diagram: ${error.message}`;
+            }
+        }
+
+        // Function to add zoom capability to diagrams
+        function addZoomCapability(containerId) {
+            const container = document.getElementById(containerId);
+            let scale = 1;
+
+            container.addEventListener("wheel", (e) => {
+                if (e.ctrlKey) {
+                    e.preventDefault();
+                    scale += e.deltaY > 0 ? -0.1 : 0.1;
+                    scale = Math.min(Math.max(0.5, scale), 2);
+                    const svg = container.querySelector("svg");
+                    if (svg) {
+                        svg.style.transform = `scale(${scale})`;
+                        svg.style.transformOrigin = "center";
+                    }
+                }
+            });
+        }
+
+        // Function to show a specific diagram
+        async function showDiagram(id) {
+            // Remove active class from all containers and buttons
+            document.querySelectorAll(".diagram-container").forEach((d) => {
+                d.classList.remove("active");
+            });
+            document.querySelectorAll(".nav-button").forEach((b) => {
+                b.classList.remove("active-button");
+            });
+
+            // Add active class to selected container and button
+            document.getElementById(id).classList.add("active");
+            event.target.classList.add("active-button");
+
+            // Render the selected diagram
+            await renderDiagram(id);
+        }
+
+        // Function to export diagram as image
+        function exportDiagram(diagramId) {
+            const svg = document.querySelector(`#${diagramId}-diagram svg`);
+            if (svg) {
+                const svgData = new XMLSerializer().serializeToString(svg);
+                const canvas = document.createElement("canvas");
+                const ctx = canvas.getContext("2d");
+                const img = new Image();
+
+                img.onload = function () {
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+                    const pngUrl = canvas.toDataURL("image/png");
+
+                    const downloadLink = document.createElement("a");
+                    downloadLink.href = pngUrl;
+                    downloadLink.download = `${diagramId}-diagram.png`;
+                    document.body.appendChild(downloadLink);
+                    downloadLink.click();
+                    document.body.removeChild(downloadLink);
+                };
+
+                img.src =
+                    "data:image/svg+xml;base64," +
+                    btoa(unescape(encodeURIComponent(svgData)));
+            }
+        }
+
+        // Initial render of overview diagram
+        window.addEventListener("DOMContentLoaded", async () => {
+            await renderDiagram("overview");
+
+            // Add export buttons dynamically
+            document.querySelectorAll(".diagram-container").forEach((container) => {
+                const exportBtn = document.createElement("button");
+                exportBtn.className = "nav-button";
+                exportBtn.style.marginTop = "10px";
+                exportBtn.textContent = "Export as Image";
+                exportBtn.onclick = () => exportDiagram(container.id);
+                container.appendChild(exportBtn);
+            });
+
+            // Add implementation code examples
+            addCodeExamples();
+        });
+
+        // Function to add code examples
+        function addCodeExamples() {
+            // Add collapsible code examples for each section
+            const codeExamples = {
+                overview: `
+// ASP.NET Core Startup.cs - Identity Configuration
+public void ConfigureServices(IServiceCollection services)
+{
+                services.AddDbContext<ApplicationDbContext>(options =>
+                    options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection")));
+
+                services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+                {
+                    // Password settings
+                    options.Password.RequireDigit = true;
+                    options.Password.RequiredLength = 8;
+                    options.Password.RequireNonAlphanumeric = true;
+
+                    // Lockout settings
+                    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(30);
+                    options.Lockout.MaxFailedAccessAttempts = 5;
+
+                    // User settings
+                    options.User.RequireUniqueEmail = true;
+                })
+                .AddEntityFrameworkStores<ApplicationDbContext>()
+                .AddDefaultTokenProviders();
+
+                // JWT Configuration
+                services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+                    .AddJwtBearer(options =>
+                    {
+                        options.TokenValidationParameters = new TokenValidationParameters
+                        {
+                            ValidateIssuer = true,
+                            ValidateAudience = true,
+                            ValidateLifetime = true,
+                            ValidateIssuerSigningKey = true,
+                            ValidIssuer = Configuration["Jwt:Issuer"],
+                            ValidAudience = Configuration["Jwt:Audience"],
+                            IssuerSigningKey = new SymmetricSecurityKey(
+                                Encoding.UTF8.GetBytes(Configuration["Jwt:Key"]))
+                        };
+                    });
+}`,
+                authentication: `
+// User Registration Controller
+[HttpPost("register")]
+public async Task<IActionResult> Register(RegisterViewModel model)
+{
+                if (!ModelState.IsValid)
+                    return BadRequest(ModelState);
+
+                var user = new ApplicationUser
+                {
+                    UserName = model.Email,
+                    Email = model.Email,
+                    FullName = model.FullName,
+                    PhoneNumber = model.PhoneNumber
+                };
+
+                var result = await _userManager.CreateAsync(user, model.Password);
+
+                if (result.Succeeded)
+                {
+                    // Generate email verification token
+                    var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+                    var callbackUrl = Url.Action("ConfirmEmail", "Account",
+                        new { userId = user.Id, token = token }, protocol: HttpContext.Request.Scheme);
+
+                    await _emailService.SendEmailAsync(model.Email, "Confirm your email",
+                        $"Please confirm your account by clicking <a href='{callbackUrl}'>here</a>");
+
+                    return Ok(new { message = "Registration successful. Please check your email." });
+                }
+
+                return BadRequest(result.Errors);
+}`,
+                mfa: `
+// MFA Setup Controller
+[Authorize]
+[HttpPost("setup-mfa")]
+public async Task<IActionResult> SetupMFA(MFASetupViewModel model)
+{
+                var user = await _userManager.GetUserAsync(User);
+
+                switch (model.Method)
+                {
+                    case "SMS":
+                        // Verify phone number
+                        var phoneToken = await _userManager.GenerateChangePhoneNumberTokenAsync(
+                            user, model.PhoneNumber);
+                        await _smsService.SendAsync(model.PhoneNumber,
+                            $"Your verification code is: {phoneToken}");
+                        break;
+
+                    case "TOTP":
+                        // Generate TOTP secret
+                        var key = KeyGeneration.GenerateRandomKey(20);
+                        var base32Key = Base32Encoding.ToString(key);
+
+                        user.AuthenticatorKey = base32Key;
+                        await _userManager.UpdateAsync(user);
+
+                        // Generate QR code
+                        var qrCodeUrl = GenerateQrCodeUrl(user.Email, base32Key);
+                        return Ok(new { qrCodeUrl, manualKey = base32Key });
+                }
+
+                return Ok();
+}`,
+                rbac: `
+// Role-based Authorization Policy
+public void ConfigureServices(IServiceCollection services)
+{
+                services.AddAuthorization(options =>
+                {
+                    options.AddPolicy("AdminOnly", policy =>
+                        policy.RequireRole("Admin"));
+
+                    options.AddPolicy("WorkerOrHigher", policy =>
+                        policy.RequireRole("Admin", "Supervisor", "Worker"));
+
+                    options.AddPolicy("OwnDataOnly", policy =>
+                        policy.Requirements.Add(new OwnDataRequirement()));
+                });
+
+                services.AddSingleton<IAuthorizationHandler, OwnDataAuthorizationHandler>();
+}
+
+// Custom Authorization Handler
+public class OwnDataAuthorizationHandler : AuthorizationHandler<OwnDataRequirement>
+{
+                protected override Task HandleRequirementAsync(
+                    AuthorizationHandlerContext context,
+                    OwnDataRequirement requirement)
+                {
+                    var userId = context.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                    var resource = context.Resource as IUserOwnedResource;
+
+                    if (resource != null && resource.UserId == userId)
+                    {
+                        context.Succeed(requirement);
+                    }
+
+                    return Task.CompletedTask;
+                }
+}`,
+                session: `
+// JWT Token Service
+public class TokenService : ITokenService
+{
+                private readonly IConfiguration _configuration;
+                private readonly IDistributedCache _cache;
+
+                public async Task<TokenResponse> GenerateTokens(ApplicationUser user)
+                {
+                    var claims = new List<Claim>
+                    {
+                        new Claim(ClaimTypes.NameIdentifier, user.Id),
+                        new Claim(ClaimTypes.Email, user.Email),
+                        new Claim("jti", Guid.NewGuid().ToString())
+                    };
+
+                    // Add roles
+                    var roles = await _userManager.GetRolesAsync(user);
+                    claims.AddRange(roles.Select(role => new Claim(ClaimTypes.Role, role)));
+
+                    var key = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]));
+                    var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+
+                    // Access token - 15 minutes
+                    var accessToken = new JwtSecurityToken(
+                        issuer: _configuration["Jwt:Issuer"],
+                        audience: _configuration["Jwt:Audience"],
+                        claims: claims,
+                        expires: DateTime.UtcNow.AddMinutes(15),
+                        signingCredentials: creds
+                    );
+
+                    // Refresh token - 7 days
+                    var refreshToken = GenerateRefreshToken();
+
+                    // Store refresh token in cache
+                    await _cache.SetStringAsync(
+                        $"refresh_token:{user.Id}:{refreshToken}",
+                        JsonSerializer.Serialize(new RefreshTokenData
+                        {
+                            UserId = user.Id,
+                            DeviceId = GetDeviceFingerprint(),
+                            CreatedAt = DateTime.UtcNow,
+                            ExpiresAt = DateTime.UtcNow.AddDays(7)
+                        }),
+                        new DistributedCacheEntryOptions
+                        {
+                            AbsoluteExpirationRelativeToNow = TimeSpan.FromDays(7)
+                        }
+                    );
+
+                    return new TokenResponse
+                    {
+                        AccessToken = new JwtSecurityTokenHandler().WriteToken(accessToken),
+                        RefreshToken = refreshToken,
+                        ExpiresIn = 900 // 15 minutes in seconds
+                    };
+                }
+}`
+               
+            };
+
+            // Add code example sections
+            Object.keys(codeExamples).forEach((key) => {
+                const container = document.getElementById(key);
+                if (container) {
+                    const codeSection = document.createElement("div");
+                    codeSection.className = "implementation-notes";
+                    codeSection.style.marginTop = "20px";
+                    codeSection.innerHTML = `
+                                    <h4>Sample Implementation Code:</h4>
+                                    <pre style="background: #f5f5f5; padding: 15px; border-radius: 5px; overflow-x: auto;">
+                                        <code>${codeExamples[key].trim()}</code>
+                                    </pre>
+                                `;
+                    container.appendChild(codeSection);
+                }
+            });
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener("keydown", (e) => {
+            if (e.ctrlKey || e.metaKey) {
+                switch (e.key) {
+                    case "1":
+                        showDiagram("overview");
+                        break;
+                    case "2":
+                        showDiagram("authentication");
+                        break;
+                    case "3":
+                        showDiagram("mfa");
+                        break;
+                    case "4":
+                        showDiagram("rbac");
+                        break;
+                    case "5":
+                        showDiagram("session");
+                        break;
+                    case "6":
+                        showDiagram("uml");
+                        break;
+                }
+            }
+        });
+
+        // Add help tooltip
+        const helpTooltip = document.createElement("div");
+        helpTooltip.style.position = "fixed";
+        helpTooltip.style.bottom = "20px";
+        helpTooltip.style.right = "20px";
+        helpTooltip.style.background = "#333";
+        helpTooltip.style.color = "#fff";
+        helpTooltip.style.padding = "10px";
+        helpTooltip.style.padding = "10px";
+        helpTooltip.style.borderRadius = "5px";
+        helpTooltip.style.fontSize = "12px";
+        helpTooltip.innerHTML =
+            "Tip: Use Ctrl+Scroll to zoom, Ctrl+1-5 for quick navigation";
+        document.body.appendChild(helpTooltip);
+
+        // Hide tooltip after 5 seconds
+        setTimeout(() => {
+            helpTooltip.style.display = "none";
+        }, 5000);
+    </script>
+</body>
+</html>
